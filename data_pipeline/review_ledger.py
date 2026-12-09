@@ -140,9 +140,76 @@ def report(connection) -> None:
                AVG(pick_probability) AS expected
         FROM prediction_ledger WHERE correct IS NOT NULL GROUP BY match_date
         ORDER BY match_date DESC LIMIT 10""")
+def save_markdown(connection, days: int) -> list[str]:
+    """Write one review file per settled match day, so the written record outlives the chat."""
+    out_dir = os.path.join(REPO_ROOT, "reviews")
+    os.makedirs(out_dir, exist_ok=True)
+    written = []
+    dates = [row[0] for row in connection.execute(
+        """SELECT DISTINCT match_date FROM prediction_ledger
+           WHERE correct IS NOT NULL ORDER BY match_date DESC LIMIT ?""", (days,))]
+    for day in dates:
+        rows = [dict(r) for r in connection.execute(
+            """SELECT match_num, home, away, market, pick, pick_probability, confidence,
+                      result_score, result_outcome, correct
+               FROM prediction_ledger WHERE match_date = ? AND correct IS NOT NULL
+               ORDER BY match_num, market""", (day,))]
+        if not rows:
+            continue
+        by_market: dict[str, list[dict]] = defaultdict(list)
+        for row in rows:
+            by_market[row["market"]].append(row)
+        total_hits = sum(row["correct"] for row in rows)
+        lines = [
+            f"# {day} 台账复盘",
+            "",
+            "数据来源：`prediction_ledger`（赛前写入）与 `jc_history`（赛后结算）。"
+            "本文件由 `review_ledger.py --save` 生成，数字不可手工修改。",
+            "",
+            f"共 {len(rows)} 条预测，命中 {total_hits} 条，"
+            f"命中率 {100 * total_hits / len(rows):.1f}%。",
+            "",
+            "## 按玩法",
+            "",
+            "| 玩法 | 场次 | 命中 | 命中率 | 平均预测概率 |",
+            "|---|---|---|---|---|",
+        ]
+        for market, items in by_market.items():
+            hits = sum(item["correct"] for item in items)
+            mean_probability = sum(item["pick_probability"] for item in items) / len(items)
+            lines.append(
+                f"| {MARKET_LABEL[market]} | {len(items)} | {hits} | "
+                f"{100 * hits / len(items):.1f}% | {100 * mean_probability:.1f}% |")
+        lines += ["", "## 逐场", "", "| 场次 | 对阵 | 玩法 | 选择 | 概率 | 比分 | 实际 | 结果 |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for row in rows:
+            mark = "OK" if row["correct"] else "MISS"
+            lines.append(
+                f"| {row['match_num']} | {row['home']}-{row['away']} | "
+                f"{MARKET_LABEL[row['market']]} | {row['pick']} | "
+                f"{100 * row['pick_probability']:.1f}% | {row['result_score']} | "
+                f"{row['result_outcome']} | {mark} |")
+        misses = [row for row in rows if not row["correct"]]
+        if misses:
+            lines += ["", "## 失手", ""]
+            for row in misses:
+                lines.append(
+                    f"- {row['match_num']} {row['home']}-{row['away']} "
+                    f"{MARKET_LABEL[row['market']]} {row['pick']} "
+                    f"（{100 * row['pick_probability']:.1f}%）→ 实际 {row['result_outcome']}"
+                    f" {row['result_score']}")
+        path = os.path.join(out_dir, f"{day}-ledger-review.md")
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("\n".join(lines) + "\n")
+        written.append(os.path.relpath(path, REPO_ROOT))
+    return written
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", action="store_true")
+    parser.add_argument("--save", action="store_true",
+                        help="write one markdown review per settled match day into reviews/")
     parser.add_argument("--days", type=int, default=1,
                         help="how many recent match days to print in the per-match review")
     args = parser.parse_args()
@@ -153,6 +220,10 @@ def main() -> int:
         review(connection)
     report(connection)
     full_table(connection, limit_days=args.days)
+    if args.save:
+        written = save_markdown(connection, days=max(args.days, 1))
+        for path in written:
+            log(f"written: {path}")
     return 0
 
 

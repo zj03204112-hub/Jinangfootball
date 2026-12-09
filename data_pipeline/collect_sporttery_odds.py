@@ -202,7 +202,7 @@ def main() -> int:
                         help="rebuild the closing table without fetching")
     args = parser.parse_args()
 
-    connection = sqlite3.connect(DB)
+    connection = sqlite3.connect(DB, timeout=90)
     connection.executescript(SCHEMA)
     snapshot_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 

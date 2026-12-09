@@ -52,6 +52,7 @@ COLUMNS = [
     "spf_open", "spf_close", "hhad_open", "hhad_close",
     "hhad_line_open", "hhad_line_close",
     "eu_open", "eu_close", "asian_open", "asian_close", "dxq_open", "dxq_close",
+    "b365_open", "b365_close", "b365_changes",
     "first_seen", "last_seen", "snapshots",
     "home_score", "away_score", "result_spf", "result_hhad", "half_score",
 ]

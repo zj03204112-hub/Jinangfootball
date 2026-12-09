@@ -64,7 +64,7 @@ def log(message: str) -> None:
 
 
 def devig(odds: list[float]) -> list[float]:
-    return power_devig(values)
+    return power_devig(odds)
 
 
 def margins(scores: dict[tuple[int, int], float], line: float) -> dict[str, float]:

@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "odds-archive-bot"
           git config user.email "odds-archive@users.noreply.github.com"
-          git add data/odds_archive/odds_open_close.csv docs/odds/index.html
+          git add data/odds_archive/odds_open_close.csv docs/odds/index.html docs/odds/odds_open_close.csv
           if git diff --staged --quiet; then
             echo "no change"
           else

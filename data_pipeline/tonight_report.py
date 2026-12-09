@@ -48,7 +48,7 @@ def log(message: str) -> None:
 
 
 def devig(odds: list[float]) -> list[float]:
-    return power_devig(values)
+    return power_devig(odds)
 
 
 def tier(probability: float) -> float | None:

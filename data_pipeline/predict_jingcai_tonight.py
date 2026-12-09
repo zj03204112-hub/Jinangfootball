@@ -55,7 +55,7 @@ def fetch() -> dict:
 
 
 def devig(odds: list[float]) -> list[float]:
-    return power_devig(values)
+    return power_devig(odds)
 
 
 def poisson(lam: float, n: int = 13) -> list[float]:
