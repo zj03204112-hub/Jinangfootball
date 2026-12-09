@@ -257,6 +257,22 @@ function infoPanel(m) {
 }
 
 function rankPanel(m) {
+  const official = m.official_standings;
+  if (official && (official.home || official.away)) {
+    const row = (label, e) => {
+      if (!e) return `<tr><td class="book">${esc(label)}</td><td colspan="7" class="empty">该队不在表中</td></tr>`;
+      const diff = (e.goals || 0) - (e.against || 0);
+      return `<tr><td class="book">${esc(e.team || label)}</td><td>${e.rank}</td><td>${e.played}</td>` +
+        `<td>${e.won}</td><td>${e.drawn}</td><td>${e.lost}</td>` +
+        `<td>${diff > 0 ? '+' : ''}${diff}</td><td>${e.points}</td>` +
+        `<td>${esc(e.note || '—')}</td></tr>`;
+    };
+    return `<h2>${esc(official.league)} 官方积分榜（共 ${official.size} 队）</h2>` +
+      '<table><thead><tr><th>球队</th><th>排名</th><th>场次</th><th>胜</th><th>平</th><th>负</th>' +
+      '<th>净胜</th><th>积分</th><th>资格</th></tr></thead><tbody>' +
+      row(m.home, official.home) + row(m.away, official.away) + '</tbody></table>' +
+      '<p class="note">数据来自 honghuo66 的官方联赛积分榜，含欧战 / 升降级资格标记。</p>';
+  }
   const s = m.standings;
   if (!s || (!s.home && !s.away)) {
     return '<div class="empty">这个联赛在本库里没有足够的赛果，算不出排名</div>';
@@ -271,7 +287,7 @@ function rankPanel(m) {
     '<table><thead><tr><th>球队</th><th>排名</th><th>场次</th><th>胜</th><th>平</th><th>负</th>' +
     '<th>净胜</th><th>积分</th></tr></thead><tbody>' +
     row(m.home, s.home) + row(m.away, s.away) + '</tbody></table>' +
-    '<p class="note">这张表是用本库收录的该联赛赛果自行推算的，不是官方积分榜；' +
+    '<p class="note">官方榜暂时取不到，这张表是用本库收录的该联赛赛果推算的；' +
     '杯赛（如欧冠、亚冠）会把资格赛一并算进来，所以队伍数会多于正赛。</p>';
 }
 
@@ -309,12 +325,13 @@ function drawList() {
   const day = document.getElementById('day').value;
   const keys = Object.keys(DATA).filter(k => {
     const m = DATA[k];
-    if (day && m.date !== day) return false;
+    if (day && (m.business || m.date) !== day) return false;
     if (!needle) return true;
     return `${m.home} ${m.away} ${m.league} ${m.num}`.toLowerCase().includes(needle);
   }).sort((a, b) => {
     const x = DATA[a], y = DATA[b];
-    if (x.date !== y.date) return x.date < y.date ? 1 : -1;
+    const xd = x.business || x.date, yd = y.business || y.date;
+    if (xd !== yd) return xd < yd ? 1 : -1;
     return x.num < y.num ? -1 : 1;
   });
   document.getElementById('count').textContent = keys.length + ' 场';
@@ -327,7 +344,7 @@ function drawList() {
     const m = DATA[k];
     const changes = (m.companies || []).length;
     return `<div class="item ${k === CURRENT ? 'on' : ''}" data-key="${esc(k)}">` +
-      `<div class="row1"><span>${esc(m.date.slice(5))} ${esc(m.num)}</span>` +
+      `<div class="row1"><span>${esc((m.business || m.date).slice(5))} ${esc(m.num)}</span>` +
       `<span>${m.score ? esc(m.score) : '未开赛'}</span></div>` +
       `<div class="teams">${esc(m.home)} vs ${esc(m.away)}</div>` +
       `<div class="row3"><span>${esc(m.league)}</span>` +
@@ -353,13 +370,16 @@ async function boot() {
     return;
   }
   const days = {};
-  Object.values(DATA).forEach(m => { days[m.date] = (days[m.date] || 0) + 1; });
+  Object.values(DATA).forEach(m => {
+    const day = m.business || m.date;
+    days[day] = (days[day] || 0) + 1;
+  });
   const all = Object.keys(days).sort().reverse();
   const pick = all.includes(TODAY) ? TODAY : (all[0] || '');
   document.getElementById('day').innerHTML = '<option value="">全部</option>' +
     all.map(d => `<option value="${esc(d)}"${d === pick ? ' selected' : ''}>` +
       `${esc(d)}${d === TODAY ? ' 今天' : ''} (${days[d]})</option>`).join('');
-  const first = Object.keys(DATA).filter(k => DATA[k].date === pick).sort()[0] ||
+  const first = Object.keys(DATA).filter(k => (DATA[k].business || DATA[k].date) === pick).sort()[0] ||
     Object.keys(DATA)[0];
   CURRENT = first || null;
   document.getElementById('q').addEventListener('input', drawList);

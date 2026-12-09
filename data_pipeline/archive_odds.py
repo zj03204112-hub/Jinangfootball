@@ -48,7 +48,7 @@ HEADERS_500 = {"User-Agent": "Mozilla/5.0", "Referer": "https://trade.500.com/",
                "Accept": "*/*", "Accept-Encoding": "gzip"}
 
 COLUMNS = [
-    "match_date", "match_num", "league", "home", "away", "kickoff",
+    "match_date", "business_date", "match_num", "league", "home", "away", "kickoff",
     "spf_open", "spf_close", "hhad_open", "hhad_close",
     "hhad_line_open", "hhad_line_close",
     "eu_open", "eu_close", "asian_open", "asian_close", "dxq_open", "dxq_close",
@@ -97,6 +97,27 @@ def save(rows: dict[tuple[str, str], dict]) -> None:
         writer.writeheader()
         for row in ordered:
             writer.writerow({k: row.get(k, "") for k in COLUMNS})
+
+
+def business_day(kickoff: str, match_date: str) -> str:
+    """A fixture that starts before noon belongs to the previous sales day.
+
+    Jingcai labels a card by the day it goes on sale, so 周三 matches kick off in the early hours of
+    Thursday. Grouping by the calendar date therefore splits a card in two, which is why the page
+    looked like it was missing the early-morning fixtures.
+    """
+    text = (kickoff or "").strip()
+    day = text[:10] if len(text) >= 10 else (match_date or "")
+    try:
+        hour = int(text[11:13]) if len(text) >= 13 else 12
+    except ValueError:
+        hour = 12
+    if hour >= 12:
+        return day
+    try:
+        return (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    except ValueError:
+        return day
 
 
 def blank(match_date: str, match_num: str) -> dict:
@@ -165,6 +186,7 @@ def update_live(rows: dict) -> int:
             "away": item.get("awayTeamAbbName") or row.get("away", ""),
             "kickoff": f"{match_date} {item.get('matchTime') or ''}".strip(),
         })
+        row["business_date"] = business_day(row["kickoff"], match_date)
         spf = ",".join(str(had.get(k) or "") for k in ("h", "d", "a"))
         hhand = ",".join(str(hhad.get(k) or "") for k in ("h", "d", "a"))
         line = str(hhad.get("goalLineValue") or hhad.get("goalLine") or "")
@@ -209,6 +231,7 @@ def update_500(rows: dict, days: int) -> int:
                             "home": attributes.get("homename") or "",
                             "away": attributes.get("awayname") or "",
                             "kickoff": f"{match_date} {attributes.get('matchtime') or ''}".strip()})
+                row["business_date"] = business_day(row["kickoff"], match_date)
             europe = (priced.get("europe") or {}).get("avg")
             asian = (priced.get("asian") or {}).get("bet365") or (priced.get("asian") or {}).get("am")
             dxq = (priced.get("dxq") or {}).get("bet365") or (priced.get("dxq") or {}).get("am")

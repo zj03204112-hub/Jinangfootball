@@ -31,13 +31,25 @@ import sqlite3
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+import time
 from datetime import date, datetime, timedelta, timezone
+
+from archive_odds import business_day
+
+sys_path = os.path.dirname(os.path.abspath(__file__))
+import sys as _sys
+_sys.path.insert(0, sys_path)
+try:
+    import honghuo
+except Exception:  # 没有加密支持时排名退回推算
+    honghuo = None
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(REPO_ROOT, "football_model_database.sqlite")
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "odds")
 OUT_FILE = os.path.join(OUT_DIR, "matches.json")
 CONTEXT_FILE = os.path.join(OUT_DIR, "context.json")
+TABLES_FILE = os.path.join(OUT_DIR, "tables_cache.json")
 
 FIVE = "https://www.500.com/static/public/jczq/xml/hisdata/{year}/{mmdd}/{name}.xml"
 TITAN = "https://1x2d.titan007.com/{id}.js"
@@ -269,6 +281,45 @@ def standings(connection, league: str) -> list[dict]:
     return ordered
 
 
+def load_tables() -> dict:
+    if os.path.exists(TABLES_FILE):
+        try:
+            with open(TABLES_FILE, encoding="utf-8") as handle:
+                return json.load(handle)
+        except (ValueError, OSError):
+            return {}
+    return {}
+
+
+def official_table(cache: dict, league: str, fresh_hours: float = 12.0) -> list[dict]:
+    """Fetch the official league table, reusing the cache for a while.
+
+    honghuo66 refuses an address that asks too often, so a miss costs a request, a hit costs none,
+    and any failure falls back to whatever is cached.
+    """
+    if honghuo is None or not league:
+        return []
+    cached = cache.get(league) or {}
+    stamp = cached.get("fetched_at") or 0
+    if cached.get("rows") and (time.time() - stamp) < fresh_hours * 3600:
+        return cached["rows"]
+    try:
+        tournament_id = honghuo.find(league)
+        if not tournament_id:
+            return cached.get("rows") or []
+        season_id = honghuo.current_season(tournament_id)
+        if not season_id:
+            return cached.get("rows") or []
+        rows = honghuo.table(tournament_id, season_id)
+        cache[league] = {"tournament_id": tournament_id, "season_id": season_id,
+                         "fetched_at": time.time(), "rows": rows}
+        print(f"  honghuo: {league} 官方榜 {len(rows)} 行")
+        return rows
+    except Exception as error:
+        print(f"  honghuo: {league} 失败（{str(error)[:60]}），用缓存")
+        return cached.get("rows") or []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--days", type=int, default=2, help="fixtures from the last N days")
@@ -289,38 +340,56 @@ def main() -> int:
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
     wanted_dates = {(today - timedelta(days=offset)).isoformat() for offset in range(args.days)}
 
-    if has_db:
-        fixtures = [dict(r) for r in connection.execute(
-            """SELECT p.match_date, p.match_num, p.league, p.home, p.away, p.kickoff,
-                      p.asian_line, p.total_line, p.half_score, p.full_score,
-                      n.schedule_id
-               FROM prematch_freeze p
-               LEFT JOIN bet365_nodes2 n
-                 ON n.match_date = p.match_date AND n.match_num = p.match_num
-               WHERE p.match_date >= ? ORDER BY p.match_date DESC, p.match_num""",
-            (min(wanted_dates),))]
-    else:
-        import csv as _csv
+    # 比赛清单以归档 CSV 为准：它含在售场次，而 prematch_freeze 只有已完赛的
+    import csv as _csv
+    archive = os.path.join(REPO_ROOT, "data", "odds_archive", "odds_open_close.csv")
+    if not os.path.exists(archive):
         archive = os.path.join(OUT_DIR, "odds_open_close.csv")
-        fixtures = []
-        if os.path.exists(archive):
-            with open(archive, newline="", encoding="utf-8") as handle:
-                for row in _csv.DictReader(handle):
-                    if row.get("match_date") not in wanted_dates:
-                        continue
-                    fixtures.append({
-                        "match_date": row.get("match_date"), "match_num": row.get("match_num"),
-                        "league": row.get("league"), "home": row.get("home"),
-                        "away": row.get("away"), "kickoff": row.get("kickoff"),
-                        "half_score": row.get("half_score"),
-                        "full_score": (f"{row.get('home_score')}-{row.get('away_score')}"
-                                       if row.get("home_score") else ""),
-                        "schedule_id": (context.get("schedule", {})
-                                        .get(f"{row.get('match_date')}|{row.get('match_num')}")),
-                    })
-            fixtures.sort(key=lambda r: (r["match_date"], r["match_num"]), reverse=True)
+    # 球探的比赛 id：数据库里优先，缺了再看缓存
+    schedule_map: dict[str, str] = {}
+    if has_db:
+        try:
+            for node in connection.execute(
+                    """SELECT match_date, match_num, schedule_id FROM bet365_nodes2
+                       WHERE schedule_id IS NOT NULL"""):
+                schedule_map[f"{node['match_date']}|{node['match_num']}"] = str(node["schedule_id"])
+        except sqlite3.Error:
+            pass
+    schedule_map.update({k: v for k, v in (context.get("schedule") or {}).items() if v})
+    fixtures = []
+    if os.path.exists(archive):
+        with open(archive, newline="", encoding="utf-8") as handle:
+            for row in _csv.DictReader(handle):
+                biz = row.get("business_date") or business_day(
+                    row.get("kickoff") or "", row.get("match_date") or "")
+                if biz not in wanted_dates:
+                    continue
+                fixtures.append({
+                    "match_date": row.get("match_date"), "match_num": row.get("match_num"),
+                    "league": row.get("league"), "home": row.get("home"),
+                    "away": row.get("away"), "kickoff": row.get("kickoff"),
+                    "business": biz,
+                    "half_score": row.get("half_score"),
+                    "full_score": (f"{row.get('home_score')}-{row.get('away_score')}"
+                                   if row.get("home_score") else ""),
+                    "schedule_id": (schedule_map.get(
+                        f"{row.get('match_date')}|{row.get('match_num')}")
+                        or context.get("schedule", {}).get(
+                            f"{row.get('match_date')}|{row.get('match_num')}")),
+                })
+        fixtures.sort(key=lambda r: (r["business"], r["match_num"]), reverse=True)
+
+    for fixture in fixtures:
+        fixture.setdefault("business", business_day(fixture.get("kickoff") or "",
+                                                    fixture.get("match_date") or ""))
+        if not fixture.get("business"):
+            fixture["business"] = business_day(fixture.get("kickoff") or "",
+                                               fixture.get("match_date") or "")
+    # 只保留业务日落在窗口内的（竞彩的卡会踢到次日凌晨）
+    fixtures = [f for f in fixtures if f.get("business") in wanted_dates]
     fixtures = fixtures[: args.limit]
 
+    table_cache = load_tables()
     bundle = {}
     fixture_schedule: dict[str, str] = {}
     titan_cache: dict[str, list[dict]] = {}
@@ -362,6 +431,8 @@ def main() -> int:
         key = f"{day_text}|{fixture['match_num']}"
         bundle[key] = {
             "date": day_text,
+            "business": fixture.get("business") or business_day(
+                fixture.get("kickoff") or "", day_text),
             "num": fixture["match_num"],
             "league": fixture["league"] or upstream.get("league") or "",
             "home": fixture["home"],
@@ -384,6 +455,19 @@ def main() -> int:
             "injuries_away": injuries(connection, fixture["away"]) if has_db
                              else context.get("injuries", {}).get(fixture["away"], []),
         }
+        official = official_table(table_cache, bundle[key]["league"])
+        if official:
+            lookup = {row["team"]: row for row in official if row.get("team")}
+            home_row, away_row = lookup.get(fixture["home"]), lookup.get(fixture["away"])
+            if home_row or away_row:
+                bundle[key]["official_standings"] = {
+                    "league": bundle[key]["league"],
+                    "season": (table_cache.get(bundle[key]["league"]) or {}).get("season_id"),
+                    "size": len(official),
+                    "home": home_row,
+                    "away": away_row,
+                }
+
         table = standings(connection, bundle[key]["league"]) if has_db else []
         if not has_db:
             table = context.get("standings", {}).get(bundle[key]["league"], [])
@@ -396,6 +480,8 @@ def main() -> int:
             }
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    with open(TABLES_FILE, "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(table_cache, handle, ensure_ascii=False, separators=(",", ":"))
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(bundle, handle, ensure_ascii=False, separators=(",", ":"))
     if has_db:

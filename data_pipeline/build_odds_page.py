@@ -251,7 +251,8 @@ function render() {
     if (state.filter === 'live' && row.__done) return false;
     if (state.filter === 'done' && !row.__done) return false;
     if (league && row.league !== league) return false;
-    if (wantDate && row.match_date !== wantDate) return false;
+    const day = row.business_date || row.match_date;
+    if (wantDate && day !== wantDate) return false;
     if (needle) {
       const hay = `${row.home} ${row.away} ${row.league} ${row.match_num}`.toLowerCase();
       if (!hay.includes(needle)) return false;
@@ -306,7 +307,8 @@ async function boot() {
       `${done ? '' : " <span class='tag live'>待开赛</span>"}</span>`;
     const line = row.hhad_line_close || row.hhad_line_open || '';
     row.__cells = [
-      escapeHtml(row.match_date), escapeHtml(row.match_num), escapeHtml(row.league), title,
+      escapeHtml(row.business_date || row.match_date), escapeHtml(row.match_num),
+      escapeHtml(row.league), title,
       escapeHtml(kickoff),
       pairCell(row.spf_open, row.spf_close, '', 'odds'),
       pairCell(row.hhad_open, row.hhad_close, line, 'odds'),
@@ -321,7 +323,7 @@ async function boot() {
       escapeHtml(row.snapshots || '0')
     ];
     row.__plain = [
-      row.match_date, row.match_num, row.league, `${row.home}-${row.away}`, kickoff,
+      row.business_date || row.match_date, row.match_num, row.league, `${row.home}-${row.away}`, kickoff,
       row.spf_close, row.hhad_close, row.eu_close, row.asian_close, row.dxq_close,
       row.b365_close, row.home_score, row.half_score, row.result_spf, row.result_hhad,
       row.snapshots
@@ -360,7 +362,8 @@ async function boot() {
 
   const dates = {};
   state.rows.forEach(row => {
-    if (row.match_date) dates[row.match_date] = (dates[row.match_date] || 0) + 1;
+    const day = row.business_date || row.match_date;
+    if (day) dates[day] = (dates[day] || 0) + 1;
   });
   // 手机上几百个日期不好翻，只列最近 90 天，选「全部日期」仍可看完整归档
   const allDays = Object.keys(dates).sort().reverse();
@@ -429,7 +432,7 @@ boot();
 """
 
 
-def trim(source: str, target: str, days: int) -> tuple[int, int]:
+def trim(source: str, target: str, days: int, max_rows: int = 1200) -> tuple[int, int]:
     """Publish only the recent window: the page never renders more than a few hundred rows, and a
     megabyte and a half is a poor thing to ask a phone to download."""
     if not os.path.exists(source):
@@ -439,8 +442,11 @@ def trim(source: str, target: str, days: int) -> tuple[int, int]:
         fieldnames = reader.fieldnames or []
         rows = list(reader)
     cutoff = (datetime.now(timezone.utc) + timedelta(hours=8) - timedelta(days=days)).strftime("%Y-%m-%d")
-    keep = [row for row in rows if (row.get("match_date") or "") >= cutoff]
-    keep.sort(key=lambda r: (r.get("match_date") or "", r.get("match_num") or ""), reverse=True)
+    keep = [row for row in rows
+            if (row.get("business_date") or row.get("match_date") or "") >= cutoff]
+    keep.sort(key=lambda r: ((r.get("business_date") or r.get("match_date") or ""),
+                             r.get("match_num") or ""), reverse=True)
+    keep = keep[:max_rows]
     with open(target, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
@@ -450,10 +456,11 @@ def trim(source: str, target: str, days: int) -> tuple[int, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--days", type=int, default=45, help="days of history to publish")
+    parser.add_argument("--days", type=int, default=20, help="days of history to publish")
+    parser.add_argument("--max-rows", type=int, default=1200, help="cap on published rows")
     args = parser.parse_args()
     os.makedirs(OUT_DIR, exist_ok=True)
-    kept, size = trim(CSV_FILE, DATA_FILE, args.days)
+    kept, size = trim(CSV_FILE, DATA_FILE, args.days, args.max_rows)
     page = (PAGE
             .replace("__HEADERS__", "[" + ",".join(f"'{h}'" for h in HEADERS) + "]")
             .replace("__GENERATED__", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
