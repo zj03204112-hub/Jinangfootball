@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_FILE = os.path.join(REPO_ROOT, "data", "odds_archive", "odds_open_close.csv")
 OUT_DIR = os.path.join(REPO_ROOT, "docs", "odds")
-OUT_FILE = os.path.join(OUT_DIR, "index.html")
+OUT_FILE = os.path.join(OUT_DIR, "table.html")
 DATA_FILE = os.path.join(OUT_DIR, "odds_open_close.csv")
 
 HEADERS = ["日期", "编号", "联赛", "比赛", "开球", "竞彩 初→收", "让球 初→收",
