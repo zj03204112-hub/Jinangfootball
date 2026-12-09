@@ -15,6 +15,7 @@ import argparse
 import csv
 import html
 import os
+import re
 from datetime import datetime, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +64,34 @@ PAGE = """<!doctype html>
   .live {{ color:var(--accent); font-weight:600; }}
   .done {{ color:var(--muted); }}
   footer {{ margin-top:14px; color:var(--muted); font-size:12px; }}
+
+  /* 手机端：表格转卡片，每场一张，竖排标签+数值 */
+  @media (max-width: 760px) {{
+    body {{ padding:14px 12px 40px; }}
+    h1 {{ font-size:18px; }}
+    .card {{ padding:8px 12px; min-width:calc(50% - 5px); flex:1 1 calc(50% - 5px); }}
+    .card b {{ font-size:19px; }}
+    .bar {{ position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0;
+            border-bottom:1px solid var(--line); }}
+    input[type=search] {{ width:100%; min-width:0; font-size:16px; }}
+    button {{ flex:1 1 auto; padding:9px 10px; font-size:14px; }}
+    .wrap {{ border:0; overflow:visible; }}
+    table, thead, tbody, tr, td {{ display:block; width:100%; }}
+    thead {{ position:absolute; left:-9999px; }}
+    tbody tr {{ border:1px solid var(--line); border-radius:12px; margin-bottom:10px;
+                padding:10px 12px; background:var(--head); }}
+    tbody tr:hover {{ background:var(--head); }}
+    td {{ border:0; padding:3px 0; white-space:normal; display:flex; gap:10px;
+          justify-content:space-between; align-items:baseline; font-size:13.5px; }}
+    td::before {{ content:attr(data-label); color:var(--muted); font-size:12px; flex:0 0 5.6em; }}
+    td.num {{ font-size:13px; text-align:right; }}
+    /* 比赛标题单独放大 */
+    td.title {{ display:block; font-size:15px; font-weight:600; padding:0 0 6px;
+                border-bottom:1px solid var(--line); margin-bottom:6px; }}
+    td.title::before {{ content:none; }}
+    td.title .meta {{ display:block; color:var(--muted); font-size:12px; font-weight:400;
+                      margin-top:2px; }}
+  }}
 </style>
 </head>
 <body>
@@ -189,7 +218,9 @@ def main() -> int:
             ("", row.get("match_date", "")),
             ("", row.get("match_num", "")),
             ("", row.get("league", "")),
-            ("", f"{row.get('home','')}–{row.get('away','')}"),
+            ("title", f"{row.get('home','')}–{row.get('away','')}"
+                      f"<span class='meta'>{row.get('match_date','')} · {row.get('match_num','')}"
+                      f" · {row.get('league','')} · {kickoff}</span>"),
             ("", kickoff),
             ("num", split_triple(row.get("spf_open", ""))),
             ("num", split_triple(row.get("spf_close", ""))),
@@ -207,10 +238,9 @@ def main() -> int:
             ("num", row.get("snapshots") or "0"),
         ]
         tds = "".join(
-            f'<td class="{cls}">{html.escape(str(value))}</td>' if cls
-            else f"<td>{html.escape(str(value))}</td>"
-            for cls, value in cells)
-        text = " ".join(str(v) for _, v in cells).lower()
+            f'<td class="{cls}" data-label="{html.escape(COLUMNS[index])}">{value if cls == "title" else html.escape(str(value))}</td>'
+            for index, (cls, value) in enumerate(cells))
+        text = " ".join(re.sub(r"<[^>]+>", " ", str(v)) for _, v in cells).lower()
         text = html.escape(text).replace('"', "&quot;")
         body_parts.append(f'<tr data-done="{1 if done else 0}" data-text="{text}">{tds}</tr>')
 
