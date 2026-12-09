@@ -16,8 +16,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import os
-import shutil
 from datetime import datetime, timedelta, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -144,7 +144,8 @@ PAGE = """<!doctype html>
 <div class="wrap">
 <table id="t">
 <thead><tr id="head"></tr></thead>
-<tbody id="body"><tr><td class="empty">加载数据中…</td></tr></tbody>
+<tbody id="body"><tr><td class="empty">正在加载数据…<br>
+<span style="font-size:12px">首次打开约需 1–3 秒</span></td></tr></tbody>
 </table>
 </div>
 
@@ -159,6 +160,7 @@ PAGE = """<!doctype html>
 <script>
 const HEADERS = __HEADERS__;
 const TODAY = '__TODAY__';
+const BUILD = '__BUILD__';
 const LIMIT = 400;
 const state = { rows: [], filter: 'all', sort: null, asc: true };
 
@@ -284,7 +286,7 @@ function render() {
 async function boot() {
   let raw = '';
   try {
-    const response = await fetch('odds_open_close.csv', { cache: 'no-store' });
+    const response = await fetch(`odds_open_close.csv?v=${BUILD}`, { cache: 'no-store' });
     raw = await response.text();
   } catch (error) {
     document.getElementById('body').innerHTML =
@@ -406,6 +408,14 @@ document.querySelectorAll('button[data-filter]').forEach(btn => {
     render();
   });
 });
+setTimeout(() => {
+  const body = document.getElementById('body');
+  if (body && body.textContent.includes('正在加载')) {
+    body.innerHTML = '<tr><td class="empty">加载超过 15 秒，可能是网络较慢<br>' +
+      '<span style="font-size:12px">请下拉刷新，或点此重试</span></td></tr>';
+  }
+}, 15000);
+
 window.addEventListener('error', event => {
   const body = document.getElementById('body');
   if (body && body.textContent.includes('加载数据中')) {
@@ -419,23 +429,42 @@ boot();
 """
 
 
+def trim(source: str, target: str, days: int) -> tuple[int, int]:
+    """Publish only the recent window: the page never renders more than a few hundred rows, and a
+    megabyte and a half is a poor thing to ask a phone to download."""
+    if not os.path.exists(source):
+        return 0, 0
+    with open(source, newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fieldnames = reader.fieldnames or []
+        rows = list(reader)
+    cutoff = (datetime.now(timezone.utc) + timedelta(hours=8) - timedelta(days=days)).strftime("%Y-%m-%d")
+    keep = [row for row in rows if (row.get("match_date") or "") >= cutoff]
+    keep.sort(key=lambda r: (r.get("match_date") or "", r.get("match_num") or ""), reverse=True)
+    with open(target, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(keep)
+    return len(keep), round(os.path.getsize(target) / 1024)
+
+
 def main() -> int:
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--days", type=int, default=45, help="days of history to publish")
+    args = parser.parse_args()
     os.makedirs(OUT_DIR, exist_ok=True)
-    size = 0
-    if os.path.exists(CSV_FILE):
-        shutil.copyfile(CSV_FILE, DATA_FILE)
-        size = round(os.path.getsize(DATA_FILE) / 1024)
+    kept, size = trim(CSV_FILE, DATA_FILE, args.days)
     page = (PAGE
             .replace("__HEADERS__", "[" + ",".join(f"'{h}'" for h in HEADERS) + "]")
             .replace("__GENERATED__", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
             .replace("__SIZE__", str(size))
+            .replace("__BUILD__", str(int(datetime.now(timezone.utc).timestamp())))
             .replace("__TODAY__",
                      (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d")))
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
     print(f"written {os.path.relpath(OUT_FILE, REPO_ROOT)} ({len(page) // 1024} KB shell) "
-          f"+ {os.path.relpath(DATA_FILE, REPO_ROOT)} ({size} KB)")
+          f"+ {os.path.relpath(DATA_FILE, REPO_ROOT)} ({size} KB, {kept} rows, last {args.days} days)")
     return 0
 
 

@@ -85,7 +85,7 @@
 <body>
 <h1>盘口初盘 / 收盘归档</h1>
 <div class="sub">数据 <code>odds_open_close.csv</code>（与本页同目录），GitHub Actions 每小时采集；
-本页每 10 分钟自动刷新。<br>生成时间 2026-12-09 12:24 UTC，数据文件 1543 KB</div>
+本页每 10 分钟自动刷新。<br>生成时间 2026-12-09 12:29 UTC，数据文件 110 KB</div>
 
 <div class="cards">
   <div class="card"><b id="c-total">—</b><span>总场次</span></div>
@@ -112,7 +112,8 @@
 <div class="wrap">
 <table id="t">
 <thead><tr id="head"></tr></thead>
-<tbody id="body"><tr><td class="empty">加载数据中…</td></tr></tbody>
+<tbody id="body"><tr><td class="empty">正在加载数据…<br>
+<span style="font-size:12px">首次打开约需 1–3 秒</span></td></tr></tbody>
 </table>
 </div>
 
@@ -127,6 +128,7 @@
 <script>
 const HEADERS = ['日期','编号','联赛','比赛','开球','竞彩 初→收','让球 初→收','欧赔 初→收','亚盘 初→收','大小球 初→收','Bet365 初→收','比分','半场','胜平负','让球结果','快照'];
 const TODAY = '2026-12-09';
+const BUILD = '1796819345';
 const LIMIT = 400;
 const state = { rows: [], filter: 'all', sort: null, asc: true };
 
@@ -252,7 +254,7 @@ function render() {
 async function boot() {
   let raw = '';
   try {
-    const response = await fetch('odds_open_close.csv', { cache: 'no-store' });
+    const response = await fetch(`odds_open_close.csv?v=${BUILD}`, { cache: 'no-store' });
     raw = await response.text();
   } catch (error) {
     document.getElementById('body').innerHTML =
@@ -374,6 +376,14 @@ document.querySelectorAll('button[data-filter]').forEach(btn => {
     render();
   });
 });
+setTimeout(() => {
+  const body = document.getElementById('body');
+  if (body && body.textContent.includes('正在加载')) {
+    body.innerHTML = '<tr><td class="empty">加载超过 15 秒，可能是网络较慢<br>' +
+      '<span style="font-size:12px">请下拉刷新，或点此重试</span></td></tr>';
+  }
+}, 15000);
+
 window.addEventListener('error', event => {
   const body = document.getElementById('body');
   if (body && body.textContent.includes('加载数据中')) {
