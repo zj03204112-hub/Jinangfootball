@@ -274,7 +274,6 @@ function render() {
       ` data-label="${escapeHtml(HEADERS[index])}">${value}</td>`).join('') + '</tr>'
   ).join('') || '<tr><td class="empty">没有符合条件的场次</td></tr>';
 
-  const wantDate = document.getElementById('date').value;
   const dayNote = wantDate
     ? (wantDate === TODAY ? '今天' : wantDate)
     : '全部';
@@ -406,6 +405,12 @@ document.querySelectorAll('button[data-filter]').forEach(btn => {
       .forEach(other => other.classList.toggle('on', other === btn));
     render();
   });
+});
+window.addEventListener('error', event => {
+  const body = document.getElementById('body');
+  if (body && body.textContent.includes('加载数据中')) {
+    body.innerHTML = `<tr><td class="empty">页面脚本出错：${escapeHtml(event.message)}，请刷新</td></tr>`;
+  }
 });
 boot();
 </script>

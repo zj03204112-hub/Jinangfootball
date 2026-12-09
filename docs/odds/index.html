@@ -85,7 +85,7 @@
 <body>
 <h1>盘口初盘 / 收盘归档</h1>
 <div class="sub">数据 <code>odds_open_close.csv</code>（与本页同目录），GitHub Actions 每小时采集；
-本页每 10 分钟自动刷新。<br>生成时间 2026-12-09 12:15 UTC，数据文件 1543 KB</div>
+本页每 10 分钟自动刷新。<br>生成时间 2026-12-09 12:24 UTC，数据文件 1543 KB</div>
 
 <div class="cards">
   <div class="card"><b id="c-total">—</b><span>总场次</span></div>
@@ -242,7 +242,6 @@ function render() {
       ` data-label="${escapeHtml(HEADERS[index])}">${value}</td>`).join('') + '</tr>'
   ).join('') || '<tr><td class="empty">没有符合条件的场次</td></tr>';
 
-  const wantDate = document.getElementById('date').value;
   const dayNote = wantDate
     ? (wantDate === TODAY ? '今天' : wantDate)
     : '全部';
@@ -374,6 +373,12 @@ document.querySelectorAll('button[data-filter]').forEach(btn => {
       .forEach(other => other.classList.toggle('on', other === btn));
     render();
   });
+});
+window.addEventListener('error', event => {
+  const body = document.getElementById('body');
+  if (body && body.textContent.includes('加载数据中')) {
+    body.innerHTML = `<tr><td class="empty">页面脚本出错：${escapeHtml(event.message)}，请刷新</td></tr>`;
+  }
 });
 boot();
 </script>
