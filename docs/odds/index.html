@@ -85,7 +85,7 @@
 <body>
 <h1>盘口初盘 / 收盘归档</h1>
 <div class="sub">数据 <code>odds_open_close.csv</code>（与本页同目录），GitHub Actions 每小时采集；
-本页每 10 分钟自动刷新。<br>生成时间 2026-12-09 12:07 UTC，数据文件 1543 KB</div>
+本页每 10 分钟自动刷新。<br>生成时间 2026-12-09 12:15 UTC，数据文件 1543 KB</div>
 
 <div class="cards">
   <div class="card"><b id="c-total">—</b><span>总场次</span></div>
@@ -126,6 +126,7 @@
 
 <script>
 const HEADERS = ['日期','编号','联赛','比赛','开球','竞彩 初→收','让球 初→收','欧赔 初→收','亚盘 初→收','大小球 初→收','Bet365 初→收','比分','半场','胜平负','让球结果','快照'];
+const TODAY = '2026-12-09';
 const LIMIT = 400;
 const state = { rows: [], filter: 'all', sort: null, asc: true };
 
@@ -241,7 +242,12 @@ function render() {
       ` data-label="${escapeHtml(HEADERS[index])}">${value}</td>`).join('') + '</tr>'
   ).join('') || '<tr><td class="empty">没有符合条件的场次</td></tr>';
 
-  document.getElementById('count').textContent = `显示 ${rows.length} / ${state.rows.length} 场`;
+  const wantDate = document.getElementById('date').value;
+  const dayNote = wantDate
+    ? (wantDate === TODAY ? '今天' : wantDate)
+    : '全部';
+  document.getElementById('count').textContent =
+    `${dayNote} · 显示 ${rows.length} / ${state.rows.length} 场`;
 }
 
 async function boot() {
@@ -323,10 +329,19 @@ async function boot() {
   state.rows.forEach(row => {
     if (row.match_date) dates[row.match_date] = (dates[row.match_date] || 0) + 1;
   });
-  document.getElementById('date').innerHTML = '<option value="">全部日期</option>' +
-    Object.keys(dates).sort().reverse()
-      .map(day => `<option value="${escapeHtml(day)}">${escapeHtml(day)} (${dates[day]})</option>`)
-      .join('');
+  // 手机上几百个日期不好翻，只列最近 90 天，选「全部日期」仍可看完整归档
+  const allDays = Object.keys(dates).sort().reverse();
+  const days = allDays.slice(0, 90);
+  const defaultDay = allDays.includes(TODAY) ? TODAY : (allDays[0] || '');
+  document.getElementById('date').innerHTML =
+    '<option value="">全部日期</option>' +
+    (days.includes(defaultDay) ? '' : `<option value="${escapeHtml(defaultDay)}" selected>` +
+      `${escapeHtml(defaultDay)} (${dates[defaultDay] || 0})</option>`) +
+    days.map(day => {
+      const label = day === TODAY ? `${day} 今天` : day;
+      return `<option value="${escapeHtml(day)}"${day === defaultDay ? ' selected' : ''}>` +
+        `${escapeHtml(label)} (${dates[day]})</option>`;
+    }).join('');
 
   const leagues = {};
   state.rows.forEach(row => {

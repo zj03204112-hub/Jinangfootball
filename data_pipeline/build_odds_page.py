@@ -18,7 +18,7 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV_FILE = os.path.join(REPO_ROOT, "data", "odds_archive", "odds_open_close.csv")
@@ -158,6 +158,7 @@ PAGE = """<!doctype html>
 
 <script>
 const HEADERS = __HEADERS__;
+const TODAY = '__TODAY__';
 const LIMIT = 400;
 const state = { rows: [], filter: 'all', sort: null, asc: true };
 
@@ -273,7 +274,12 @@ function render() {
       ` data-label="${escapeHtml(HEADERS[index])}">${value}</td>`).join('') + '</tr>'
   ).join('') || '<tr><td class="empty">没有符合条件的场次</td></tr>';
 
-  document.getElementById('count').textContent = `显示 ${rows.length} / ${state.rows.length} 场`;
+  const wantDate = document.getElementById('date').value;
+  const dayNote = wantDate
+    ? (wantDate === TODAY ? '今天' : wantDate)
+    : '全部';
+  document.getElementById('count').textContent =
+    `${dayNote} · 显示 ${rows.length} / ${state.rows.length} 场`;
 }
 
 async function boot() {
@@ -355,10 +361,19 @@ async function boot() {
   state.rows.forEach(row => {
     if (row.match_date) dates[row.match_date] = (dates[row.match_date] || 0) + 1;
   });
-  document.getElementById('date').innerHTML = '<option value="">全部日期</option>' +
-    Object.keys(dates).sort().reverse()
-      .map(day => `<option value="${escapeHtml(day)}">${escapeHtml(day)} (${dates[day]})</option>`)
-      .join('');
+  // 手机上几百个日期不好翻，只列最近 90 天，选「全部日期」仍可看完整归档
+  const allDays = Object.keys(dates).sort().reverse();
+  const days = allDays.slice(0, 90);
+  const defaultDay = allDays.includes(TODAY) ? TODAY : (allDays[0] || '');
+  document.getElementById('date').innerHTML =
+    '<option value="">全部日期</option>' +
+    (days.includes(defaultDay) ? '' : `<option value="${escapeHtml(defaultDay)}" selected>` +
+      `${escapeHtml(defaultDay)} (${dates[defaultDay] || 0})</option>`) +
+    days.map(day => {
+      const label = day === TODAY ? `${day} 今天` : day;
+      return `<option value="${escapeHtml(day)}"${day === defaultDay ? ' selected' : ''}>` +
+        `${escapeHtml(label)} (${dates[day]})</option>`;
+    }).join('');
 
   const leagues = {};
   state.rows.forEach(row => {
@@ -409,7 +424,9 @@ def main() -> int:
     page = (PAGE
             .replace("__HEADERS__", "[" + ",".join(f"'{h}'" for h in HEADERS) + "]")
             .replace("__GENERATED__", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
-            .replace("__SIZE__", str(size)))
+            .replace("__SIZE__", str(size))
+            .replace("__TODAY__",
+                     (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d")))
     with open(OUT_FILE, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
     print(f"written {os.path.relpath(OUT_FILE, REPO_ROOT)} ({len(page) // 1024} KB shell) "
