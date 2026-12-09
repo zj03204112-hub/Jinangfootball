@@ -133,6 +133,7 @@ PAGE = """<!doctype html>
 
 <div class="bar">
   <input type="search" id="q" placeholder="搜索球队 / 联赛 / 编号">
+  <select id="date"><option value="">全部日期</option></select>
   <select id="league"><option value="">全部联赛</option></select>
   <button data-filter="all" class="on">全部</button>
   <button data-filter="live">待开赛</button>
@@ -147,8 +148,13 @@ PAGE = """<!doctype html>
 </table>
 </div>
 
-<footer>点击表头可排序。「初→收」显示收盘价；右侧百分比是主队赔率从初盘到收盘的变化，
-红色表示赔率缩短（热度上升）。数据每小时由 <code>odds-archive.yml</code> 采集并提交。</footer>
+<footer>
+点击表头可排序。「初→收」显示收盘价，右侧百分比是主队方向的变化：<br>
+· <b style="color:var(--up)">红色</b> = 资金流入（赔率下跌 / 水位上涨）　
+· <b style="color:var(--down)">绿色</b> = 资金流出（赔率上涨 / 水位下跌）<br>
+亚盘与大小球的水位按「涨红跌绿」；其余赔率按「跌红涨绿」。数据每小时由
+<code>odds-archive.yml</code> 采集并提交。
+</footer>
 
 <script>
 const HEADERS = __HEADERS__;
@@ -171,19 +177,26 @@ function firstNumber(value) {
   return Number.isFinite(n) ? n : null;
 }
 
-function pairCell(open, close, line) {
+function pairCell(open, close, line, kind) {
   const shown = splitTriple(close) || splitTriple(open);
   if (!shown) return '—';
   let out = shown.map(part => escapeHtml(part)).join("<span class='sep'>/</span>");
+  // 盘口线本身移动时单独标出，水位的百分比就失去意义了
+  const before = splitTriple(open), after = splitTriple(close);
+  if (before && after && before[1] && after[1] && before[1] !== after[1]) {
+    out += `<span class='tag'>盘口 ${escapeHtml(before[1])}→${escapeHtml(after[1])}</span>`;
+  }
   if (line && /^-?[0-9]+(\\.[0-9]+)?$/.test(String(line).trim())) {
     out += `<span class='tag'>${escapeHtml(line)}</span>`;
   }
   const a = firstNumber(open), b = firstNumber(close);
   if (a && b && a !== b) {
     const change = (b - a) / a * 100;
-    if (Math.abs(change) >= 0.5) {
-      const cls = change < 0 ? 'down' : 'up';
-      out += `<span class='mv ${cls}'>${change > 0 ? '+' : ''}${change.toFixed(0)}%</span>`;
+    if (Math.abs(change) >= 0.3) {
+      // 水位：涨=红（资金流入），跌=绿；赔率：跌=红，涨=绿
+      const rising = change > 0;
+      const hot = kind === 'water' ? rising : !rising;
+      out += `<span class='mv ${hot ? 'up' : 'down'}'>${rising ? '+' : ''}${change.toFixed(1)}%</span>`;
     }
   }
   return out;
@@ -230,10 +243,12 @@ function driftOf(row) {
 function render() {
   const needle = document.getElementById('q').value.trim().toLowerCase();
   const league = document.getElementById('league').value;
+  const wantDate = document.getElementById('date').value;
   let rows = state.rows.filter(row => {
     if (state.filter === 'live' && row.__done) return false;
     if (state.filter === 'done' && !row.__done) return false;
     if (league && row.league !== league) return false;
+    if (wantDate && row.match_date !== wantDate) return false;
     if (needle) {
       const hay = `${row.home} ${row.away} ${row.league} ${row.match_num}`.toLowerCase();
       if (!hay.includes(needle)) return false;
@@ -286,13 +301,13 @@ async function boot() {
     row.__cells = [
       escapeHtml(row.match_date), escapeHtml(row.match_num), escapeHtml(row.league), title,
       escapeHtml(kickoff),
-      pairCell(row.spf_open, row.spf_close),
-      pairCell(row.hhad_open, row.hhad_close, line),
-      pairCell(row.eu_open, row.eu_close),
-      pairCell(row.asian_open, row.asian_close),
-      pairCell(row.dxq_open, row.dxq_close),
+      pairCell(row.spf_open, row.spf_close, '', 'odds'),
+      pairCell(row.hhad_open, row.hhad_close, line, 'odds'),
+      pairCell(row.eu_open, row.eu_close, '', 'odds'),
+      pairCell(row.asian_open, row.asian_close, '', 'water'),
+      pairCell(row.dxq_open, row.dxq_close, '', 'water'),
       pairCell(row.b365_open, row.b365_close,
-               row.b365_changes ? `${row.b365_changes}次` : ''),
+               row.b365_changes ? `${row.b365_changes}次` : '', 'odds'),
       score,
       `<span class='ht'>${escapeHtml(row.half_score || '—')}</span>`,
       escapeHtml(row.result_spf || '—'), escapeHtml(row.result_hhad || '—'),
@@ -336,6 +351,15 @@ async function boot() {
       `${escapeHtml(row.match_date)} · ${drift.source} ${drift.before} → ${drift.after}</div>`;
   }).join('') || '<div><b>暂无变化</b>收盘价与初盘一致</div>';
 
+  const dates = {};
+  state.rows.forEach(row => {
+    if (row.match_date) dates[row.match_date] = (dates[row.match_date] || 0) + 1;
+  });
+  document.getElementById('date').innerHTML = '<option value="">全部日期</option>' +
+    Object.keys(dates).sort().reverse()
+      .map(day => `<option value="${escapeHtml(day)}">${escapeHtml(day)} (${dates[day]})</option>`)
+      .join('');
+
   const leagues = {};
   state.rows.forEach(row => {
     if (row.league) leagues[row.league] = (leagues[row.league] || 0) + 1;
@@ -359,6 +383,7 @@ async function boot() {
 
 document.getElementById('q').addEventListener('input', render);
 document.getElementById('league').addEventListener('change', render);
+document.getElementById('date').addEventListener('change', render);
 document.querySelectorAll('button[data-filter]').forEach(btn => {
   btn.addEventListener('click', () => {
     state.filter = btn.dataset.filter;
