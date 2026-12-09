@@ -1,0 +1,55 @@
+name: Archive odds open and close
+
+# Keeps data/odds_archive/odds_open_close.csv current: the first price seen for a fixture is
+# stored as its opening price, the last one before kick-off as its closing price, and the score
+# plus the 1X2 and handicap results are filled once 500.com publishes them. Nothing is
+# overwritten after kick-off, so the file stays a record of what was on screen.
+
+on:
+  schedule:
+    # hourly, a few minutes past the hour to stay clear of the fixture-list refresh
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "500.com lookback in days"
+        required: false
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect opening and closing prices
+        env:
+          LOOKBACK: ${{ inputs.days || '4' }}
+        run: python data_pipeline/archive_odds.py --days "$LOOKBACK"
+
+      - name: Show coverage
+        run: python data_pipeline/archive_odds.py --report
+
+      - name: Commit the archive
+        run: |
+          git config user.name "odds-archive-bot"
+          git config user.email "odds-archive@users.noreply.github.com"
+          git add data/odds_archive/odds_open_close.csv
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "auto: odds open/close archive $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
