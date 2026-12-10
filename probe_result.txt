@@ -1,0 +1,36 @@
+=== sgodds data -> HTTP 200, 81436 bytes  (https://sgodds.com/football/data)
+<!DOCTYPE html><html lang="en"><head><script>var __ezHttpConsent={setByCat:function(src,tagType,attributes,category,force,customSetScriptFn=null){var setScript=function(){if(force||window.ezTcfConsent[category]){if(typeof customSetScriptFn==='function'){customSetScriptFn();}else{var scriptElement=do
+
+=== sgodds home -> HTTP 200, 93830 bytes  (https://sgodds.com/)
+<!DOCTYPE html><html lang="en"><head><script>var __ezHttpConsent={setByCat:function(src,tagType,attributes,category,force,customSetScriptFn=null){var setScript=function(){if(force||window.ezTcfConsent[category]){if(typeof customSetScriptFn==='function'){customSetScriptFn();}else{var scriptElement=do
+
+=== sofascore -> HTTP 403, 48 bytes  (https://api.sofascore.com/api/v1/sport/football/events/live)
+{"error": {"code": 403, "reason": "Forbidden" }}
+
+=== titan 1x2d -> HTTP 200, 435883 bytes  (https://1x2d.titan007.com/3073117.js)
+﻿var matchname="UEFA Champions League";
+var matchname_cn="欧冠杯";
+var matchname_f="歐冠盃";
+
+
+=== 500 odds -> HTTP 000, 435883 bytes  (https://odds.500.com/)
+﻿var matchname="UEFA Champions League";
+var matchname_cn="欧冠杯";
+var matchname_f="歐冠盃";
+
+
+=== sgodds CSV 链接
+href="/downloads/sgodds-1796863201-english-premier.csv"
+href="/downloads/sgodds-1796863261-a-league.csv"
+href="/downloads/sgodds-1796863321-dutch-league.csv"
+href="/downloads/sgodds-1796863381-english-league-champ.csv"
+href="/downloads/sgodds-1796863442-french-league.csv"
+href="/downloads/sgodds-1796863501-german-league.csv"
+href="/downloads/sgodds-1796863561-italian-league.csv"
+href="/downloads/sgodds-1796863621-j-league.csv"
+href="/downloads/sgodds-1796863682-k-league.csv"
+href="/downloads/sgodds-1796863741-spanish-league.csv"
+href="/downloads/sgodds-1796863802-swedish-league.csv"
+href="/downloads/sgodds-1796863861-us-soccer-league.csv"
+=== 页面前 800 字
+<!DOCTYPE html><html lang="en"><head><script>var __ezHttpConsent={setByCat:function(src,tagType,attributes,category,force,customSetScriptFn=null){var setScript=function(){if(force||window.ezTcfConsent[category]){if(typeof customSetScriptFn==='function'){customSetScriptFn();}else{var scriptElement=document.createElement(tagType);scriptElement.src=src;attributes.forEach(function(attr){for(var key in attr){if(attr.hasOwnProperty(key)){scriptElement.setAttribute(key,attr[key]);}}});var firstScript=document.getElementsByTagName(tagType)[0];firstScript.parentNode.insertBefore(scriptElement,firstScript);}}};if(force||(window.ezTcfConsent&&window.ezTcfConsent.loaded)){setScript();}else if(typeof getEzConsentData==="function"){getEzConsentData().then(function(ezTcfConsent){if(ezTcfConsent&&ezTcfCon
