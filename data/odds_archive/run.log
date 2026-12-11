@@ -29,7 +29,23 @@ rows 7098
   胜平负结果        7055/7098   99.4%
   让球结果         7055/7098   99.4%
   已收盘 17/7098
---- asian movement 2026-12-11T05:28Z
+--- sgodds markets 2026-12-11T05:37Z
+联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
+  english-premier: 30 场在窗口内（累计 30 场）
+  spanish-league: 23 场在窗口内（累计 53 场）
+  italian-league: 22 场在窗口内（累计 75 场）
+  german-league: 18 场在窗口内（累计 93 场）
+  french-league: 18 场在窗口内（累计 111 场）
+  dutch-league: 17 场在窗口内（累计 128 场）
+  english-league-champ: 36 场在窗口内（累计 164 场）
+  j-league: 20 场在窗口内（累计 184 场）
+  k-league: 6 场在窗口内（累计 190 场）
+  a-league: 9 场在窗口内（累计 199 场）
+  swedish-league: 0 场在窗口内（累计 199 场）
+  us-soccer-league: 9 场在窗口内（累计 208 场）
+完成：新增 208，更新 0，共 208 场，盘口变动 0 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+sgodds_markets: 208 场  亚盘 200  1X2 208  盘口变动 0
+--- asian movement 2026-12-11T05:37Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
@@ -39,9 +55,9 @@ asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 欧协联 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: <urlopen error timed out>），用缓存
-  honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: <urlopen error timed out>），用缓存
-  honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: <urlopen error timed out>），用缓存
+  honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: The read operation timed ），用缓存
   honghuo: 欧罗巴 失败（honghuo sports/basetournav failed: <urlopen error timed out>），用缓存
 written docs/odds/matches.json  10 场  欧指 0 家数据齐全 亚指 10 场  11 KB
 written docs/odds/index.html (16 KB)
