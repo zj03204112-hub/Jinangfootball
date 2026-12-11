@@ -50,6 +50,17 @@ jobs:
           python data_pipeline/archive_odds.py --days "$LOOKBACK" 2>&1 | tee data/odds_archive/run.log
           python data_pipeline/archive_odds.py --report 2>&1 | tee -a data/odds_archive/run.log
 
+      # sgodds 是唯一能给全部市场的地方，而且只有 Actions 能连上
+      - name: Collect the sgodds market set
+        id: sgodds
+        continue-on-error: true
+        run: |
+          {
+            echo "--- sgodds markets $(date -u +%Y-%m-%dT%H:%MZ)"
+            python data_pipeline/collect_sgodds_markets.py --days 10
+            python data_pipeline/collect_sgodds_markets.py --report
+          } 2>&1 | tee -a data/odds_archive/run.log
+
       # 变盘历史开赛后即被删除，所以这一步必须留下日志：静默失败会白跑一整天
       - name: Record the Asian line movement
         id: movement
@@ -92,6 +103,7 @@ jobs:
           git config user.email "odds-archive@users.noreply.github.com"
           git add -f data/odds_archive/odds_open_close.csv \
                      data/odds_archive/asian_movement.csv \
+                     data/odds_archive/sgodds_markets.csv \
                      data/odds_archive/run.log \
                      docs/odds/index.html docs/odds/table.html docs/odds/matches.json \
                      docs/odds/odds_open_close.csv
