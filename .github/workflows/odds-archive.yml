@@ -34,7 +34,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -57,7 +57,7 @@ jobs:
           {
             echo "--- asian movement $(date -u +%Y-%m-%dT%H:%MZ)"
             python data_pipeline/collect_asian_movement.py \
-              --csv data/odds_archive/asian_movement.csv
+              --csv data/odds_archive/asian_movement.csv --budget "${MOVE_BUDGET:-600}"
           } 2>&1 | tee -a data/odds_archive/run.log
           echo "rows=$(($(wc -l < data/odds_archive/asian_movement.csv) - 1))" >> "$GITHUB_OUTPUT"
 

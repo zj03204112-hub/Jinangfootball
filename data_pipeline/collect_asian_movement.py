@@ -30,6 +30,7 @@ import csv
 import os
 import sqlite3
 import sys
+import time
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,10 +108,12 @@ def main() -> int:
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--limit", type=int, default=0, help="only the first N fixtures")
     parser.add_argument("--csv", default="", help="merge into this CSV instead of SQLite")
+    parser.add_argument("--budget", type=float, default=420.0,
+                        help="stop after this many seconds (the runner kills a job at 20 min)")
     args = parser.parse_args()
 
     if args.csv:
-        return run_csv(args.csv)
+        return run_csv(args.csv, args.budget)
     connection = sqlite3.connect(DB)
     connection.executescript(SCHEMA)
     connection.row_factory = sqlite3.Row
@@ -178,14 +181,25 @@ def main() -> int:
     return 0
 
 
-def run_csv(path: str) -> int:
-    """The Actions path: merge into a committed CSV, keyed on fixture and bookmaker."""
-    fixtures = source.fixtures()
-    print(f"待采集 {len(fixtures)} 场")
+def run_csv(path: str, budget: float = 420.0) -> int:
+    """The Actions path: merge into a committed CSV, keyed on fixture and bookmaker.
+
+    500.com answers this runner slowly and sometimes not at all, and a job that runs past the
+    workflow timeout is cancelled before it can commit anything. So the run has a wall-clock
+    budget: whatever was gathered before it runs out still gets written.
+    """
+    started = time.time()
+    fixtures = source.fixtures() or {}
+    print(f"待采集 {len(fixtures)} 场，预算 {budget:.0f} 秒", flush=True)
     rows = load_csv(path)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     written = 0
+    visited = 0
     for index, fid in enumerate(fixtures, 1):
+        if time.time() - started > budget:
+            print(f"  预算用尽，停在 {index - 1}/{len(fixtures)}", flush=True)
+            break
+        visited = index
         title = source.title_of(fid)
         if not title:
             continue
@@ -214,13 +228,15 @@ def run_csv(path: str) -> int:
             rows[key] = row
             written += 1
         if index % 5 == 0:
-            print(f"  {index}/{len(fixtures)}")
+            print(f"  {index}/{len(fixtures)}  已写 {written} 行  "
+                  f"用时 {time.time() - started:.0f}s", flush=True)
     save_csv(path, rows)
     moved = sum(1 for r in rows.values()
                 if r.get("opening_line_num") not in ("", None)
                 and r.get("closing_line_num") not in ("", None)
                 and str(r["opening_line_num"]) != str(r["closing_line_num"]))
-    print(f"完成：本次写入 {written} 行，CSV 共 {len(rows)} 行，其中盘口变动 {moved} 行 → {path}")
+    print(f"完成：访问 {visited} 场，写入 {written} 行，CSV 共 {len(rows)} 行，"
+          f"其中盘口变动 {moved} 行，用时 {time.time() - started:.0f}s → {path}")
     return 0
 
 
