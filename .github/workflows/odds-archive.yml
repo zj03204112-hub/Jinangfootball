@@ -4,11 +4,19 @@ name: Archive odds open and close
 # stored as its opening price, the last one before kick-off as its closing price, and the score
 # plus the 1X2 and handicap results are filled once 500.com publishes them. Nothing is
 # overwritten after kick-off, so the file stays a record of what was on screen.
+#
+# It also records the Asian line's travel from opening to closing in
+# data/odds_archive/asian_movement.csv. 500.com deletes that history at kick-off, so the value
+# comes from being collected repeatedly, not from any single run.
+#
+# GitHub fires scheduled workflows unreliably — a few runs a day at best, not the sixty that "17 *"
+# implies — so a second cron is declared at :47 to double the chances, and every run leaves its
+# own log in the repository so a silent failure can be seen afterwards.
 
 on:
   schedule:
-    # hourly, a few minutes past the hour to stay clear of the fixture-list refresh
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
     inputs:
       days:
@@ -26,7 +34,7 @@ concurrency:
 jobs:
   archive:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -37,34 +45,59 @@ jobs:
       - name: Collect opening and closing prices
         env:
           LOOKBACK: ${{ inputs.days || '4' }}
-        run: python data_pipeline/archive_odds.py --days "$LOOKBACK"
+        run: |
+          mkdir -p data/odds_archive
+          python data_pipeline/archive_odds.py --days "$LOOKBACK" 2>&1 | tee data/odds_archive/run.log
+          python data_pipeline/archive_odds.py --report 2>&1 | tee -a data/odds_archive/run.log
 
-      - name: Show coverage
-        run: python data_pipeline/archive_odds.py --report
-
+      # 变盘历史开赛后即被删除，所以这一步必须留下日志：静默失败会白跑一整天
       - name: Record the Asian line movement
-        continue-on-error: true
-        run: python data_pipeline/collect_asian_movement.py --csv data/odds_archive/asian_movement.csv
+        id: movement
+        run: |
+          {
+            echo "--- asian movement $(date -u +%Y-%m-%dT%H:%MZ)"
+            python data_pipeline/collect_asian_movement.py \
+              --csv data/odds_archive/asian_movement.csv
+          } 2>&1 | tee -a data/odds_archive/run.log
+          echo "rows=$(($(wc -l < data/odds_archive/asian_movement.csv) - 1))" >> "$GITHUB_OUTPUT"
+
+      - name: Report movement coverage
+        run: |
+          python - <<'PY' 2>&1 | tee -a data/odds_archive/run.log
+          import csv
+          rows = list(csv.DictReader(open("data/odds_archive/asian_movement.csv", encoding="utf-8")))
+          moved = [r for r in rows
+                   if r.get("opening_line_num") not in ("", None)
+                   and r.get("closing_line_num") not in ("", None)
+                   and r["opening_line_num"] != r["closing_line_num"]]
+          fixtures = {r["fid"] for r in rows}
+          print(f"asan_movement: {len(rows)} 行 / {len(fixtures)} 场 / 盘口变动 {len(moved)} 行")
+          PY
 
       - name: Collect per-match markets
         continue-on-error: true
-        run: python data_pipeline/build_match_detail.py --days 2 --limit 20
+        run: python data_pipeline/build_match_detail.py --days 2 --limit 20 2>&1 | tee -a data/odds_archive/run.log
 
       - name: Rebuild the public pages
+        continue-on-error: true
         run: |
-          python data_pipeline/build_match_page.py
-          python data_pipeline/build_odds_page.py
+          python data_pipeline/build_match_page.py 2>&1 | tee -a data/odds_archive/run.log
+          python data_pipeline/build_odds_page.py 2>&1 | tee -a data/odds_archive/run.log
 
-      - name: Commit the archive and the page
+      # 即使上面某一步失败，也要把已经采到的数据提交上去
+      - name: Commit the archive, the movement and the log
+        if: always()
         run: |
           git config user.name "odds-archive-bot"
           git config user.email "odds-archive@users.noreply.github.com"
-          git add data/odds_archive/odds_open_close.csv data/odds_archive/asian_movement.csv \
-                  docs/odds/index.html docs/odds/table.html docs/odds/matches.json \
-                  docs/odds/odds_open_close.csv
+          git add -f data/odds_archive/odds_open_close.csv \
+                     data/odds_archive/asian_movement.csv \
+                     data/odds_archive/run.log \
+                     docs/odds/index.html docs/odds/table.html docs/odds/matches.json \
+                     docs/odds/odds_open_close.csv
           if git diff --staged --quiet; then
             echo "no change"
           else
-            git commit -m "auto: odds open/close archive $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "auto: odds archive $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
