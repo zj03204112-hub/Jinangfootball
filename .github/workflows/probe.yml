@@ -1,7 +1,7 @@
 name: Probe source access
 
-# 一次性探测：GitHub 的出口网络能否访问这些数据源。
-# 本地网络到 sgodds / sofascore / 球探都被挡，Actions 的出口不同，先确认它能不能代劳。
+# 一次性探测：GitHub 的出口网络能否访问这些数据源，以及 sgodds 的 CSV 到底有哪些列。
+# 本地网络到 sgodds / 球探都被挡，Actions 的出口不同。
 # 结果写进 probe_result.txt 并提交，方便直接读取。
 
 on:
@@ -28,22 +28,36 @@ jobs:
               -H 'Accept: text/html,application/json,*/*' "$url")
             size=$(wc -c < /tmp/body)
             echo "=== $name -> HTTP $code, ${size} bytes  ($url)"
-            head -c 300 /tmp/body | tr -d '\r' | head -3
-            echo
-            echo
           }
           probe "sgodds data"  "https://sgodds.com/football/data"
-          probe "sgodds home"  "https://sgodds.com/"
-          probe "sofascore"    "https://api.sofascore.com/api/v1/sport/football/events/live"
+          probe "odds.500.com" "https://odds.500.com/"
+          probe "www.500.com"  "https://www.500.com/static/public/jczq/xml/hisdata/2026/1210/match.xml"
           probe "titan 1x2d"   "https://1x2d.titan007.com/3073117.js"
-          probe "500 odds"     "https://odds.500.com/"
-
-          echo "=== sgodds CSV 链接"
-          curl -sL -m 30 -H 'User-Agent: Mozilla/5.0' https://sgodds.com/football/data \
-            | grep -oE 'href="[^"]*\.csv"' | head -20
-          echo "=== 页面前 800 字"
-          curl -sL -m 30 -H 'User-Agent: Mozilla/5.0' https://sgodds.com/football/data | head -c 800
           echo
+
+          echo "=== sgodds CSV 链接（英文英超）"
+          INDEX=$(curl -sL -m 30 -H 'User-Agent: Mozilla/5.0' https://sgodds.com/football/data)
+          CSV=$(echo "$INDEX" | grep -oE 'href="[^"]*english-premier\.csv"' | head -1 | sed 's/href="//;s/"$//')
+          echo "CSV 路径: $CSV"
+          echo
+          if [ -n "$CSV" ]; then
+            case "$CSV" in
+              http*) URL="$CSV" ;;
+              *) URL="https://sgodds.com${CSV}" ;;
+            esac
+            echo "=== 下载 $URL"
+            curl -sL -m 60 -H 'User-Agent: Mozilla/5.0' "$URL" -o /tmp/pl.csv
+            echo "文件大小: $(wc -c < /tmp/pl.csv) 字节"
+            echo
+            echo "=== 表头（全部列，逗号分隔）"
+            head -1 /tmp/pl.csv
+            echo
+            echo "=== 前 3 行数据"
+            head -4 /tmp/pl.csv | tail -3
+            echo
+            echo "=== 逐列编号"
+            head -1 /tmp/pl.csv | tr ',' '\n' | nl
+          fi
 
       - name: Commit the probe result
         run: |
