@@ -327,12 +327,22 @@ def main() -> int:
     args = parser.parse_args()
 
     # GitHub Actions 上没有本地数据库，所以战绩/排名/伤停从预计算的 context.json 读
-    has_db = os.path.exists(DB)
+    has_db = False
     connection = None
     context = {}
-    if has_db:
-        connection = sqlite3.connect(DB)
-        connection.row_factory = sqlite3.Row
+    if os.path.exists(DB):
+        # 仓库里也有一份数据库，但它不一定带着分析层需要的表，所以要试一下再决定
+        try:
+            connection = sqlite3.connect(DB)
+            connection.row_factory = sqlite3.Row
+            connection.execute("SELECT 1 FROM jc_history LIMIT 1").fetchone()
+            has_db = True
+        except sqlite3.Error:
+            connection = None
+            has_db = False
+    if not has_db and os.path.exists(CONTEXT_FILE):
+        with open(CONTEXT_FILE, encoding="utf-8") as handle:
+            context = json.load(handle)
     elif os.path.exists(CONTEXT_FILE):
         with open(CONTEXT_FILE, encoding="utf-8") as handle:
             context = json.load(handle)
