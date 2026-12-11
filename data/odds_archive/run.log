@@ -1,0 +1,51 @@
+live: 0 场在售已更新
+500: 20 场已合并（回看 4 天）
+written data/odds_archive/odds_open_close.csv
+rows 7098
+  竞彩初盘           17/7098    0.2%
+  竞彩收盘           17/7098    0.2%
+  让球初盘           17/7098    0.2%
+  让球收盘           17/7098    0.2%
+  欧赔初盘         7039/7098   99.2%
+  欧赔收盘         7039/7098   99.2%
+  亚盘初盘         7088/7098   99.9%
+  亚盘收盘         7088/7098   99.9%
+  大小球初盘        7038/7098   99.2%
+  大小球收盘        7038/7098   99.2%
+  胜平负结果        7055/7098   99.4%
+  让球结果         7055/7098   99.4%
+  已收盘 17/7098
+rows 7098
+  竞彩初盘           17/7098    0.2%
+  竞彩收盘           17/7098    0.2%
+  让球初盘           17/7098    0.2%
+  让球收盘           17/7098    0.2%
+  欧赔初盘         7039/7098   99.2%
+  欧赔收盘         7039/7098   99.2%
+  亚盘初盘         7088/7098   99.9%
+  亚盘收盘         7088/7098   99.9%
+  大小球初盘        7038/7098   99.2%
+  大小球收盘        7038/7098   99.2%
+  胜平负结果        7055/7098   99.4%
+  让球结果         7055/7098   99.4%
+  已收盘 17/7098
+--- asian movement 2026-12-11T05:04Z
+Traceback (most recent call last):
+  File "/home/runner/work/Jinangfootball/Jinangfootball/data_pipeline/collect_asian_movement.py", line 37, in <module>
+    import wu500_asia as source  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'wu500_asia'
+asan_movement: 58 行 / 10 场 / 盘口变动 19 行
+Traceback (most recent call last):
+  File "/home/runner/work/Jinangfootball/Jinangfootball/data_pipeline/build_match_detail.py", line 509, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/Jinangfootball/Jinangfootball/data_pipeline/build_match_detail.py", line 447, in main
+    "form_home": form(connection, fixture["home"], day_text) if has_db
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Jinangfootball/Jinangfootball/data_pipeline/build_match_detail.py", line 221, in form
+    rows = [dict(r) for r in connection.execute(
+                             ^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: jc_history
+written docs/odds/index.html (16 KB)
+written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (66 KB, 270 rows, last 20 days)
