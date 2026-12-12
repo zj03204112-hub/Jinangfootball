@@ -61,6 +61,17 @@ jobs:
             python data_pipeline/collect_sgodds_markets.py --report
           } 2>&1 | tee -a data/odds_archive/run.log
 
+      # 球探的全天接口：一次覆盖全联赛，每家公司都带初盘，是变盘回测的主数据源
+      - name: Record the titan line movement
+        continue-on-error: true
+        run: |
+          {
+            echo "--- titan movement $(date -u +%Y-%m-%dT%H:%MZ)"
+            python data_pipeline/collect_titan_movement.py \
+              --csv data/odds_archive/titan_movement.csv
+            python data_pipeline/collect_titan_movement.py --report
+          } 2>&1 | tee -a data/odds_archive/run.log
+
       # 变盘历史开赛后即被删除，所以这一步必须留下日志：静默失败会白跑一整天
       - name: Record the Asian line movement
         id: movement
@@ -104,6 +115,7 @@ jobs:
           git add -f data/odds_archive/odds_open_close.csv \
                      data/odds_archive/asian_movement.csv \
                      data/odds_archive/sgodds_markets.csv \
+                     data/odds_archive/titan_movement.csv \
                      data/odds_archive/run.log \
                      docs/odds/index.html docs/odds/table.html docs/odds/matches.json \
                      docs/odds/odds_open_close.csv
