@@ -33,6 +33,14 @@ jobs:
           probe "odds.500.com" "https://odds.500.com/"
           probe "www.500.com"  "https://www.500.com/static/public/jczq/xml/hisdata/2026/1210/match.xml"
           probe "titan 1x2d"   "https://1x2d.titan007.com/3073117.js"
+          echo "--- 伤停候选源"
+          probe "titan zq 分析"  "https://zq.titan007.com/analysis/3073117cn.htm"
+          probe "titan bf 赛程"  "https://bf.titan007.com/football/Next_20261212.htm"
+          probe "nowscore"      "https://www.nowscore.com/"
+          probe "nowscore 球队"  "https://www.nowscore.com/team/2818.htm"
+          probe "leisu"         "https://www.leisu.com/"
+          probe "leisu data"    "https://data.leisu.com/"
+          probe "fotmob 新接口"  "https://apigw.fotmob.com/teams?id=9825"
           echo
 
           echo "=== sgodds CSV 链接（英文英超）"
