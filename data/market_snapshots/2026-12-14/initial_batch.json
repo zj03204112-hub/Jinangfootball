@@ -1,0 +1,111 @@
+{
+  "experiment": "handicap_water_strength_A_B_C",
+  "branch": "experiment/handicap-water-strength-2026-12-14",
+  "collection_batch": "2026-12-14T04:47:00Z",
+  "timezone": "UTC",
+  "status": "initial_live_web_snapshot",
+  "important_note": "This is a web-visible snapshot, not a synchronized bookmaker API feed. Source page does not expose its exact per-bookmaker retrieval timestamp. Collection timestamp is the time this page was inspected. Do not treat this as T-12h/T-6h historical data.",
+  "matches": [
+    {
+      "match": "Juventus vs Monza",
+      "competition": "Serie A",
+      "kickoff": "2026-12-14T19:45:00Z",
+      "source": "https://m.dongqiudi.com/en/odds/54471024",
+      "source_type": "aggregator_with_bookmaker_rows",
+      "snapshot_time": "2026-12-14T04:47:00Z",
+      "one_x_two": {
+        "bookmakers": {
+          "bet365": {"home": 1.40, "draw": 4.75, "away": 7.00, "displayed_opening_comparison": {"home": 1.25, "draw": 5.75, "away": 11.00}},
+          "William Hill": {"home": 1.36, "draw": 4.60, "away": 7.50, "displayed_opening_comparison": {"home": 1.22, "draw": 6.00, "away": 11.00}},
+          "Ladbrokes": {"home": 1.40, "draw": 4.80, "away": 7.00},
+          "BetVictor": {"home": 1.36, "draw": 4.60, "away": 8.00},
+          "Interwetten": {"home": 1.40, "draw": 4.90, "away": 7.75},
+          "10Bet": {"home": 1.37, "draw": 4.60, "away": 8.00},
+          "SNAI": {"home": 1.38, "draw": 5.00, "away": 8.00},
+          "SBOBET": {"home": 1.36, "draw": 4.57, "away": 7.60},
+          "188BET": {"home": 1.39, "draw": 4.90, "away": 8.00},
+          "12Bet": {"home": 1.40, "draw": 4.80, "away": 8.00},
+          "M88": {"home": 1.40, "draw": 4.80, "away": 8.00},
+          "Easybets": {"home": 1.40, "draw": 4.70, "away": 7.40},
+          "Crown": {"home": 1.40, "draw": 5.00, "away": 7.80},
+          "Macauslot": {"home": 1.31, "draw": 4.75, "away": 7.20},
+          "HKJC": {"home": 1.26, "draw": 4.75, "away": 7.75}
+        },
+        "aggregate_current": {"home": 1.37, "draw": 4.78, "away": 7.64},
+        "aggregate_opening": {"home": 1.32, "draw": 5.09, "away": 8.46}
+      },
+      "asian_handicap": [
+        {"bookmaker": "bet365", "line": -1.25, "home": 1.88, "away": 1.98},
+        {"bookmaker": "William Hill", "line": -1.25, "home": 1.85, "away": 1.85},
+        {"bookmaker": "Pinnacle", "line": -1.25, "home": 1.86, "away": 2.05},
+        {"bookmaker": "BetVictor", "line": -1.25, "home": 1.85, "away": 1.94},
+        {"bookmaker": "Interwetten", "line": -1.5, "home": 2.05, "away": 1.70},
+        {"bookmaker": "1xBet", "line": -1.5, "home": 2.20, "away": 1.78},
+        {"bookmaker": "SBOBET", "line": -1.25, "home": 1.91, "away": 2.01},
+        {"bookmaker": "188BET", "line": -1.25, "home": 1.84, "away": 1.97},
+        {"bookmaker": "12Bet", "line": -1.25, "home": 1.90, "away": 2.02},
+        {"bookmaker": "M88", "line": -1.25, "home": 1.90, "away": 2.02},
+        {"bookmaker": "Easybets", "line": -1.25, "home": 1.87, "away": 2.01},
+        {"bookmaker": "Crown", "line": -1.25, "home": 1.90, "away": 1.99}
+      ],
+      "over_under": [
+        {"bookmaker": "bet365", "line": 2.75, "over": 1.95, "under": 1.90},
+        {"bookmaker": "William Hill", "line": 2.5, "over": 1.62, "under": 2.20},
+        {"bookmaker": "Pinnacle", "line": 2.75, "over": 1.93, "under": 1.96},
+        {"bookmaker": "Ladbrokes", "line": 2.5, "over": 1.67, "under": 2.10},
+        {"bookmaker": "BetVictor", "line": 2.75, "over": 1.90, "under": 1.90},
+        {"bookmaker": "Interwetten", "line": 2.5, "over": 1.70, "under": 2.10},
+        {"bookmaker": "1xBet", "line": 2.75, "over": 1.95, "under": 1.99},
+        {"bookmaker": "10Bet", "line": 2.75, "over": 1.87, "under": 1.94},
+        {"bookmaker": "SBOBET", "line": 2.75, "over": 1.98, "under": 1.92},
+        {"bookmaker": "188BET", "line": 2.75, "over": 1.91, "under": 1.89},
+        {"bookmaker": "12Bet", "line": 2.75, "over": 1.97, "under": 1.93},
+        {"bookmaker": "M88", "line": 2.75, "over": 1.97, "under": 1.93}
+      ],
+      "data_quality": {
+        "bookmaker_level_1x2": "partially_comparable; source shows current and opening comparison values but exact column order/semantics are platform-rendered",
+        "asian_handicap": "bookmaker rows available; most at -1.25, Interwetten and 1xBet at -1.5; do not pool across lines",
+        "over_under": "bookmaker rows available; split 2.5 and 2.75; do not pool across lines",
+        "correct_score": "not available in preview",
+        "limitations": ["Some opening comparisons are shown as arrowed values; preserve raw display before formal parser.", "Company/group independence has not yet been audited.", "No exact provider event timestamp exposed."]
+      }
+    },
+    {
+      "match": "Atalanta vs Genoa",
+      "competition": "Serie A",
+      "kickoff": "2026-12-14T17:30:00Z",
+      "source": "https://m.dongqiudi.com/en/odds/54471032",
+      "source_type": "aggregator_with_partial_bookmaker_preview",
+      "snapshot_time": "2026-12-14T04:47:00Z",
+      "one_x_two": {
+        "aggregate_current": {"home": 1.82, "draw": 3.74, "away": 3.98},
+        "aggregate_opening": {"home": 1.79, "draw": 3.73, "away": 4.01},
+        "bookmaker_preview": [
+          {"bookmaker": "bet365", "home": 1.83, "draw": 3.60, "away": 3.90},
+          {"bookmaker": "William Hill", "home": 1.83, "draw": 3.60, "away": 3.80},
+          {"bookmaker": "Ladbrokes", "home": 1.80, "draw": 3.80, "away": 4.20},
+          {"bookmaker": "BetVictor", "home": 1.80, "draw": 3.70, "away": 4.00},
+          {"bookmaker": "Interwetten", "home": 1.83, "draw": 3.80, "away": 4.20},
+          {"bookmaker": "10Bet", "home": 1.85, "draw": 3.65, "away": 3.95},
+          {"bookmaker": "SNAI", "home": 1.75, "draw": 3.75, "away": 4.25},
+          {"bookmaker": "SBOBET", "home": 1.77, "draw": 3.54, "away": 3.92},
+          {"bookmaker": "188BET", "home": 1.85, "draw": 3.60, "away": 3.90},
+          {"bookmaker": "12Bet", "home": 1.79, "draw": 3.75, "away": 3.95},
+          {"bookmaker": "M88", "home": 1.79, "draw": 3.75, "away": 3.95},
+          {"bookmaker": "Easybets", "home": 1.78, "draw": 3.60, "away": 4.00},
+          {"bookmaker": "Crown", "home": 1.81, "draw": 3.95, "away": 4.25},
+          {"bookmaker": "Macauslot", "home": 1.67, "draw": 3.95, "away": 3.87},
+          {"bookmaker": "HKJC", "home": 1.68, "draw": 3.65, "away": 3.80}
+        ]
+      },
+      "asian_handicap": {"current_line": -0.5, "opening_line": -0.75, "average_prices": {"home": 0.84, "away": 1.03}},
+      "over_under": {"current_line": 2.75, "opening_line": 2.75, "average_prices": {"over": 0.89, "under": 0.96}},
+      "data_quality": {
+        "bookmaker_level_asian_handicap": "not exposed in preview",
+        "bookmaker_level_over_under": "not exposed in preview",
+        "correct_score": "not exposed in preview",
+        "limitations": ["Asian handicap and OU prices are market aggregates, not bookmaker-specific rows.", "Do not count this match as a complete B/C bookmaker-level sample."]
+      }
+    }
+  ]
+}
