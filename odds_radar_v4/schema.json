@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "bookmakers": ["Pinnacle", "Bet365", "William Hill", "SBOBET", "澳门", "皇冠", "易胜博", "Interwetten", "188BET", "1xBet"],
+  "market_types": ["eu", "ah", "ou", "cs", "htft"],
+  "matches": [
+    {"match_id":"provider:unique-id","league":"League","kickoff":"2026-12-20T19:00:00+08:00","home":"Home FC","away":"Away FC"}
+  ],
+  "snapshots": [
+    {
+      "match_id":"provider:unique-id",
+      "bookmaker":"Pinnacle",
+      "market":"eu",
+      "selection":"1x2",
+      "open":{"home":1.90,"draw":3.40,"away":4.20},
+      "latest":{"home":1.85,"draw":3.50,"away":4.40},
+      "updated_at":"2026-12-20T12:00:00+08:00",
+      "source":"provider-or-official-page",
+      "snapshot_history":[
+        {"timestamp":"2026-12-20T06:00:00+08:00","price":{"home":1.90,"draw":3.40,"away":4.20}},
+        {"timestamp":"2026-12-20T12:00:00+08:00","price":{"home":1.85,"draw":3.50,"away":4.40}}
+      ]
+    }
+  ],
+  "events": [
+    {"match_id":"provider:unique-id","timestamp":"2026-12-20T12:00:00+08:00","bookmaker":"Pinnacle","market":"eu","selection":"home","change":"down","open":1.90,"latest":1.85,"event_type":"single_company_move"}
+  ]
+}
