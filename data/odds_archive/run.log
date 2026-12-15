@@ -29,28 +29,28 @@ rows 7152
   胜平负结果        7109/7152   99.4%
   让球结果         7109/7152   99.4%
   已收盘 17/7152
---- sgodds markets 2026-12-15T07:07Z
+--- sgodds markets 2026-12-15T11:27Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
-  english-premier: 20 场在窗口内（累计 209 场）
-  spanish-league: 20 场在窗口内（累计 209 场）
-  italian-league: 20 场在窗口内（累计 209 场）
-  german-league: 18 场在窗口内（累计 209 场）
-  french-league: 18 场在窗口内（累计 209 场）
-  dutch-league: 17 场在窗口内（累计 209 场）
-  english-league-champ: 36 场在窗口内（累计 209 场）
+  english-premier: 20 场在窗口内（累计 211 场）
+  spanish-league: 20 场在窗口内（累计 211 场）
+  italian-league: 20 场在窗口内（累计 211 场）
+  german-league: 18 场在窗口内（累计 211 场）
+  french-league: 18 场在窗口内（累计 211 场）
+  dutch-league: 17 场在窗口内（累计 211 场）
+  english-league-champ: 36 场在窗口内（累计 211 场）
   j-league: 21 场在窗口内（累计 211 场）
   k-league: 6 场在窗口内（累计 211 场）
   a-league: 10 场在窗口内（累计 211 场）
   swedish-league: 0 场在窗口内（累计 211 场）
   us-soccer-league: 6 场在窗口内（累计 211 场）
-完成：新增 2，更新 190，共 211 场，盘口变动 30 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+完成：新增 0，更新 192，共 211 场，盘口变动 30 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 211 场  亚盘 208  1X2 211  盘口变动 30
---- titan movement 2026-12-15T07:08Z
-2026-12-15: 新增 507，更新 8，CSV 共 6095 行，盘口变动 2385 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2026-12-15T11:27Z
+2026-12-15: 新增 31，更新 515，CSV 共 6126 行，盘口变动 2445 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-15T07:08Z
+--- asian movement 2026-12-15T11:28Z
 待采集 0 场，预算 600 秒
-完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
+完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 1s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 葡超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 西甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
