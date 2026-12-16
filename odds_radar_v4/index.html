@@ -33,7 +33,7 @@ function providerTimeDiagnostics(fetchedAt,providerAt){
   const delta=Math.round((provider-fetched)/1000);
   return {provider_time_anomaly:delta>300,provider_time_delta_seconds:delta};
  }
- function timeCell(x){return timeCell(x)+(x.provider_time_anomaly?' <span title="供应商时间比实际采集时间晚超过5分钟；快照排序仍使用采集时间" style="color:#ffb45c;font-weight:700">⚠供应商时间异常</span>':"")}
+ function timeCell(x){return esc(x.updated_at)+(x.provider_time_anomaly?' <span title="供应商时间比实际采集时间晚超过5分钟；快照排序仍使用采集时间" style="color:#ffb45c;font-weight:700">⚠供应商时间异常</span>':"")}
  function normalizeTipsme(records,metaById={}){
  const matches=[],snapshots=[],events=[],seen=new Set();
  for(const rec of records){
