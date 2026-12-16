@@ -27,3 +27,18 @@
 4. SQLite/JSONL 持久化、去重、断点续采。
 5. 异动计算与前端曲线。
 6. 赛果回填、概率去水与独立验证。
+
+
+## Tipsme probe (one request per run)
+
+A conservative read-only probe is available at `tipsme_probe.py`. It requires the `TIPSME_API_KEY` environment variable and a real Tipsme match ID. It writes the raw provider response and quota headers to JSONL.
+
+Examples:
+
+```bash
+export TIPSME_API_KEY="your-key"
+python tipsme_probe.py --match-id 115318
+python tipsme_probe.py --match-id 115318 --hkjc
+```
+
+Each invocation makes one API request only. No scheduled polling or GitHub Actions workflow is enabled. Never commit API keys or raw secrets. Free-plan allowance is only 30 general requests/day plus 50 fixture-list requests/day; common odds are available on Free, but historical retention and match-level coverage are limited. The HKJC board includes correct score, but it is a single HKJC market board, not 10-bookmaker correct-score coverage. Half-time/full-time combined odds remain unverified.
