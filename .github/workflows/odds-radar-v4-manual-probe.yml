@@ -96,6 +96,11 @@ jobs:
           away = match.get("away", {}).get("name", "Away")
           comp = match.get("competition", {}).get("name", "Competition")
           print(f"Auto-selected: {comp} | {home} vs {away} | {when.isoformat()} | Tipsme ID {match_id}")
+          os.makedirs("odds_radar_v4/data", exist_ok=True)
+          with open("odds_radar_v4/data/match_meta.json", "w", encoding="utf-8") as meta_file:
+              json.dump({"match_id": match_id, "home": home, "away": away,
+                         "league": comp, "kickoff": when.isoformat()},
+                        meta_file, ensure_ascii=False)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"match_id={match_id}\n")
           PY
@@ -106,17 +111,51 @@ jobs:
           MATCH_ID: ${{ steps.fixture.outputs.match_id }}
           HKJC: ${{ inputs.hkjc }}
         run: |
-          if [ "$HKJC" = "true" ]; then
-            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --hkjc --output odds_radar_v4/data/tipsme_raw.jsonl
-          else
-            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --output odds_radar_v4/data/tipsme_raw.jsonl
+          META_ARGS=()
+          if [ -f odds_radar_v4/data/match_meta.json ]; then
+            META_ARGS+=(--match-meta odds_radar_v4/data/match_meta.json)
           fi
+          if [ "$HKJC" = "true" ]; then
+            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --hkjc --output odds_radar_v4/data/tipsme_raw.jsonl "${META_ARGS[@]}"
+          else
+            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --output odds_radar_v4/data/tipsme_raw.jsonl "${META_ARGS[@]}"
+          fi
+
+      - name: Build import-ready bundle
+        if: always()
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+
+          raw_path = Path("odds_radar_v4/data/tipsme_raw.jsonl")
+          if not raw_path.exists():
+              raise SystemExit("No raw response file; bundle not created.")
+          records = [json.loads(line) for line in raw_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+          matches = []
+          for record in records:
+              meta = record.get("match_meta") or {}
+              if meta:
+                  matches.append({
+                      "match_id": str(record.get("match_id")),
+                      "home": meta.get("home"),
+                      "away": meta.get("away"),
+                      "league": meta.get("league"),
+                      "kickoff": meta.get("kickoff"),
+                  })
+          bundle = {"source": "tipsme", "records": records, "matches": matches}
+          Path("odds_radar_v4/data/tipsme_bundle.json").write_text(
+              json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
 
       - name: Upload raw response artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: odds-radar-v4-tipsme-probe
-          path: odds_radar_v4/data/tipsme_raw.jsonl
+          path: |
+            odds_radar_v4/data/tipsme_raw.jsonl
+            odds_radar_v4/data/tipsme_bundle.json
+            odds_radar_v4/data/match_meta.json
           if-no-files-found: ignore
           retention-days: 1
