@@ -27,13 +27,21 @@ $("bookFilter").insertAdjacentHTML("beforeend",BOOKS.map(x=>'<option value="'+es
 $("marketTabs").innerHTML=Object.entries(MARKETS).map(([k,v])=>'<button class="tab '+(k===market?'active':'')+'" data-market="'+k+'">'+v+'</button>').join("");
 $("marketTabs").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(!b)return;market=b.dataset.market;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
 $("importBtn").onclick=()=>$("fileInput").click();
-function normalizeTipsme(records,metaById={}){
+function providerTimeDiagnostics(fetchedAt,providerAt){
+  const fetched=Date.parse(fetchedAt||""),provider=Date.parse(providerAt||"");
+  if(!Number.isFinite(fetched)||!Number.isFinite(provider))return {provider_time_anomaly:false,provider_time_delta_seconds:null};
+  const delta=Math.round((provider-fetched)/1000);
+  return {provider_time_anomaly:delta>300,provider_time_delta_seconds:delta};
+ }
+ function timeCell(x){return timeCell(x)+(x.provider_time_anomaly?' <span title="供应商时间比实际采集时间晚超过5分钟；快照排序仍使用采集时间" style="color:#ffb45c;font-weight:700">⚠供应商时间异常</span>':"")}
+ function normalizeTipsme(records,metaById={}){
  const matches=[],snapshots=[],events=[],seen=new Set();
  for(const rec of records){
   if(rec.http_status!==200||!rec.raw?.data)continue;
   const d=rec.raw.data,id=String(rec.match_id??d.matchId),meta=rec.match_meta||metaById[id]||{};
   if(!seen.has(id)){matches.push({match_id:id,league:meta.league||"Tipsme · 赛事信息待补",kickoff:meta.kickoff||"",home:meta.home||"主队名称待补",away:meta.away||"客队名称待补"});seen.add(id)}
   const updated=rec.fetched_at_utc||d.lastUpdatedUtc;
+   const timeDiag=providerTimeDiagnostics(rec.fetched_at_utc,d.lastUpdatedUtc);
   const markets=[
    ["eu","matchResult",["openHome","openDraw","openAway"],["closeHome","closeDraw","closeAway"],["home","draw","away"]],
    ["ah","asianHandicap",["openLine","openHome","openAway"],["closeLine","closeHome","closeAway"],["line","home_water","away_water"]],
@@ -48,7 +56,7 @@ function normalizeTipsme(records,metaById={}){
     oks.forEach((k,i)=>{if(row[k]!==undefined&&row[k]!==null&&row[k]!=="")open[names[i]]=names[i]==="line"?row[k]:Number(row[k])});
     cks.forEach((k,i)=>{if(row[k]!==undefined&&row[k]!==null&&row[k]!=="")latest[names[i]]=names[i]==="line"?row[k]:Number(row[k])});
     if(!Object.keys(open).length&&!Object.keys(latest).length)continue;
-    const snap={match_id:id,bookmaker:label,bookmaker_raw:label,bookmaker_id:bid,market:mk,selection:mk==="eu"?"1X2":mk==="ah"?"亚洲让球":"总进球",open,latest,updated_at:updated,source:"Tipsme",source_endpoint:rec.endpoint_type,source_fetched_at:rec.fetched_at_utc,provider_updated_at:d.lastUpdatedUtc||null,raw_match_id:d.matchId};
+    const snap={match_id:id,bookmaker:label,bookmaker_raw:label,bookmaker_id:bid,market:mk,selection:mk==="eu"?"1X2":mk==="ah"?"亚洲让球":"总进球",open,latest,updated_at:updated,source:"Tipsme",source_endpoint:rec.endpoint_type,source_fetched_at:rec.fetched_at_utc,provider_updated_at:d.lastUpdatedUtc||null,...timeDiag,raw_match_id:d.matchId};
     snapshots.push(snap);
     for(const key of names){const a=open[key],b=latest[key];if(a!==undefined&&b!==undefined&&String(a)!==String(b)){const direction=key==="line"?"line_change":(Number(b)<Number(a)?"down":"up");events.push({match_id:id,timestamp:updated,bookmaker:label,bookmaker_id:bid,market:mk,selection:key,change:direction,open:a,latest:b,event_type:"open_to_latest_difference",source:"Tipsme",note:"仅表示本次响应中的开盘与最新差异，不代表已知的盘中变化时刻"})}}
    }
