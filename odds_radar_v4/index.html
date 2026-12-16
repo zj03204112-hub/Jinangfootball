@@ -170,7 +170,8 @@ $("coverageList").innerHTML=BOOKS.map(b=>{const n=rows.filter(x=>x.bookmaker===b
 drawTrend(rows.filter(x=>x.market===market));
 renderSnapshotComparison(rows.filter(x=>x.market===market));
 renderCompanySupport(rows);
-renderPinnacleAnalysis(db.snapshots.filter(x=>String(x.match_id)===String(selected)));\nrenderPinnacleCalibration();
+renderPinnacleAnalysis(db.snapshots.filter(x=>String(x.match_id)===String(selected)));
+renderPinnacleCalibration();
 $("tableNote").textContent=market==="events"?"异动来源按导入数据原样展示；页面不会把单纯赔率变化自动解释为投注方向。":"开盘与最新分开展示。完整度只检查当前市场必要字段；缺失字段以“—”显示，不跨公司补值。";
 }
 function calculateCompanySupport(items,mode){
