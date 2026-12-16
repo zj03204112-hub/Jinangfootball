@@ -7,7 +7,7 @@
 </style></head><body><div class="app">
 <header class="top"><div class="brand">JINANGFOOTBALL <span style="color:#fff">/</span> ODDS RADAR <span class="pill">V4</span></div><div class="tag">多公司 · 多盘口 · 逐笔留痕</div><div class="status"><i class="dot"></i><span id="connection">离线模式 · 等待导入</span></div></header>
 <div class="layout"><aside><div class="row between"><div class="label">赛事监控</div><span class="pill" id="matchCount">0 场</span></div><input class="search" id="matchSearch" type="search" placeholder="搜索联赛 / 主队 / 客队"><div class="row" style="margin-bottom:10px"><select id="leagueFilter" style="width:100%"><option value="">全部联赛</option></select></div><div class="matchlist" id="matchList"><div class="empty">导入数据后显示比赛</div></div><div class="notice">比赛列表仅展示导入文件中的真实记录。不会自动补齐缺失比赛或盘口。</div></aside>
-<main class="main"><div class="row between toolbar"><div><div class="label">数据控制台</div><div style="font-size:18px;font-weight:750">盘口监控总览</div></div><div class="row"><select id="bookFilter"><option value="">全部博彩公司</option></select><button id="importBtn" class="btn-primary">追加导入文件</button><input id="fileInput" type="file" accept=".json,.jsonl,.ndjson" multiple hidden><button id="exportBtn">导出合并数据</button><button id="clearBtn">清空</button></div></div>
+<main class="main"><div class="row between toolbar"><div><div class="label">数据控制台</div><div style="font-size:18px;font-weight:750">盘口监控总览</div></div><div class="row"><select id="bookFilter"><option value="">全部博彩公司</option></select><button id="refreshAutoBtn">刷新自动数据</button><button id="importBtn" class="btn-primary">追加导入文件</button><input id="fileInput" type="file" accept=".json,.jsonl,.ndjson" multiple hidden><button id="exportBtn">导出合并数据</button><button id="clearBtn">清空</button></div></div>
 <div class="metrics"><div class="metric"><span>当前比赛</span><strong id="mMatches">0</strong><em>导入的比赛数</em></div><div class="metric"><span>公司覆盖</span><strong id="mBooks">0/10</strong><em>已确认名称的公司</em></div><div class="metric"><span>有效盘口记录</span><strong id="mRecords">0</strong><em>当前比赛 / 当前盘口</em></div><div class="metric"><span>异动事件</span><strong id="mEvents">0</strong><em>数据源提供或规则生成</em></div><div class="metric"><span>字段完整度</span><strong id="mQuality">—</strong><em>仅按导入字段检查</em></div></div>
 <div class="fixture"><div class="row between"><div><div class="label" id="fixtureLeague">尚未选择比赛</div><h2 id="fixtureTitle">导入数据开始监控</h2><div class="sub" id="fixtureMeta">支持标准化 JSON / JSONL 文件</div></div><span class="pill warn" id="fixtureStatus">未载入数据</span></div></div>
 <div class="tabs" id="marketTabs"></div>
@@ -76,6 +76,39 @@ $("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.leng
  try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
  $("connection").textContent="已追加 "+files.length+" 个文件 · 新增 "+added+" 条快照 · 跳过重复 "+Math.max(0,skipped)+" 条（本机保存）";$("fixtureStatus").textContent="已导入";render();
  }catch(err){alert("导入失败："+err.message)}e.target.value=""};
+async function loadAutoData(){
+ const btn=$("refreshAutoBtn");if(btn)btn.disabled=true;
+ try{
+  const url=new URL("data/auto/latest_bundle.json",location.href);
+  url.searchParams.set("_",String(Date.now()));
+  const response=await fetch(url.toString(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const bundle=await response.json();
+  if(!Array.isArray(bundle.records)||!Array.isArray(bundle.matches))throw new Error("自动数据包格式不完整");
+  const metaById=Object.fromEntries(bundle.matches.map(m=>[String(m.match_id),m]));
+  const incoming=normalizeTipsme(bundle.records,metaById);
+  const mm=new Map(db.matches.map(m=>[String(m.match_id),m]));
+  for(const m of incoming.matches){
+   const id=String(m.match_id),old=mm.get(id)||{};
+   mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),
+    away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),
+    league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff});
+  }
+  db.matches=[...mm.values()];
+  const before=db.snapshots.length;
+  db.snapshots=dedupeBy([...db.snapshots,...incoming.snapshots],snapshotIdentity);
+  const added=db.snapshots.length-before;
+  db.events=dedupeBy([...db.events,...incoming.events],eventIdentity);
+  selected=selected||db.matches[0]?.match_id||null;
+  try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
+  $("connection").textContent="自动数据已同步 · "+bundle.date+" · "+db.matches.length+" 场比赛 · 新增 "+added+" 条盘口快照";
+  $("fixtureStatus").textContent="自动数据已载入";
+  render();
+ }catch(err){
+  $("connection").textContent="自动数据暂不可用："+err.message+"（可手动导入）";
+ }finally{if(btn)btn.disabled=false;}
+}
+$("refreshAutoBtn").onclick=loadAutoData;
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="odds-radar-v4-merged.json";a.click();URL.revokeObjectURL(url)};
 $("clearBtn").onclick=()=>{db={matches:[],snapshots:[],events:[],calibration:[]};selected=null;localStorage.removeItem("oddsRadarV4Data");$("connection").textContent="离线模式 · 等待导入";render()};
 $("matchSearch").oninput=render;$("leagueFilter").onchange=render;$("bookFilter").onchange=render;$("moveThreshold")?.addEventListener("change",render);
@@ -318,4 +351,5 @@ try{
  if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed.matches)&&Array.isArray(parsed.snapshots)){db={matches:parsed.matches,snapshots:parsed.snapshots,events:Array.isArray(parsed.events)?parsed.events:[],calibration:Array.isArray(parsed.calibration)?parsed.calibration:[]};selected=db.matches[0]?.match_id||null;$("connection").textContent="已恢复本机数据 · "+db.snapshots.length+" 条快照";}}
 }catch(err){$("connection").textContent="本机缓存读取失败，请重新导入备份"}
 render();
+loadAutoData();
 </script></body></html>
