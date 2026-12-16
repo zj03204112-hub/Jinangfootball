@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-16",
+  "fixtures_returned": 24,
+  "scheduled_live": 4,
+  "odds_requests_selected": 4,
+  "odds_requests_succeeded_this_run": 4,
+  "failed_this_run": 0,
+  "skipped_existing": 0,
+  "ordinary_request_cap": 25,
+  "bundle": "odds_radar_v4/data/auto/latest_bundle.json"
+}
