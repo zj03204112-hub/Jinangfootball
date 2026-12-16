@@ -1,0 +1,78 @@
+name: Odds Radar V4 Manual Tipsme Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Branch containing the Odds Radar V4 probe code"
+        required: true
+        default: "feature/odds-radar-v4-independent"
+        type: string
+      match_id:
+        description: "Real Tipsme football match ID"
+        required: true
+        type: string
+      hkjc:
+        description: "Probe HKJC markets (includes correct score)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  odds_probe:
+    name: Tipsme odds API probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Validate inputs
+        shell: bash
+        env:
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+          MATCH_ID: ${{ inputs.match_id }}
+        run: |
+          if ! [[ "$MATCH_ID" =~ ^[0-9]+$ ]]; then
+            echo "match_id must contain digits only"
+            exit 1
+          fi
+          if ! [[ "$TARGET_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "target_branch contains unsupported characters"
+            exit 1
+          fi
+
+      - name: Checkout Odds Radar V4 branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Make exactly one Tipsme request
+        env:
+          TIPSME_API_KEY: ${{ secrets.TIPSME_API_KEY }}
+          MATCH_ID: ${{ inputs.match_id }}
+          HKJC: ${{ inputs.hkjc }}
+        run: |
+          if [ -z "$TIPSME_API_KEY" ]; then
+            echo "TIPSME_API_KEY secret is missing or unavailable to this workflow."
+            exit 1
+          fi
+          if [ "$HKJC" = "true" ]; then
+            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --hkjc --output odds_radar_v4/data/tipsme_raw.jsonl
+          else
+            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --output odds_radar_v4/data/tipsme_raw.jsonl
+          fi
+
+      - name: Upload raw response artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds-radar-v4-tipsme-probe
+          path: odds_radar_v4/data/tipsme_raw.jsonl
+          if-no-files-found: ignore
+          retention-days: 1
