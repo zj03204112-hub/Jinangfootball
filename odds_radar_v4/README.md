@@ -42,3 +42,11 @@ python tipsme_probe.py --match-id 115318 --hkjc
 ```
 
 Each invocation makes one API request only. No scheduled polling or GitHub Actions workflow is enabled. Never commit API keys or raw secrets. Free-plan allowance is only 30 general requests/day plus 50 fixture-list requests/day; common odds are available on Free, but historical retention and match-level coverage are limited. The HKJC board includes correct score, but it is a single HKJC market board, not 10-bookmaker correct-score coverage. Half-time/full-time combined odds remain unverified.
+
+
+## 多批次快照合并（前端）
+- “追加导入文件”支持一次选择多个 JSON / JSONL 文件，将同一场比赛的快照追加到当前浏览器数据集，不覆盖已有快照。
+- 数据暂存在当前浏览器的 localStorage；清空浏览器站点数据或更换浏览器/设备不会自动同步。
+- “导出合并数据”可导出完整标准化 JSON，作为后续备份或迁移文件。
+- Tipsme 赛程列表和单场详情是不同 API 请求。若原始赔率记录没有比赛元数据，页面不会凭 matchId 猜测主客队、联赛或开赛时间；应导入包含已核验 matches[] 元数据的 bundle / 标准化 JSON。
+- Tipsme 文档说明赛程列表可提供 match ID、球队、联赛和 kickoffUtc；单场详情端点为 /v1/football/matches/{matchId}。两类请求均计入相应 API 配额，需按额度预算选择是否额外请求。
