@@ -1,3 +1,4 @@
+import io
 import json
 import tempfile
 import unittest
@@ -86,7 +87,7 @@ class CollectorTests(unittest.TestCase):
             if url.startswith("/matches?"):
                 return 200, {"data": rows}, {}
             calls.append(url)
-            raise urllib.error.HTTPError(url, 429, "rate limited", {}, None)
+            raise urllib.error.HTTPError(url, 429, "rate limited", {}, io.BytesIO(b"rate limited"))
         with patch.object(collector, "get", side_effect=fake_get):
             self.assertEqual(collector.main(), 0)
         self.assertEqual(len(calls), 1)
