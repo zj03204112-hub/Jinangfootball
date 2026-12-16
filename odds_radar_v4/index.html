@@ -76,7 +76,7 @@ $("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.leng
  try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
  $("connection").textContent="已追加 "+files.length+" 个文件 · 新增 "+added+" 条快照 · 跳过重复 "+Math.max(0,skipped)+" 条（本机保存）";$("fixtureStatus").textContent="已导入";render();
  }catch(err){alert("导入失败："+err.message)}e.target.value=""};
-async function loadAutoData(){
+async async function loadAutoData(){
  const btn=$("refreshAutoBtn");if(btn)btn.disabled=true;
  try{
   const url=new URL("data/auto/latest_bundle.json",location.href);
