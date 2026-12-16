@@ -56,6 +56,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Run offline collector tests
+        working-directory: project
+        run: python -m unittest odds_radar_v4.test_daily_collector -v
       - name: Collect today's fixtures and odds
         working-directory: project
         run: python odds_radar_v4/daily_collector.py
