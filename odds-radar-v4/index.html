@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1019"><title>Jinangfootball · Odds Radar V4</title>
+<style>
+:root{--bg:#0a1019;--panel:#111b29;--panel2:#172436;--line:#26374b;--text:#e8eff8;--muted:#8da0b7;--gold:#f0bd67;--green:#43d3a0;--red:#ff7180;--blue:#65b8ff;--orange:#f49b55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 Inter,system-ui,"Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 10px}button{cursor:pointer}button:hover{border-color:var(--gold)}.app{min-height:100vh}.top{height:64px;display:flex;align-items:center;gap:16px;padding:0 22px;background:#0e1723;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{font-size:17px;font-weight:800;color:var(--gold);letter-spacing:.2px}.tag{color:var(--muted);font-size:12px}.status{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 64px)}aside{background:#0e1723;border-right:1px solid var(--line);padding:16px;min-width:0}.main{padding:18px;min-width:0;max-width:1800px;width:100%;margin:auto}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;margin:2px 0 10px}.search{width:100%;margin:10px 0}.matchlist{max-height:calc(100vh - 210px);overflow:auto}.match{padding:11px;margin:5px 0;border:1px solid transparent;border-radius:8px;cursor:pointer;background:#111b29}.match:hover{border-color:var(--line)}.match.active{border-color:#80643b;background:#1c2a3b;box-shadow:inset 3px 0 var(--gold)}.teams{font-weight:700;font-size:13px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--muted)}.pill.ok{color:var(--green);border-color:#24654f}.pill.warn{color:var(--orange);border-color:#74502d}.pill.bad{color:var(--red);border-color:#703744}.toolbar{margin-bottom:14px}.toolbar input[type=search]{min-width:190px}.btn-primary{background:#3a2c1b;border-color:#80643b;color:var(--gold)}.metrics{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;margin:14px 0}.metric,.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:22px;margin-top:4px}.metric em{font-style:normal;color:var(--muted);font-size:11px}.fixture{padding:16px 18px;margin-bottom:13px;background:linear-gradient(110deg,#1a2a3d,#111b29);border:1px solid var(--line);border-radius:10px}.fixture h2{font-size:19px;margin:0 0 4px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tab{padding:8px 13px;color:var(--muted)}.tab.active{color:var(--gold);border-color:#80643b;background:#2b241b}.contentgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:12px}.box h3{font-size:13px;margin:0 0 12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:center;padding:10px 11px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#172436;color:var(--muted);font-size:11px;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#182638}.up{color:var(--green)}.down{color:var(--red)}.neutral{color:var(--muted)}.move-up{color:#43d3a0;font-weight:750}.move-down{color:#ff7180;font-weight:750}.move-flat{color:var(--muted)}.empty{text-align:center!important;color:var(--muted);padding:30px}.chart{width:100%;height:170px;display:block;background:#0e1723;border-radius:7px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.events{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}.event{border-left:2px solid var(--blue);padding:7px 9px;background:#142131;border-radius:0 6px 6px 0}.event strong{font-size:12px}.event small{display:block;color:var(--muted);margin-top:3px}.notice{color:var(--muted);font-size:11px;line-height:1.7;margin-top:13px;padding:12px;background:#0e1723;border:1px solid var(--line);border-radius:8px}.hidden{display:none!important}.right{margin-left:auto}.coverage-list{display:grid;gap:8px}.coverage-row{display:grid;grid-template-columns:100px 1fr 42px;gap:8px;align-items:center;font-size:11px}.bar{height:7px;border-radius:9px;background:#26374b;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.foot{color:var(--muted);font-size:10px;margin-top:18px}
+@media(max-width:1000px){.layout{grid-template-columns:240px 1fr}.metrics{grid-template-columns:repeat(3,1fr)}.contentgrid{grid-template-columns:1fr}}@media(max-width:700px){.top{padding:0 12px}.tag{display:none}.layout{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}.matchlist{display:flex;max-height:150px;gap:6px}.match{min-width:190px}.main{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:18px}}
+</style></head><body><div class="app">
+<header class="top"><div class="brand">JINANGFOOTBALL <span style="color:#fff">/</span> ODDS RADAR <span class="pill">V4</span></div><div class="tag">多公司 · 多盘口 · 逐笔留痕</div><div class="status"><i class="dot"></i><span id="connection">离线模式 · 等待导入</span></div></header>
+<div class="layout"><aside><div class="row between"><div class="label">赛事监控</div><span class="pill" id="matchCount">0 场</span></div><input class="search" id="matchSearch" type="search" placeholder="搜索联赛 / 主队 / 客队"><div class="row" style="margin-bottom:10px"><select id="leagueFilter" style="width:100%"><option value="">全部联赛</option></select></div><div class="matchlist" id="matchList"><div class="empty">导入数据后显示比赛</div></div><div class="notice">比赛列表仅展示导入文件中的真实记录。不会自动补齐缺失比赛或盘口。</div></aside>
+<main class="main"><div class="row between toolbar"><div><div class="label">数据控制台</div><div style="font-size:18px;font-weight:750">盘口监控总览</div></div><div class="row"><select id="bookFilter"><option value="">全部博彩公司</option></select><button id="refreshAutoBtn">刷新自动数据</button><button id="importBtn" class="btn-primary">追加导入文件</button><input id="fileInput" type="file" accept=".json,.jsonl,.ndjson" multiple hidden><button id="exportBtn">导出合并数据</button><button id="clearBtn">清空</button></div></div>
+<div class="metrics"><div class="metric"><span>当前比赛</span><strong id="mMatches">0</strong><em>导入的比赛数</em></div><div class="metric"><span>公司覆盖</span><strong id="mBooks">0/10</strong><em>已确认名称的公司</em></div><div class="metric"><span>有效盘口记录</span><strong id="mRecords">0</strong><em>当前比赛 / 当前盘口</em></div><div class="metric"><span>异动事件</span><strong id="mEvents">0</strong><em>数据源提供或规则生成</em></div><div class="metric"><span>字段完整度</span><strong id="mQuality">—</strong><em>仅按导入字段检查</em></div></div>
+<div class="fixture"><div class="row between"><div><div class="label" id="fixtureLeague">尚未选择比赛</div><h2 id="fixtureTitle">导入数据开始监控</h2><div class="sub" id="fixtureMeta">支持标准化 JSON / JSONL 文件</div></div><span class="pill warn" id="fixtureStatus">未载入数据</span></div></div>
+<div class="tabs" id="marketTabs"></div>
+<div class="box" style="margin:0 0 12px"><div class="row between"><h3>博彩公司胜负支持统计（欧指去水隐含概率）</h3><span class="pill">按公司独立统计</span></div><div class="metrics" style="grid-template-columns:repeat(3,minmax(120px,1fr));margin:8px 0"><div class="metric"><span>主胜倾向公司</span><strong id="supportHome">—</strong><em id="supportHomePct">去水概率均值 —</em></div><div class="metric"><span>平局倾向公司</span><strong id="supportDraw">—</strong><em id="supportDrawPct">去水概率均值 —</em></div><div class="metric"><span>客胜倾向公司</span><strong id="supportAway">—</strong><em id="supportAwayPct">去水概率均值 —</em></div></div><div class="sub" id="supportNote">以各公司1X2最新赔率计算去水隐含概率；每家公司按概率最高的结果计为倾向。不是实际投注额、投注人数或胜率保证。</div><div class="tablewrap" style="margin-top:9px"><table><thead><tr><th>时间点</th><th>主胜倾向</th><th>平局倾向</th><th>客胜倾向</th><th>参与公司</th><th>平均去水概率（主/平/客）</th></tr></thead><tbody id="supportHistory"><tr><td class="empty" colspan="6">等待欧指数据</td></tr></tbody></table></div></div><div class="box" style="margin:0 0 12px"><div class="row between"><h3>平博不败方向分析（Pinnacle 1X2）</h3><span class="pill">仅使用平博独立报价</span></div><div class="metrics" style="grid-template-columns:repeat(3,minmax(120px,1fr));margin:8px 0"><div class="metric"><span>自动方向</span><strong id="pinDirection">—</strong><em id="pinStrength">等待平博欧指</em></div><div class="metric"><span>主队不败概率</span><strong id="pinHomeSafe">—</strong><em>主胜 + 平局</em></div><div class="metric"><span>客队不败概率</span><strong id="pinAwaySafe">—</strong><em>客胜 + 平局</em></div></div><div class="tablewrap"><table><thead><tr><th>时间点</th><th>主胜去水概率</th><th>平局去水概率</th><th>客胜去水概率</th><th>主不败</th><th>客不败</th><th>市场倾向</th></tr></thead><tbody id="pinHistory"><tr><td class="empty" colspan="7">等待可确认的平博1X2数据</td></tr></tbody></table></div><div class="sub" id="pinNote">仅识别明确标注为 Pinnacle / 平博 的公司记录；不猜测脱敏公司身份。概率由该公司1X2赔率去水计算，代表赔率隐含概率，不是独立模型命中率。</div><div class="tablewrap" style="margin-top:9px"><table><thead><tr><th>交叉核验市场</th><th>平博最新报价</th><th>开盘报价</th><th>数据时间</th><th>核验状态</th></tr></thead><tbody id="pinCrossMarket"><tr><td class="empty" colspan="5">等待平博亚盘与大小球数据</td></tr></tbody></table></div><div class="sub" id="pinCrossNote">亚盘与大小球作为独立市场背景展示；不在盘口格式和结算规则未确认前机械折算为不败概率。</div></div><div class="box" style="margin:0 0 12px"><div class="row between"><h3>平博不败预测留档与赛果校准</h3><span class="pill">独立实验 · 不回写生产模型</span></div><div class="row between"><div class="metrics" style="grid-template-columns:repeat(3,minmax(110px,1fr));flex:1;margin:8px 0"><div class="metric"><span>已留档预测</span><strong id="pinCalTotal">0</strong></div><div class="metric"><span>已结算样本</span><strong id="pinCalSettled">0</strong></div><div class="metric"><span>方向命中率</span><strong id="pinCalAccuracy">—</strong></div></div><button id="savePinPrediction" class="btn-primary">保存当前平博预测</button></div><div class="tablewrap"><table><thead><tr><th>比赛</th><th>预测时间</th><th>预测方向</th><th>主不败概率</th><th>客不败概率</th><th>实际赛果</th><th>预测是否命中</th></tr></thead><tbody id="pinCalRows"><tr><td class="empty" colspan="7">尚无预测留档</td></tr></tbody></table></div><div class="sub">保存时冻结当时的平博欧指与概率；赛果需在比赛结束后手动登记。平局同时计入主不败与客不败命中；方向若为“接近均衡”，不计入方向命中率。</div></div><div class="contentgrid"><div class="box"><div class="row between"><h3 id="tableTitle">盘口快照</h3><span class="pill" id="rowCount">0 条</span></div><div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="empty">暂无数据</td></tr></tbody></table></div><div class="notice" id="tableNote">开盘与最新分开展示。缺失字段以“—”显示，不跨公司补值。</div></div>
+<div style="display:grid;gap:12px;align-content:start"><div class="box"><h3>盘口变化趋势</h3><svg class="chart" id="trendChart" viewBox="0 0 520 170" preserveAspectRatio="none" aria-label="盘口变化趋势图"></svg><div class="legend"><span><i style="background:#f0bd67"></i>主胜 / 大球 / 主队水位</span><span><i style="background:#65b8ff"></i>平局 / 小球 / 客队水位</span><span><i style="background:#43d3a0"></i>客胜</span></div><div class="sub">仅绘制所选公司且具备历史快照的记录；不同盘口不混合计算。</div></div><div class="box"><div class="row between"><h3>盘口异动分析</h3><span class="pill" id="eventCount">0</span></div><div class="row" style="margin-bottom:9px"><label class="sub">水位变化阈值 <select id="moveThreshold"><option value="2">2%</option><option value="3" selected>3%</option><option value="5">5%</option></select></label><span class="sub">同公司相邻快照比较</span></div><div class="events" id="eventList"><div class="sub">暂无异动记录</div></div></div></div></div>
+<div class="box" style="margin-top:12px"><div class="row between"><h3>双时间点最新报价对比</h3><span class="pill">同公司 · 同盘口 · 按采集时间配对</span></div><div class="tablewrap"><table><thead id="compareHead"></thead><tbody id="compareBody"><tr><td class="empty">等待双时间点快照</td></tr></tbody></table></div><div class="sub" style="margin-top:8px">仅比较两次独立采集的 latest 报价；开盘与最新差异不作为盘中变化。</div></div><div class="box" style="margin-top:12px"><div class="row between"><h3>数据覆盖审计</h3><span class="pill">目标 10 家公司</span></div><div class="coverage-list" id="coverageList"><div class="sub">导入数据后显示各公司覆盖情况</div></div></div>
+<div class="notice"><b style="color:var(--gold)">数据边界：</b>当前页面是独立前端，不代表已连接实时 API。Tipsme 单场样本已验证欧指 21/21、亚盘 16/21、大小球 17/21 条记录字段完整；正确比分与半全场未由本次通用接口返回。导入时必须保留原始 bookmaker 名称与来源，未经映射核验的公司不会强行归入目标十家公司。</div>
+<div class="foot">ODDS RADAR V4 · 独立实验分支 · 不修改 V5.1 生产模型 / 历史预测快照</div></main></div></div>
+<script>
+const BOOKS=["Pinnacle","Bet365","William Hill","SBOBET","澳门","皇冠","易胜博","Interwetten","188BET","1xBet"];
+const MARKETS={eu:"欧指 1X2",ah:"亚洲让球",ou:"总进球",cs:"正确比分",htft:"半全场",events:"异动事件"};
+let db={matches:[],snapshots:[],events:[],calibration:[]},selected=null,market="eu";
+const $=id=>document.getElementById(id), esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>v===null||v===undefined||v===""?"—":Number.isFinite(Number(v))?Number(v).toFixed(2):esc(v);
+$("bookFilter").innerHTML+="";
+$("bookFilter").insertAdjacentHTML("beforeend",BOOKS.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join(""));
+$("marketTabs").innerHTML=Object.entries(MARKETS).map(([k,v])=>'<button class="tab '+(k===market?'active':'')+'" data-market="'+k+'">'+v+'</button>').join("");
+$("marketTabs").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(!b)return;market=b.dataset.market;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("importBtn").onclick=()=>$("fileInput").click();
+function providerTimeDiagnostics(fetchedAt,providerAt){
+  const fetched=Date.parse(fetchedAt||""),provider=Date.parse(providerAt||"");
+  if(!Number.isFinite(fetched)||!Number.isFinite(provider))return {provider_time_anomaly:false,provider_time_delta_seconds:null};
+  const delta=Math.round((provider-fetched)/1000);
+  return {provider_time_anomaly:delta>300,provider_time_delta_seconds:delta};
+ }
+ function timeCell(x){return esc(x.updated_at)+(x.provider_time_anomaly?' <span title="供应商时间比实际采集时间晚超过5分钟；快照排序仍使用采集时间" style="color:#ffb45c;font-weight:700">⚠供应商时间异常</span>':"")}
+ function normalizeTipsme(records,metaById={}){
+ const matches=[],snapshots=[],events=[],seen=new Set();
+ for(const rec of records){
+  if(rec.http_status!==200||!rec.raw?.data)continue;
+  const d=rec.raw.data,id=String(rec.match_id??d.matchId),meta=rec.match_meta||metaById[id]||{};
+  if(!seen.has(id)){matches.push({match_id:id,league:meta.league||"Tipsme · 赛事信息待补",kickoff:meta.kickoff||"",home:meta.home||"主队名称待补",away:meta.away||"客队名称待补"});seen.add(id)}
+  const updated=rec.fetched_at_utc||d.lastUpdatedUtc;
+   const timeDiag=providerTimeDiagnostics(rec.fetched_at_utc,d.lastUpdatedUtc);
+  const markets=[
+   ["eu","matchResult",["openHome","openDraw","openAway"],["closeHome","closeDraw","closeAway"],["home","draw","away"]],
+   ["ah","asianHandicap",["openLine","openHome","openAway"],["closeLine","closeHome","closeAway"],["line","home_water","away_water"]],
+   ["ou","overUnder",["openLine","openOver","openUnder"],["closeLine","closeOver","closeUnder"],["line","over","under"]]
+  ];
+  for(const [mk,arr,oks,cks,names] of markets){
+   for(const row of (d[arr]||[])){
+    const label=String(row.bookmakerDisplayName||row.bookmaker||"未知来源");
+    const bid=row.bookmakerId??null;
+    if(["最小值","最大值"].includes(label))continue;
+    const open={},latest={};
+    oks.forEach((k,i)=>{if(row[k]!==undefined&&row[k]!==null&&row[k]!=="")open[names[i]]=names[i]==="line"?row[k]:Number(row[k])});
+    cks.forEach((k,i)=>{if(row[k]!==undefined&&row[k]!==null&&row[k]!=="")latest[names[i]]=names[i]==="line"?row[k]:Number(row[k])});
+    if(!Object.keys(open).length&&!Object.keys(latest).length)continue;
+    const snap={match_id:id,bookmaker:label,bookmaker_raw:label,bookmaker_id:bid,market:mk,selection:mk==="eu"?"1X2":mk==="ah"?"亚洲让球":"总进球",open,latest,updated_at:updated,source:"Tipsme",source_endpoint:rec.endpoint_type,source_fetched_at:rec.fetched_at_utc,provider_updated_at:d.lastUpdatedUtc||null,...timeDiag,raw_match_id:d.matchId};
+    snapshots.push(snap);
+    for(const key of names){const a=open[key],b=latest[key];if(a!==undefined&&b!==undefined&&String(a)!==String(b)){const direction=key==="line"?"line_change":(Number(b)<Number(a)?"down":"up");events.push({match_id:id,timestamp:updated,bookmaker:label,bookmaker_id:bid,market:mk,selection:key,change:direction,open:a,latest:b,event_type:"open_to_latest_difference",source:"Tipsme",note:"仅表示本次响应中的开盘与最新差异，不代表已知的盘中变化时刻"})}}
+   }
+  }
+ }
+ return {matches,snapshots,events};
+}
+function stableValue(v){if(Array.isArray(v))return "["+v.map(stableValue).join(",")+"]";if(v&&typeof v==="object")return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+stableValue(v[k])).join(",")+"}";return JSON.stringify(v)}
+function snapshotIdentity(s){return [s.match_id,s.bookmaker_id??s.bookmaker,s.market,s.selection||"",s.updated_at||s.timestamp||"",s.source||"",stableValue(s.open||{}),stableValue(s.latest||{})].join("|")}
+function eventIdentity(e){return [e.match_id,e.bookmaker_id??e.bookmaker,e.market,e.selection,e.timestamp,e.event_type,e.change,e.open,e.latest].join("|")}
+function dedupeBy(items,keyFn){const seen=new Set(),out=[];for(const item of items){const k=keyFn(item);if(seen.has(k))continue;seen.add(k);out.push(item)}return out}
+$("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;try{
+ let incoming={matches:[],snapshots:[],events:[],calibration:[]};
+ for(const f of files){const raw=await f.text();let data;
+  if(f.name.endsWith(".jsonl")||f.name.endsWith(".ndjson")){const lines=raw.split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));data=lines.length===1?lines[0]:{records:lines}}
+  else data=JSON.parse(raw);
+  if(Array.isArray(data.records)&&data.records.some(x=>x.source==="tipsme"))data=normalizeTipsme(data.records,Object.fromEntries((data.matches||[]).map(m=>[String(m.match_id),m])));
+  else if(data.source==="tipsme"&&data.raw?.data)data=normalizeTipsme([data],data.match_meta?{[String(data.match_id)]:data.match_meta}:{});
+  if(!Array.isArray(data.matches)||!Array.isArray(data.snapshots))throw Error(f.name+"：无法识别格式，需标准化 JSON 或 Tipsme 原始 JSONL / bundle");
+  incoming.matches.push(...data.matches);incoming.snapshots.push(...data.snapshots);incoming.events.push(...(data.events||[]));incoming.calibration.push(...(data.calibration||[]));
+ }
+ const mm=new Map(db.matches.map(m=>[String(m.match_id),m]));
+ for(const m of incoming.matches){const id=String(m.match_id),old=mm.get(id)||{};mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff})}
+ db.matches=[...mm.values()];db.snapshots=dedupeBy(db.snapshots,snapshotIdentity);const before=db.snapshots.length;const combined=dedupeBy([...db.snapshots,...incoming.snapshots],snapshotIdentity);const added=combined.length-before;const skipped=incoming.snapshots.length-added;db.snapshots=combined;db.events=dedupeBy([...db.events,...incoming.events],eventIdentity);db.calibration=dedupeBy([...(db.calibration||[]),...incoming.calibration],x=>x.id);selected=selected||db.matches[0]?.match_id||null;
+ try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
+ $("connection").textContent="已追加 "+files.length+" 个文件 · 新增 "+added+" 条快照 · 跳过重复 "+Math.max(0,skipped)+" 条（本机保存）";$("fixtureStatus").textContent="已导入";render();
+ }catch(err){alert("导入失败："+err.message)}e.target.value=""};
+async function loadAutoData(){
+ const btn=$("refreshAutoBtn");if(btn)btn.disabled=true;
+ try{
+  const url="https://raw.githubusercontent.com/zj03204112-hub/Jinangfootball/feature/odds-radar-v4-independent/odds_radar_v4/data/auto/latest_bundle.json?ts="+Date.now();
+  url.searchParams.set("_",String(Date.now()));
+  const response=await fetch(url.toString(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const bundle=await response.json();
+  if(!Array.isArray(bundle.records)||!Array.isArray(bundle.matches))throw new Error("自动数据包格式不完整");
+  const metaById=Object.fromEntries(bundle.matches.map(m=>[String(m.match_id),m]));
+  const incoming=normalizeTipsme(bundle.records,metaById);
+  const mm=new Map(db.matches.map(m=>[String(m.match_id),m]));
+  // Include every fixture returned by the schedule endpoint, even when that match has no odds.
+  for(const m of bundle.matches){
+   const id=String(m.match_id),old=mm.get(id)||{};
+   mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),
+    away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),
+    league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff});
+  }
+  for(const m of incoming.matches){
+   const id=String(m.match_id),old=mm.get(id)||{};
+   mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),
+    away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),
+    league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff});
+  }
+  db.matches=[...mm.values()];
+  const before=db.snapshots.length;
+  db.snapshots=dedupeBy([...db.snapshots,...incoming.snapshots],snapshotIdentity);
+  const added=db.snapshots.length-before;
+  db.events=dedupeBy([...db.events,...incoming.events],eventIdentity);
+  selected=selected||db.matches[0]?.match_id||null;
+  try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
+  $("connection").textContent="自动数据已同步 · "+bundle.date+" · "+db.matches.length+" 场比赛 · 新增 "+added+" 条盘口快照";
+  $("fixtureStatus").textContent="自动数据已载入";
+  render();
+ }catch(err){
+  $("connection").textContent="自动数据暂不可用："+err.message+"（可手动导入）";
+ }finally{if(btn)btn.disabled=false;}
+}
+$("refreshAutoBtn").onclick=loadAutoData;
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="odds-radar-v4-merged.json";a.click();URL.revokeObjectURL(url)};
+$("clearBtn").onclick=()=>{db={matches:[],snapshots:[],events:[],calibration:[]};selected=null;localStorage.removeItem("oddsRadarV4Data");$("connection").textContent="离线模式 · 等待导入";render()};
+$("matchSearch").oninput=render;$("leagueFilter").onchange=render;$("bookFilter").onchange=render;$("moveThreshold")?.addEventListener("change",render);
+function currentMatch(){return db.matches.find(m=>String(m.match_id)===String(selected))}
+function rowsFor(){return db.snapshots.filter(x=>String(x.match_id)===String(selected)&&(! $("bookFilter").value||x.bookmaker===$("bookFilter").value))}
+function validForMarket(x){if(market==="eu")return ["home","draw","away"].every(k=>x.open?.[k]!=null&&x.latest?.[k]!=null);if(market==="ah")return ["line","home_water","away_water"].every(k=>x.open?.[k]!=null&&x.latest?.[k]!=null);if(market==="ou")return ["line","over","under"].every(k=>x.open?.[k]!=null&&x.latest?.[k]!=null);return x.open?.odds!=null&&x.latest?.odds!=null}
+
+function deriveMovementEvents(){
+ const threshold=Number($("moveThreshold")?.value||3)/100, groups=new Map(), out=[];
+ const keys={eu:["home","draw","away"],ah:["home_water","away_water"],ou:["over","under"],cs:["odds"],htft:["odds"]};
+ for(const s of db.snapshots){
+  const t=Date.parse(s.updated_at||"");
+  if(!s.match_id||!s.bookmaker||!s.market||!Number.isFinite(t))continue;
+  const bookKey=s.bookmaker_id!=null?"id:"+s.bookmaker_id:"name:"+String(s.bookmaker).trim().toLowerCase();
+  const k=[s.match_id,bookKey,s.market].join("|");
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(s);
+ }
+ for(const arr of groups.values()){
+  arr.sort((a,b)=>Date.parse(a.updated_at)-Date.parse(b.updated_at));
+  for(let i=1;i<arr.length;i++){
+   const p=arr[i-1],s=arr[i],pt=Date.parse(p.updated_at),t=Date.parse(s.updated_at);
+   if(!Number.isFinite(pt)||!Number.isFinite(t)||t<=pt)continue;
+   for(const key of (keys[s.market]||[])){
+    const a=Number(p.latest?.[key]),b=Number(s.latest?.[key]);
+    if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0)continue;
+    const pct=(b-a)/a;
+    if(Math.abs(pct)<threshold)continue;
+    out.push({match_id:String(s.match_id),timestamp:s.updated_at,bookmaker:s.bookmaker,bookmaker_id:s.bookmaker_id,market:s.market,selection:key,change:pct<0?"降水":"升水",open:a,latest:b,pct,source:s.source||"导入快照",event_type:"consecutive_snapshot_move"});
+   }
+   if(s.market==="ah"&&p.latest?.line!=null&&s.latest?.line!=null&&String(p.latest.line)!==String(s.latest.line)){
+    out.push({match_id:String(s.match_id),timestamp:s.updated_at,bookmaker:s.bookmaker,bookmaker_id:s.bookmaker_id,market:"ah",selection:"让球盘位",change:"盘位变化",open:p.latest.line,latest:s.latest.line,event_type:"handicap_line_change"});
+   }
+  }
+ }
+ // True rolling 10-minute window: do not split events at clock-boundary buckets.
+ const movement=out.filter(x=>x.pct!==undefined);
+ for(const e of movement){
+  const t=Date.parse(e.timestamp);
+  const peers=movement.filter(x=>x.match_id===e.match_id&&x.market===e.market&&x.selection===e.selection&&Math.abs(Date.parse(x.timestamp)-t)<=600000);
+  const byBook=new Map();
+  for(const x of peers){
+   const id=x.bookmaker_id!=null?"id:"+x.bookmaker_id:"name:"+String(x.bookmaker).trim().toLowerCase();
+   const old=byBook.get(id);
+   if(!old||Math.abs(Date.parse(x.timestamp)-t)<Math.abs(Date.parse(old.timestamp)-t))byBook.set(id,x);
+  }
+  const es=[...byBook.values()],up=es.filter(x=>x.pct>0).length,down=es.filter(x=>x.pct<0).length,n=up+down;
+  if(n<2)continue;
+  const majority= Math.max(up,down)/n>=(2/3);
+  const dir=majority?(up>down?"升水共振":"降水共振"):"方向分歧";
+  e.signal=dir!=="方向分歧"&&((e.pct>0)===(up>down))?dir:(dir==="方向分歧"?dir:"多数方向背离");
+ }
+ // C: cross-market concurrence is an observation only. Do not infer a betting side
+ // because odds prices from 1X2, handicap and totals are not directionally equivalent.
+ const crossSeen=new Set();
+ for(const e of movement){
+  const t=Date.parse(e.timestamp);
+  const peers=movement.filter(x=>x.match_id===e.match_id&&Math.abs(Date.parse(x.timestamp)-t)<=600000);
+  const markets=[...new Set(peers.map(x=>x.market))];
+  if(markets.length<2)continue;
+  const windowKey=[e.match_id,Math.floor(t/60000),markets.sort().join(",")].join("|");
+  if(crossSeen.has(windowKey))continue;
+  crossSeen.add(windowKey);
+  out.push({match_id:e.match_id,timestamp:e.timestamp,bookmaker:"多市场观察",market:"cross_market",selection:markets.join(" + "),change:"跨市场同时异动",event_type:"cross_market_concurrence",signal:"仅提示联动观察，不代表方向一致",note:"欧指、亚洲让球和大小球价格不可直接按升降水方向等同解释"});
+ }
+ return out.sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
+}
+function render(){const q=$("matchSearch").value.toLowerCase(),league=$("leagueFilter").value;const leagues=[...new Set(db.matches.map(x=>x.league).filter(Boolean))];const lf=$("leagueFilter");const old=lf.value;lf.innerHTML='<option value="">全部联赛</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join("");lf.value=leagues.includes(old)?old:"";
+const ms=db.matches.filter(m=>(!league||m.league===league)&&[m.home,m.away,m.league].join(" ").toLowerCase().includes(q));$("matchCount").textContent=ms.length+" 场";$("mMatches").textContent=db.matches.length;
+$("matchList").innerHTML=ms.length?ms.map(m=>'<div class="match '+(String(m.match_id)===String(selected)?'active':'')+'" data-id="'+esc(m.match_id)+'"><div class="teams">'+esc(m.home)+' <span class="neutral">vs</span> '+esc(m.away)+'</div><div class="sub">'+esc(m.league||"联赛未知")+' · '+esc(m.kickoff||"开赛时间未知")+'</div></div>').join(""):'<div class="empty">没有匹配的比赛</div>';
+$("matchList").querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{selected=el.dataset.id;render()});
+const m=currentMatch();$("fixtureTitle").textContent=m?m.home+" vs "+m.away:"导入数据开始监控";$("fixtureLeague").textContent=m?.league||"尚未选择比赛";$("fixtureMeta").textContent=m?[m.kickoff||"开赛时间未知","Match ID: "+m.match_id].join(" · "):"支持标准化 JSON / JSONL 文件";
+const rows=rowsFor(),derivedEvents=deriveMovementEvents(),allEvents=[...db.events,...derivedEvents],marketRows=market==="events"?allEvents.filter(x=>String(x.match_id)===String(selected)&&(! $("bookFilter").value||x.bookmaker===$("bookFilter").value)):rows.filter(x=>x.market===market);
+const companies=[...new Set(rows.map(x=>x.bookmaker).filter(x=>BOOKS.includes(x)))];$("mBooks").textContent=companies.length+"/10";$("mRecords").textContent=marketRows.length;$("mEvents").textContent=allEvents.filter(x=>String(x.match_id)===String(selected)).length;$("mQuality").textContent=marketRows.length?(Math.round(marketRows.filter(validForMarket).length/marketRows.length*100)+"%"):"—";
+$("rowCount").textContent=marketRows.length+" 条";$("tableTitle").textContent=MARKETS[market]+" · "+(market==="events"?"异动流水":"博彩公司独立报价");$("eventCount").textContent=allEvents.filter(x=>String(x.match_id)===String(selected)).length;
+const heads={eu:["博彩公司 / 原始来源","主胜初盘","平局初盘","客胜初盘","主胜最新","平局最新","客胜最新","更新时间"],ah:["博彩公司 / 原始来源","初始让球","主队初水","客队初水","最新让球","主队最新水","客队最新水","更新时间"],ou:["博彩公司 / 原始来源","初始总进球","大球初水","小球初水","最新总进球","大球最新水","小球最新水","更新时间"],cs:["博彩公司","比分","初始赔率","最新赔率","更新时间"],htft:["博彩公司","半全场","初始赔率","最新赔率","更新时间"],events:["时间","博彩公司","盘口","选项","变化类型","初始值","最新值"]};
+$("tableHead").innerHTML="<tr>"+heads[market].map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+const cells=x=>market==="eu"?[x.bookmaker+(x.bookmaker_id!=null?" · ID "+x.bookmaker_id:""),num(x.open?.home),num(x.open?.draw),num(x.open?.away),num(x.latest?.home),num(x.latest?.draw),num(x.latest?.away),x.updated_at]:market==="ah"?[x.bookmaker+(x.bookmaker_id!=null?" · ID "+x.bookmaker_id:""),x.open?.line,num(x.open?.home_water),num(x.open?.away_water),x.latest?.line,num(x.latest?.home_water),num(x.latest?.away_water),x.updated_at]:market==="ou"?[x.bookmaker+(x.bookmaker_id!=null?" · ID "+x.bookmaker_id:""),x.open?.line,num(x.open?.over),num(x.open?.under),x.latest?.line,num(x.latest?.over),num(x.latest?.under),x.updated_at]:[x.bookmaker,x.selection,num(x.open?.odds),num(x.latest?.odds),x.updated_at];
+const deltaClass=(a,b)=>{const x=Number(a),y=Number(b);if(!Number.isFinite(x)||!Number.isFinite(y)||x===y)return "move-flat";return y>x?"move-up":"move-down"};
+const movementBadge=(a,b)=>{const x=Number(a),y=Number(b);if(!Number.isFinite(x)||!Number.isFinite(y)||x===0||x===y)return '<span class="move-flat">—</span>';const pct=(y-x)/x*100,up=y>x;return '<small class="'+(up?'move-up':'move-down')+'"> '+(up?'↑ ':'↓ ')+(pct>0?'+':'')+pct.toFixed(2)+'%</small>'};
+const colored=(value,a,b)=>'<td class="'+deltaClass(a,b)+'">'+esc(value)+movementBadge(a,b)+'</td>';
+const marketRow=x=>{
+ if(market==="events")return "<tr>"+[x.timestamp,x.bookmaker,x.market,x.selection,x.change,num(x.open),num(x.latest)].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>";
+ if(market==="eu")return "<tr><td>"+esc(x.bookmaker+(x.bookmaker_id!=null?" · ID "+x.bookmaker_id:""))+"</td>"+["home","draw","away"].map(k=>"<td>"+esc(num(x.open?.[k]))+"</td>").join("")+["home","draw","away"].map(k=>colored(num(x.latest?.[k]),x.open?.[k],x.latest?.[k])).join("")+"<td>"+timeCell(x)+"</td></tr>";
+ if(market==="ah")return "<tr><td>"+esc(x.bookmaker+(x.bookmaker_id!=null?" · ID "+x.bookmaker_id:""))+"</td><td>"+esc(x.open?.line)+"</td><td>"+esc(num(x.open?.home_water))+"</td><td>"+esc(num(x.open?.away_water))+"</td><td>"+esc(x.latest?.line)+"</td>"+["home_water","away_water"].map(k=>colored(num(x.latest?.[k]),x.open?.[k],x.latest?.[k])).join("")+"<td>"+timeCell(x)+"</td></tr>";
+ if(market==="ou")return "<tr><td>"+esc(x.bookmaker+(x.bookmaker_id!=null?" · ID "+x.bookmaker_id:""))+"</td><td>"+esc(x.open?.line)+"</td><td>"+esc(num(x.open?.over))+"</td><td>"+esc(num(x.open?.under))+"</td><td>"+esc(x.latest?.line)+"</td>"+["over","under"].map(k=>colored(num(x.latest?.[k]),x.open?.[k],x.latest?.[k])).join("")+"<td>"+timeCell(x)+"</td></tr>";
+ return "<tr>"+cells(x).map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>";
+};
+$("tableBody").innerHTML=marketRows.length?marketRows.map(marketRow).join(""):'<tr><td class="empty" colspan="'+heads[market].length+'">该比赛暂无此类真实记录；不代表市场没有该盘口</td></tr>';
+$("eventList").innerHTML=allEvents.filter(x=>String(x.match_id)===String(selected)).length?allEvents.filter(x=>String(x.match_id)===String(selected)).sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))).slice(0,30).map(x=>'<div class="event"><strong>'+esc(x.bookmaker)+' · '+esc(x.market)+' · '+esc(x.selection)+'</strong><small>'+esc(x.timestamp)+' · '+esc(x.change)+(x.pct!==undefined?' ('+(x.pct*100).toFixed(2)+'%)':'')+(x.signal?' · '+esc(x.signal):'')+' · '+num(x.open)+' → '+num(x.latest)+'</small></div>').join(""):'<div class="sub">暂无异动记录；需同一公司同一盘口的两个不同时间快照</div>';
+$("coverageList").innerHTML=BOOKS.map(b=>{const n=rows.filter(x=>x.bookmaker===b).length,pc=rows.length?Math.round(n/rows.length*100):0;return '<div class="coverage-row"><span>'+esc(b)+'</span><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+n+' 条</span></div>'}).join("");
+drawTrend(rows.filter(x=>x.market===market));
+renderSnapshotComparison(rows.filter(x=>x.market===market));
+renderCompanySupport(rows);
+renderPinnacleAnalysis(db.snapshots.filter(x=>String(x.match_id)===String(selected)));
+renderPinnacleCalibration();
+$("tableNote").textContent=market==="events"?"异动来源按导入数据原样展示；页面不会把单纯赔率变化自动解释为投注方向。":"开盘与最新分开展示。完整度只检查当前市场必要字段；缺失字段以“—”显示，不跨公司补值。";
+}
+function calculateCompanySupport(items,mode){
+ const byBook=new Map();
+ for(const x of items){const id=x.bookmaker_id!=null?"id:"+x.bookmaker_id:"name:"+String(x.bookmaker||"").trim().toLowerCase();const price=mode==="open"?x.open:x.latest;const vals=["home","draw","away"].map(k=>Number(price?.[k]));if(vals.some(v=>!Number.isFinite(v)||v<=1))continue;
+ const inv=vals.map(v=>1/v),sum=inv.reduce((a,b)=>a+b,0),p=inv.map(v=>v/sum);
+ byBook.set(id,{bookmaker:x.bookmaker,p,lean:["home","draw","away"][p.indexOf(Math.max(...p))]});
+ }
+ const arr=[...byBook.values()],count={home:0,draw:0,away:0},avg={home:0,draw:0,away:0};
+ for(const x of arr){count[x.lean]++;["home","draw","away"].forEach((k,i)=>avg[k]+=x.p[i])}
+ if(arr.length)Object.keys(avg).forEach(k=>avg[k]/=arr.length);
+ return {count,avg,n:arr.length};
+}
+function calculatePinnacleDoubleChance(items,mode){
+ const aliases=new Set(["pinnacle","平博","pinnacle sports","pinnaclesports"]);
+ const valid=items.filter(x=>aliases.has(String(x.bookmaker||"").trim().toLowerCase())&&x.market==="eu");
+ const byTime=new Map();
+ for(const x of valid){
+  const price=mode==="open"?x.open:x.latest;
+  const vals=["home","draw","away"].map(k=>Number(price?.[k]));
+  if(vals.some(v=>!Number.isFinite(v)||v<=1))continue;
+  const inv=vals.map(v=>1/v),sum=inv.reduce((a,b)=>a+b,0),p=inv.map(v=>v/sum);
+  const t=x.updated_at||"";
+  const key=mode+"|"+t;
+  byTime.set(key,{time:mode==="open"?"开盘":t,p,homeSafe:1-p[2],awaySafe:1-p[0],lean:Math.abs((1-p[2])-(1-p[0]))<0.025?"接近均衡":(1-p[2])>(1-p[0])?"主不败":"客不败"});
+ }
+ if(!byTime.size)return null;
+ return [...byTime.values()].sort((a,b)=>String(a.time).localeCompare(String(b.time))).at(-1);
+}
+function renderPinnacleCrossMarket(items){
+ const body=$("pinCrossMarket");
+ const specs=[["ah","亚洲让球",["line","home_water","away_water"],["盘口","主队水位","客队水位"]],["ou","大小球",["line","over","under"],["总进球线","大球水位","小球水位"]]];
+ body.innerHTML=specs.map(([market,label,keys,names])=>{
+  const arr=items.filter(x=>x.market===market).sort((a,b)=>String(a.updated_at||"").localeCompare(String(b.updated_at||"")));
+  const latest=arr.at(-1),opening=arr[0];
+  if(!latest)return "<tr><td>"+label+"</td><td>—</td><td>—</td><td>—</td><td>缺少平博数据</td></tr>";
+  const fmt=x=>x?keys.map((k,i)=>names[i]+" "+(x.latest?.[k]??"—")).join(" / "):"—";
+  return "<tr><td>"+label+"</td><td>"+esc(fmt(latest))+"</td><td>"+esc(fmt(opening))+"</td><td>"+esc(latest.updated_at||"—")+"</td><td>已取得报价 · 仅作市场交叉观察</td></tr>";
+ }).join("");
+ const hasAH=items.some(x=>x.market==="ah"),hasOU=items.some(x=>x.market==="ou");
+ $("pinCrossNote").textContent="平博市场覆盖："+(hasAH?"有亚盘":"无亚盘")+(hasOU?"；有大小球":"；无大小球")+"。亚盘盘位和水位受盘口符号、赔率格式及结算规则影响；大小球主要反映进球环境，不能直接决定主/客不败。当前只展示原始报价，不擅自折算概率或加权合成。";
+}
+function persistLocalDB(){try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(e){alert("本机存储空间不足，请导出备份后清理数据")}}
+function renderPinnacleCalibration(){
+ const records=db.calibration||[];
+ const settled=records.filter(x=>x.actual_result);
+ const graded=settled.filter(x=>x.predicted_direction!=="接近均衡");
+ const hits=graded.filter(x=>x.actual_result==="D"||(x.predicted_direction==="主不败"&&x.actual_result==="H")||(x.predicted_direction==="客不败"&&x.actual_result==="A")).length;
+ $("pinCalTotal").textContent=records.length;
+ $("pinCalSettled").textContent=settled.length;
+ $("pinCalAccuracy").textContent=graded.length?(hits/graded.length*100).toFixed(1)+"%":"—";
+ const body=$("pinCalRows");
+ body.innerHTML=records.length?[...records].sort((a,b)=>String(b.saved_at).localeCompare(String(a.saved_at))).map(x=>{
+  const hit=!x.actual_result?"待结算":x.actual_result==="D"||((x.predicted_direction==="主不败"&&x.actual_result==="H")||(x.predicted_direction==="客不败"&&x.actual_result==="A"))?"命中":"未命中";
+  return "<tr><td>"+esc(x.fixture)+"</td><td>"+esc(x.saved_at)+"</td><td>"+esc(x.predicted_direction)+"</td><td>"+(x.home_safe*100).toFixed(1)+"%</td><td>"+(x.away_safe*100).toFixed(1)+"%</td><td><select data-result-id='"+esc(x.id)+"'><option value=''>待登记</option><option value='H' "+(x.actual_result==="H"?"selected":"")+">主胜</option><option value='D' "+(x.actual_result==="D"?"selected":"")+">平局</option><option value='A' "+(x.actual_result==="A"?"selected":"")+">客胜</option></select></td><td>"+hit+"</td></tr>";
+ }).join(""):'<tr><td class="empty" colspan="7">尚无预测留档</td></tr>';
+ body.querySelectorAll("select[data-result-id]").forEach(el=>el.onchange=()=>{const rec=db.calibration.find(x=>x.id===el.dataset.resultId);if(!rec)return;rec.actual_result=el.value||null;rec.settled_at=el.value?new Date().toISOString():null;persistLocalDB();renderPinnacleCalibration()});
+}
+$("savePinPrediction").onclick=()=>{
+ const m=currentMatch();if(!m){alert("请先选择比赛");return}
+ const aliases=new Set(["pinnacle","平博","pinnacle sports","pinnaclesports"]);
+ const rows=db.snapshots.filter(x=>String(x.match_id)===String(selected)&&aliases.has(String(x.bookmaker||"").trim().toLowerCase()));
+ const p=calculatePinnacleDoubleChance(rows.filter(x=>x.market==="eu"),"latest");
+ if(!p){alert("没有明确标记为 Pinnacle / 平博 的完整欧指，不能保存预测");return}
+ const id=[String(selected),p.time,new Date().toISOString()].join("|");
+ db.calibration=db.calibration||[];
+ if(db.calibration.some(x=>x.match_id===String(selected)&&x.odds_timestamp===p.time)){alert("这场比赛这个平博报价时间点已经留档，避免重复保存");return}
+ db.calibration.push({id,match_id:String(selected),fixture:m.home+" vs "+m.away,league:m.league||"",saved_at:new Date().toISOString(),odds_timestamp:p.time,bookmaker:"Pinnacle",home_safe:p.homeSafe,away_safe:p.awaySafe,home_win:p.p[0],draw:p.p[1],away_win:p.p[2],predicted_direction:p.lean,actual_result:null,settled_at:null});
+ persistLocalDB();renderPinnacleCalibration();
+};
+function renderPinnacleAnalysis(rows){
+ const aliases=new Set(["pinnacle","平博","pinnacle sports","pinnaclesports"]);
+ const pinRows=rows.filter(x=>aliases.has(String(x.bookmaker||"").trim().toLowerCase()));
+ renderPinnacleCrossMarket(pinRows);
+ const eu=pinRows.filter(x=>x.market==="eu");
+ const open=calculatePinnacleDoubleChance(eu,"open");
+ const latest=calculatePinnacleDoubleChance(eu,"latest");
+ const chosen=latest||open;
+ const pct=v=>(v*100).toFixed(1)+"%";
+ const body=$("pinHistory");
+ if(!chosen){
+  $("pinDirection").textContent="—";$("pinStrength").textContent="未找到可确认的平博报价";
+  $("pinHomeSafe").textContent="—";$("pinAwaySafe").textContent="—";
+  body.innerHTML='<tr><td class="empty" colspan="7">当前没有明确标注为 Pinnacle / 平博 的完整1X2赔率</td></tr>';
+  $("pinNote").textContent="不会把BWi*、脱敏ID或其他公司猜测为平博。请导入带有明确平博公司名称的欧指记录。";
+  return;
+ }
+ $("pinDirection").textContent=chosen.lean;
+ $("pinStrength").textContent=chosen.lean==="接近均衡"?"两侧主不败概率差小于2.5个百分点": "两侧概率差 "+(Math.abs(chosen.homeSafe-chosen.awaySafe)*100).toFixed(1)+" 个百分点";
+ $("pinHomeSafe").textContent=pct(chosen.homeSafe);
+ $("pinAwaySafe").textContent=pct(chosen.awaySafe);
+ const renderRow=(label,o)=>"<tr><td>"+label+"</td>"+[...o.p.map(pct),pct(o.homeSafe),pct(o.awaySafe),o.lean].map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>";
+ body.innerHTML=(open?renderRow("开盘",open):"")+(latest?renderRow("最新",latest):"");
+ $("pinNote").textContent="仅采用明确标注为 Pinnacle / 平博 的公司1X2赔率，先对主胜/平局/客胜倒数去水归一化，再计算主不败=主胜+平局、客不败=客胜+平局。方向按两者差值判断；差距小于2.5个百分点标记接近均衡。该数值是平博赔率隐含概率，不等于真实赛果概率或保证。";
+}
+function renderCompanySupport(rows){
+ const eu=rows.filter(x=>x.market==="eu"),opening=calculateCompanySupport(eu,"open"),latest=calculateCompanySupport(eu,"latest");
+ const pct=v=>latest.n?(v*100).toFixed(1)+"%":"—";
+ $("supportHome").textContent=latest.n?latest.count.home+" 家":"—";
+ $("supportDraw").textContent=latest.n?latest.count.draw+" 家":"—";
+ $("supportAway").textContent=latest.n?latest.count.away+" 家":"—";
+ $("supportHomePct").textContent="去水概率均值 "+pct(latest.avg.home);
+ $("supportDrawPct").textContent="去水概率均值 "+pct(latest.avg.draw);
+ $("supportAwayPct").textContent="去水概率均值 "+pct(latest.avg.away);
+ const hist=$("supportHistory");
+ const fmt=o=>o.n?[o.count.home+" 家",o.count.draw+" 家",o.count.away+" 家",o.n+" 家",[o.avg.home,o.avg.draw,o.avg.away].map(v=>(v*100).toFixed(1)+"%").join(" / ")]:["—","—","—","0","—"];
+ const rowsHtml=[["开盘",opening],["最新",latest]].map(([label,o])=>"<tr><td>"+label+"</td>"+fmt(o).map(v=>"<td>"+esc(v)+"</td>").join("")+"</tr>").join("");
+ hist.innerHTML=rowsHtml;
+ if(!latest.n)$("supportNote").textContent="当前没有可计算的完整欧指记录。只统计具备主胜、平局、客胜三项有效赔率的博彩公司。";
+ else $("supportNote").textContent="按 "+latest.n+" 家公司计算。倾向公司数 = 单家公司去水隐含概率最高的赛果；平均概率为公司等权平均。开盘与最新分开统计，不代表真实投注资金流向。";
+}
+function renderSnapshotComparison(items){
+ const h=$("compareHead"),b=$("compareBody");
+ if(!h||!b)return;
+ const keys=market==="eu"?[["home","主胜"],["draw","平局"],["away","客胜"]]:market==="ah"?[["home_water","主队水位"],["away_water","客队水位"]]:market==="ou"?[["over","大球水位"],["under","小球水位"]]:[];
+ if(!keys.length){h.innerHTML="";b.innerHTML='<tr><td class="empty">该盘口类型暂不支持双时间点水位比较</td></tr>';return}
+ const groups=new Map();
+ for(const x of items){const id=x.bookmaker_id!=null?"id:"+x.bookmaker_id:"name:"+String(x.bookmaker||"").trim().toLowerCase();if(!groups.has(id))groups.set(id,[]);groups.get(id).push(x)}
+ const pairs=[...groups.values()].map(a=>a.sort((x,y)=>Date.parse(x.updated_at)-Date.parse(y.updated_at))).filter(a=>a.length>=2).map(a=>[a[a.length-2],a[a.length-1]]);
+ h.innerHTML="<tr><th>博彩公司 / 来源</th><th>第一次采集</th><th>第二次采集</th>"+keys.map(k=>"<th>"+k[1]+"变化（前→后）</th>").join("")+"</tr>";
+ if(!pairs.length){b.innerHTML='<tr><td class="empty" colspan="'+(3+keys.length)+'">未找到同一公司至少两个不同时间的快照</td></tr>';return}
+ b.innerHTML=pairs.map(([a,z])=>{const cols=[esc(a.bookmaker+(a.bookmaker_id!=null?" · ID "+a.bookmaker_id:"")),esc(a.updated_at),esc(z.updated_at)];for(const [k,label] of keys){const av=Number(a.latest?.[k]),zv=Number(z.latest?.[k]);if(Number.isFinite(av)&&Number.isFinite(zv)){const pct=av!==0?(zv-av)/av*100:0;cols.push(num(av)+" → "+num(zv)+" ("+(pct>0?"+":"")+pct.toFixed(2)+"%)");}else cols.push("—")}return "<tr>"+cols.map((v,i)=>{if(i<3)return "<td>"+v+"</td>";const pair=keys[i-3],av=Number(a.latest?.[pair[0]]),zv=Number(z.latest?.[pair[0]]),cl=!Number.isFinite(av)||!Number.isFinite(zv)||av===zv?"move-flat":zv>av?"move-up":"move-down";return '<td class="'+cl+'">'+v+"</td>"}).join("")+"</tr>"}).join("");
+}
+function drawTrend(items){
+ const svg=$("trendChart");
+ const keys=market==="eu"?["home","draw","away"]:market==="ou"?["over","under"]:market==="ah"?["home_water","away_water"]:[];
+ if(!items.length||!keys.length){svg.innerHTML='<text x="260" y="88" text-anchor="middle" fill="#8da0b7" font-size="13">当前盘口暂无可绘制的双时间点数据</text>';return}
+ const groups=new Map();
+ for(const s of items){const id=s.bookmaker_id!=null?"id:"+s.bookmaker_id:"name:"+String(s.bookmaker||"").trim().toLowerCase();if(!groups.has(id))groups.set(id,[]);groups.get(id).push(s)}
+ const candidates=[...groups.values()].map(a=>a.sort((x,y)=>Date.parse(x.updated_at)-Date.parse(y.updated_at))).filter(a=>a.length>=2);
+ if(!candidates.length){svg.innerHTML='<text x="260" y="88" text-anchor="middle" fill="#8da0b7" font-size="13">每家公司至少需要两个不同采集时间</text>';return}
+ const series=candidates[0].slice(-2),labels=keys,colors=["#f0bd67","#65b8ff","#43d3a0"];
+ const vals=series.flatMap(s=>keys.map(k=>Number(s.latest?.[k])).filter(Number.isFinite));
+ if(!vals.length){svg.innerHTML='<text x="260" y="88" text-anchor="middle" fill="#8da0b7">最新报价字段缺失</text>';return}
+ let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=.1;max+=.1}
+ const y=v=>145-(v-min)/(max-min)*115, xs=[90,430];let out='<path d="M28 30V145H500" stroke="#34465c" fill="none"/>';
+ keys.forEach((k,j)=>{const a=Number(series[0].latest?.[k]),b=Number(series[1].latest?.[k]);if(!Number.isFinite(a)||!Number.isFinite(b))return;out+='<polyline points="'+xs[0]+','+y(a)+' '+xs[1]+','+y(b)+'" fill="none" stroke="'+colors[j]+'" stroke-width="2.5"/>';out+='<circle cx="'+xs[0]+'" cy="'+y(a)+'" r="4" fill="'+colors[j]+'"/><circle cx="'+xs[1]+'" cy="'+y(b)+'" r="4" fill="'+colors[j]+'"/>';});
+ out+='<text x="90" y="162" text-anchor="middle" fill="#8da0b7" font-size="10">'+esc(series[0].updated_at||"")+'</text><text x="430" y="162" text-anchor="middle" fill="#8da0b7" font-size="10">'+esc(series[1].updated_at||"")+'</text>';
+ out+='<text x="260" y="15" text-anchor="middle" fill="#8da0b7" font-size="11">'+esc(series[0].bookmaker)+' · 两次采集最新报价对比</text>';
+ svg.innerHTML=out;
+}
+try{
+ const saved=localStorage.getItem("oddsRadarV4Data");
+ if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed.matches)&&Array.isArray(parsed.snapshots)){db={matches:parsed.matches,snapshots:parsed.snapshots,events:Array.isArray(parsed.events)?parsed.events:[],calibration:Array.isArray(parsed.calibration)?parsed.calibration:[]};selected=db.matches[0]?.match_id||null;$("connection").textContent="已恢复本机数据 · "+db.snapshots.length+" 条快照";}}
+}catch(err){$("connection").textContent="本机缓存读取失败，请重新导入备份"}
+render();
+loadAutoData();
+</script></body></html>
