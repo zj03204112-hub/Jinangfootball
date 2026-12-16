@@ -7,7 +7,7 @@
 </style></head><body><div class="app">
 <header class="top"><div class="brand">JINANGFOOTBALL <span style="color:#fff">/</span> ODDS RADAR <span class="pill">V4</span></div><div class="tag">多公司 · 多盘口 · 逐笔留痕</div><div class="status"><i class="dot"></i><span id="connection">离线模式 · 等待导入</span></div></header>
 <div class="layout"><aside><div class="row between"><div class="label">赛事监控</div><span class="pill" id="matchCount">0 场</span></div><input class="search" id="matchSearch" type="search" placeholder="搜索联赛 / 主队 / 客队"><div class="row" style="margin-bottom:10px"><select id="leagueFilter" style="width:100%"><option value="">全部联赛</option></select></div><div class="matchlist" id="matchList"><div class="empty">导入数据后显示比赛</div></div><div class="notice">比赛列表仅展示导入文件中的真实记录。不会自动补齐缺失比赛或盘口。</div></aside>
-<main class="main"><div class="row between toolbar"><div><div class="label">数据控制台</div><div style="font-size:18px;font-weight:750">盘口监控总览</div></div><div class="row"><select id="bookFilter"><option value="">全部博彩公司</option></select><button id="importBtn" class="btn-primary">导入数据文件</button><input id="fileInput" type="file" accept=".json,.jsonl,.ndjson" hidden><button id="clearBtn">清空</button></div></div>
+<main class="main"><div class="row between toolbar"><div><div class="label">数据控制台</div><div style="font-size:18px;font-weight:750">盘口监控总览</div></div><div class="row"><select id="bookFilter"><option value="">全部博彩公司</option></select><button id="importBtn" class="btn-primary">追加导入文件</button><input id="fileInput" type="file" accept=".json,.jsonl,.ndjson" multiple hidden><button id="exportBtn">导出合并数据</button><button id="clearBtn">清空</button></div></div>
 <div class="metrics"><div class="metric"><span>当前比赛</span><strong id="mMatches">0</strong><em>导入的比赛数</em></div><div class="metric"><span>公司覆盖</span><strong id="mBooks">0/10</strong><em>已确认名称的公司</em></div><div class="metric"><span>有效盘口记录</span><strong id="mRecords">0</strong><em>当前比赛 / 当前盘口</em></div><div class="metric"><span>异动事件</span><strong id="mEvents">0</strong><em>数据源提供或规则生成</em></div><div class="metric"><span>字段完整度</span><strong id="mQuality">—</strong><em>仅按导入字段检查</em></div></div>
 <div class="fixture"><div class="row between"><div><div class="label" id="fixtureLeague">尚未选择比赛</div><h2 id="fixtureTitle">导入数据开始监控</h2><div class="sub" id="fixtureMeta">支持标准化 JSON / JSONL 文件</div></div><span class="pill warn" id="fixtureStatus">未载入数据</span></div></div>
 <div class="tabs" id="marketTabs"></div>
@@ -56,17 +56,23 @@ function normalizeTipsme(records,metaById={}){
  }
  return {matches,snapshots,events};
 }
-$("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
- const raw=await f.text();let data;
- if(f.name.endsWith(".jsonl")||f.name.endsWith(".ndjson")){const lines=raw.split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));data=lines.length===1?lines[0]:{records:lines}}
- else data=JSON.parse(raw);
- if(Array.isArray(data.records)&&data.records.some(x=>x.source==="tipsme"))data=normalizeTipsme(data.records,Object.fromEntries((data.matches||[]).map(m=>[String(m.match_id),m])));
- else if(data.source==="tipsme"&&data.raw?.data)data=normalizeTipsme([data],data.match_meta?{[String(data.match_id)]:data.match_meta}:{});
- if(!Array.isArray(data.matches)||!Array.isArray(data.snapshots))throw Error("无法识别数据格式。支持 Tipsme 原始 JSONL、单条原始响应或标准化 JSON（matches[] / snapshots[]）。");
- db={matches:data.matches,snapshots:data.snapshots,events:Array.isArray(data.events)?data.events:[]};selected=db.matches[0]?.match_id??null;
- $("connection").textContent="已载入 "+f.name+" · "+(data.snapshots.some(x=>x.source==="Tipsme")?"Tipsme 原始数据已解析":"标准化离线数据");$("fixtureStatus").textContent="已导入";render()
+$("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;try{
+ let incoming={matches:[],snapshots:[],events:[]};
+ for(const f of files){const raw=await f.text();let data;
+  if(f.name.endsWith(".jsonl")||f.name.endsWith(".ndjson")){const lines=raw.split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));data=lines.length===1?lines[0]:{records:lines}}
+  else data=JSON.parse(raw);
+  if(Array.isArray(data.records)&&data.records.some(x=>x.source==="tipsme"))data=normalizeTipsme(data.records,Object.fromEntries((data.matches||[]).map(m=>[String(m.match_id),m])));
+  else if(data.source==="tipsme"&&data.raw?.data)data=normalizeTipsme([data],data.match_meta?{[String(data.match_id)]:data.match_meta}:{});
+  if(!Array.isArray(data.matches)||!Array.isArray(data.snapshots))throw Error(f.name+"：无法识别格式，需标准化 JSON 或 Tipsme 原始 JSONL / bundle");
+  incoming.matches.push(...data.matches);incoming.snapshots.push(...data.snapshots);incoming.events.push(...(data.events||[]));
+ }
+ const mm=new Map(db.matches.map(m=>[String(m.match_id),m]));
+ for(const m of incoming.matches){const id=String(m.match_id),old=mm.get(id)||{};mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff})}
+ db.matches=[...mm.values()];db.snapshots.push(...incoming.snapshots);db.events.push(...incoming.events);selected=selected||db.matches[0]?.match_id||null;
+ try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
+ $("connection").textContent="已追加 "+files.length+" 个文件 · "+db.snapshots.length+" 条快照（本机保存）";$("fixtureStatus").textContent="已导入";render();
  }catch(err){alert("导入失败："+err.message)}e.target.value=""};
-$("clearBtn").onclick=()=>{db={matches:[],snapshots:[],events:[]};selected=null;$("connection").textContent="离线模式 · 等待导入";render()};
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="odds-radar-v4-merged.json";a.click();URL.revokeObjectURL(url)};\n$("clearBtn").onclick=()=>{db={matches:[],snapshots:[],events:[]};selected=null;localStorage.removeItem("oddsRadarV4Data");$("connection").textContent="离线模式 · 等待导入";render()};
 $("matchSearch").oninput=render;$("leagueFilter").onchange=render;$("bookFilter").onchange=render;
 function currentMatch(){return db.matches.find(m=>String(m.match_id)===String(selected))}
 function rowsFor(){return db.snapshots.filter(x=>String(x.match_id)===String(selected)&&(! $("bookFilter").value||x.bookmaker===$("bookFilter").value))}
