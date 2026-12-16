@@ -42,3 +42,29 @@ These are headers from this single response only; do not extrapolate a different
 5. Use fetch time for all snapshot sequencing; preserve provider time separately and flag future timestamps.
 
 This audit note records a real API response. It is not a backtest, does not validate bookmaker identity mapping, and does not establish market coverage for all fixtures.
+
+
+## Follow-up verification — 2026-12-16
+
+### Official bookmaker mapping documentation
+Tipsme's official bookmaker mapping page states that odds-history IDs correspond to `bookmakerId` in odds responses, IDs are locale-independent, and masked display names are for display only. It lists IDs 1–18 and reserves 98/99 for Min/Max aggregates. The official odds reference likewise says to use `bookmakerId`, and that English bookmaker names are partially masked.
+
+This confirms the ID field is the stable join key, but it does **not** reveal the real-world identities behind masked names. Therefore this project still must not map the observed IDs to Pinnacle, Bet365, William Hill, SBOBET, Macau, Crown, 易胜博, Interwetten, 188BET or 1xBet without an unmasked authoritative mapping. Preserve raw IDs and labels. The observed 20 bookmaker-labelled rows should not be assumed to equal the official mapping list; verify any discrepancy against a fresh response and the endpoint mapping list.
+
+Official references:
+- https://tipsme.hk/zh-HK/developers/docs/mappings
+- https://tipsme.hk/developers/docs/odds
+
+### Dashboard timestamp guard
+Commit `48d8824633e4947f46aacd7441a89b5f740a7f10` added a timestamp diagnostic to the experiment dashboard:
+- `updated_at` remains based on `fetched_at_utc`, preserving actual collection order.
+- `provider_updated_at` remains separately retained.
+- `provider_time_anomaly` is true when provider time is more than 300 seconds later than fetch time.
+- `provider_time_delta_seconds` records the signed difference.
+- The market quote tables display a warning badge for flagged rows.
+- Follow-up commit `c7b6cba9f30b542d0482510877d13f0c48f7e072` corrected the badge renderer.
+
+The change is committed only to `feature/odds-radar-v4-independent`; it does not touch production V5.1 or historical prediction snapshots. Static source inspection confirms the diagnostic is attached to normalized snapshots and the three quote-table renderers call the warning formatter. A browser end-to-end test and automated regression execution are still outstanding.
+
+### Daily workflow status
+The workflow definition exists and is enabled on `main` (workflow ID 456505540). A recent-run query did not find a matching run among the returned latest 100 runs; no successful scheduled collector execution is verified yet. The separate manual Tipsme probe run 49786392634 succeeded, but that is not the daily collector workflow.
