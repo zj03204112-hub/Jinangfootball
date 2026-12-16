@@ -28,6 +28,8 @@ def main() -> int:
     parser.add_argument("--hkjc", action="store_true",
                         help="Request HKJC board including correct-score markets")
     parser.add_argument("--output", default="data/tipsme_raw.jsonl")
+    parser.add_argument("--match-meta", default=None,
+                        help="Optional JSON file containing verified fixture metadata from the fixture-list response")
     args = parser.parse_args()
 
     key = os.environ.get("TIPSME_API_KEY")
@@ -63,10 +65,19 @@ def main() -> int:
         print(f"Network error: {exc}", file=sys.stderr)
         return 1
 
+    match_meta = None
+    if args.match_meta and Path(args.match_meta).is_file():
+        try:
+            match_meta = json.loads(Path(args.match_meta).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"Could not read match metadata: {exc}", file=sys.stderr)
+            return 2
+
     record = {
         "source": "tipsme",
         "endpoint_type": "hkjc_markets" if args.hkjc else "bookmaker_odds",
         "match_id": args.match_id,
+        "match_meta": match_meta,
         "fetched_at_utc": fetched_at,
         "http_status": status,
         "quota_headers": headers,
