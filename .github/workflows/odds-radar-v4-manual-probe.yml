@@ -9,8 +9,8 @@ on:
         default: "feature/odds-radar-v4-independent"
         type: string
       match_id:
-        description: "Real Tipsme football match ID"
-        required: true
+        description: "Optional Tipsme match ID; leave blank to auto-select the next scheduled fixture"
+        required: false
         type: string
       hkjc:
         description: "Probe HKJC markets (includes correct score)"
@@ -25,7 +25,7 @@ jobs:
   odds_probe:
     name: Tipsme odds API probe
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - name: Validate inputs
         shell: bash
@@ -33,12 +33,12 @@ jobs:
           TARGET_BRANCH: ${{ inputs.target_branch }}
           MATCH_ID: ${{ inputs.match_id }}
         run: |
-          if ! [[ "$MATCH_ID" =~ ^[0-9]+$ ]]; then
-            echo "match_id must contain digits only"
-            exit 1
-          fi
           if ! [[ "$TARGET_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]; then
             echo "target_branch contains unsupported characters"
+            exit 1
+          fi
+          if [ -n "$MATCH_ID" ] && ! [[ "$MATCH_ID" =~ ^[0-9]+$ ]]; then
+            echo "match_id must contain digits only, or be left blank for automatic selection"
             exit 1
           fi
 
@@ -52,16 +52,60 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Make exactly one Tipsme request
+      - name: Resolve match ID (one fixture request only when input is blank)
+        id: fixture
         env:
           TIPSME_API_KEY: ${{ secrets.TIPSME_API_KEY }}
-          MATCH_ID: ${{ inputs.match_id }}
-          HKJC: ${{ inputs.hkjc }}
+          INPUT_MATCH_ID: ${{ inputs.match_id }}
         run: |
           if [ -z "$TIPSME_API_KEY" ]; then
             echo "TIPSME_API_KEY secret is missing or unavailable to this workflow."
             exit 1
           fi
+          if [ -n "$INPUT_MATCH_ID" ]; then
+            echo "match_id=$INPUT_MATCH_ID" >> "$GITHUB_OUTPUT"
+            echo "Using supplied Tipsme match ID: $INPUT_MATCH_ID"
+            exit 0
+          fi
+          python - <<'PY'
+          import datetime, json, os, urllib.parse, urllib.request
+          key = os.environ["TIPSME_API_KEY"]
+          url = "https://api.tipsme.hk/v1/football/matches?status=scheduled&tz=480&page=1&pageSize=100&locale=zh-CN"
+          req = urllib.request.Request(url, headers={
+              "Authorization": f"Bearer {key}",
+              "Accept": "application/json",
+              "Accept-Language": "zh-CN",
+              "User-Agent": "OddsRadarV4/0.1"
+          })
+          with urllib.request.urlopen(req, timeout=25) as response:
+              payload = json.load(response)
+          now = datetime.datetime.now(datetime.timezone.utc)
+          candidates = []
+          for item in payload.get("data", []):
+              kickoff = item.get("kickoffUtc")
+              if not kickoff or not item.get("id"):
+                  continue
+              when = datetime.datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+              if when > now:
+                  candidates.append((when, item))
+          if not candidates:
+              raise SystemExit("No upcoming scheduled fixture found in the Tipsme fixture response.")
+          when, match = min(candidates, key=lambda pair: pair[0])
+          match_id = str(match["id"])
+          home = match.get("home", {}).get("name", "Home")
+          away = match.get("away", {}).get("name", "Away")
+          comp = match.get("competition", {}).get("name", "Competition")
+          print(f"Auto-selected: {comp} | {home} vs {away} | {when.isoformat()} | Tipsme ID {match_id}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"match_id={match_id}\n")
+          PY
+
+      - name: Make one Tipsme odds request
+        env:
+          TIPSME_API_KEY: ${{ secrets.TIPSME_API_KEY }}
+          MATCH_ID: ${{ steps.fixture.outputs.match_id }}
+          HKJC: ${{ inputs.hkjc }}
+        run: |
           if [ "$HKJC" = "true" ]; then
             python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --hkjc --output odds_radar_v4/data/tipsme_raw.jsonl
           else
