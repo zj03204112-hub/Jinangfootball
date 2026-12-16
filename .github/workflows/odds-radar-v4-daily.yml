@@ -1,0 +1,74 @@
+name: Odds Radar V4 - Daily automatic fixtures and odds
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 10:00 Japan time; once per day to respect Free quota
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: "Independent Odds Radar branch"
+        required: true
+        default: "feature/odds-radar-v4-independent"
+        type: string
+      max_odds_requests:
+        description: "Maximum per-match odds requests (Free tier default 25)"
+        required: true
+        default: "25"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-radar-v4-daily-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TARGET_BRANCH: ${{ inputs.target_branch || 'feature/odds-radar-v4-independent' }}
+      MAX_ODDS_REQUESTS: ${{ inputs.max_odds_requests || '25' }}
+      TIPSME_API_KEY: ${{ secrets.TIPSME_API_KEY }}
+      FIXTURE_TZ_MINUTES: "540"
+    steps:
+      - name: Checkout collector workflow
+        uses: actions/checkout@v4
+      - name: Checkout independent experiment branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+          path: project
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate configuration
+        shell: bash
+        run: |
+          if [ -z "$TIPSME_API_KEY" ]; then
+            echo "::error::TIPSME_API_KEY repository secret is missing."
+            exit 1
+          fi
+          if ! [[ "$MAX_ODDS_REQUESTS" =~ ^[0-9]+$ ]] || [ "$MAX_ODDS_REQUESTS" -gt 25 ]; then
+            echo "::error::MAX_ODDS_REQUESTS must be between 0 and 25 on the Free tier."
+            exit 1
+          fi
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect today's fixtures and odds
+        working-directory: project
+        run: python odds_radar_v4/daily_collector.py
+      - name: Commit daily raw snapshots to experiment branch
+        working-directory: project
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add odds_radar_v4/data/auto/
+          if git diff --cached --quiet; then
+            echo "No new snapshot files to commit."
+          else
+            git commit -m "data(odds-radar): daily fixtures and bookmaker odds"
+            git push origin "HEAD:$TARGET_BRANCH"
+          fi
