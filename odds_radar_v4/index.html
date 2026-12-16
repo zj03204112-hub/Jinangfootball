@@ -13,7 +13,7 @@
 <div class="tabs" id="marketTabs"></div>
 <div class="contentgrid"><div class="box"><div class="row between"><h3 id="tableTitle">盘口快照</h3><span class="pill" id="rowCount">0 条</span></div><div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="empty">暂无数据</td></tr></tbody></table></div><div class="notice" id="tableNote">开盘与最新分开展示。缺失字段以“—”显示，不跨公司补值。</div></div>
 <div style="display:grid;gap:12px;align-content:start"><div class="box"><h3>盘口变化趋势</h3><svg class="chart" id="trendChart" viewBox="0 0 520 170" preserveAspectRatio="none" aria-label="盘口变化趋势图"></svg><div class="legend"><span><i style="background:#f0bd67"></i>主胜 / 大球 / 主队水位</span><span><i style="background:#65b8ff"></i>平局 / 小球 / 客队水位</span><span><i style="background:#43d3a0"></i>客胜</span></div><div class="sub">仅绘制所选公司且具备历史快照的记录；不同盘口不混合计算。</div></div><div class="box"><div class="row between"><h3>盘口异动分析</h3><span class="pill" id="eventCount">0</span></div><div class="row" style="margin-bottom:9px"><label class="sub">水位变化阈值 <select id="moveThreshold"><option value="2">2%</option><option value="3" selected>3%</option><option value="5">5%</option></select></label><span class="sub">同公司相邻快照比较</span></div><div class="events" id="eventList"><div class="sub">暂无异动记录</div></div></div></div></div>
-<div class="box" style="margin-top:12px"><div class="row between"><h3>数据覆盖审计</h3><span class="pill">目标 10 家公司</span></div><div class="coverage-list" id="coverageList"><div class="sub">导入数据后显示各公司覆盖情况</div></div></div>
+<div class="box" style="margin-top:12px"><div class="row between"><h3>双时间点最新报价对比</h3><span class="pill">同公司 · 同盘口 · 按采集时间配对</span></div><div class="tablewrap"><table><thead id="compareHead"></thead><tbody id="compareBody"><tr><td class="empty">等待双时间点快照</td></tr></tbody></table></div><div class="sub" style="margin-top:8px">仅比较两次独立采集的 latest 报价；开盘与最新差异不作为盘中变化。</div></div><div class="box" style="margin-top:12px"><div class="row between"><h3>数据覆盖审计</h3><span class="pill">目标 10 家公司</span></div><div class="coverage-list" id="coverageList"><div class="sub">导入数据后显示各公司覆盖情况</div></div></div>
 <div class="notice"><b style="color:var(--gold)">数据边界：</b>当前页面是独立前端，不代表已连接实时 API。Tipsme 单场样本已验证欧指 21/21、亚盘 16/21、大小球 17/21 条记录字段完整；正确比分与半全场未由本次通用接口返回。导入时必须保留原始 bookmaker 名称与来源，未经映射核验的公司不会强行归入目标十家公司。</div>
 <div class="foot">ODDS RADAR V4 · 独立实验分支 · 不修改 V5.1 生产模型 / 历史预测快照</div></main></div></div>
 <script>
@@ -145,7 +145,20 @@ $("tableBody").innerHTML=marketRows.length?marketRows.map(x=>"<tr>"+(market==="e
 $("eventList").innerHTML=allEvents.filter(x=>String(x.match_id)===String(selected)).length?allEvents.filter(x=>String(x.match_id)===String(selected)).sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp))).slice(0,30).map(x=>'<div class="event"><strong>'+esc(x.bookmaker)+' · '+esc(x.market)+' · '+esc(x.selection)+'</strong><small>'+esc(x.timestamp)+' · '+esc(x.change)+(x.pct!==undefined?' ('+(x.pct*100).toFixed(2)+'%)':'')+(x.signal?' · '+esc(x.signal):'')+' · '+num(x.open)+' → '+num(x.latest)+'</small></div>').join(""):'<div class="sub">暂无异动记录；需同一公司同一盘口的两个不同时间快照</div>';
 $("coverageList").innerHTML=BOOKS.map(b=>{const n=rows.filter(x=>x.bookmaker===b).length,pc=rows.length?Math.round(n/rows.length*100):0;return '<div class="coverage-row"><span>'+esc(b)+'</span><div class="bar"><i style="width:'+pc+'%"></i></div><span>'+n+' 条</span></div>'}).join("");
 drawTrend(rows.filter(x=>x.market===market));
+renderSnapshotComparison(rows.filter(x=>x.market===market));
 $("tableNote").textContent=market==="events"?"异动来源按导入数据原样展示；页面不会把单纯赔率变化自动解释为投注方向。":"开盘与最新分开展示。完整度只检查当前市场必要字段；缺失字段以“—”显示，不跨公司补值。";
+}
+function renderSnapshotComparison(items){
+ const h=$("compareHead"),b=$("compareBody");
+ if(!h||!b)return;
+ const keys=market==="eu"?[["home","主胜"],["draw","平局"],["away","客胜"]]:market==="ah"?[["home_water","主队水位"],["away_water","客队水位"]]:market==="ou"?[["over","大球水位"],["under","小球水位"]]:[];
+ if(!keys.length){h.innerHTML="";b.innerHTML='<tr><td class="empty">该盘口类型暂不支持双时间点水位比较</td></tr>';return}
+ const groups=new Map();
+ for(const x of items){const id=x.bookmaker_id!=null?"id:"+x.bookmaker_id:"name:"+String(x.bookmaker||"").trim().toLowerCase();if(!groups.has(id))groups.set(id,[]);groups.get(id).push(x)}
+ const pairs=[...groups.values()].map(a=>a.sort((x,y)=>Date.parse(x.updated_at)-Date.parse(y.updated_at))).filter(a=>a.length>=2).map(a=>[a[a.length-2],a[a.length-1]]);
+ h.innerHTML="<tr><th>博彩公司 / 来源</th><th>第一次采集</th><th>第二次采集</th>"+keys.map(k=>"<th>"+k[1]+"变化（前→后）</th>").join("")+"</tr>";
+ if(!pairs.length){b.innerHTML='<tr><td class="empty" colspan="'+(3+keys.length)+'">未找到同一公司至少两个不同时间的快照</td></tr>';return}
+ b.innerHTML=pairs.map(([a,z])=>{const cols=[esc(a.bookmaker+(a.bookmaker_id!=null?" · ID "+a.bookmaker_id:"")),esc(a.updated_at),esc(z.updated_at)];for(const [k,label] of keys){const av=Number(a.latest?.[k]),zv=Number(z.latest?.[k]);if(Number.isFinite(av)&&Number.isFinite(zv)){const pct=av!==0?(zv-av)/av*100:0;cols.push(num(av)+" → "+num(zv)+" ("+(pct>0?"+":"")+pct.toFixed(2)+"%)")}else cols.push("—")}return "<tr>"+cols.map(v=>"<td>"+v+"</td>").join("")+"</tr>"}).join("");
 }
 function drawTrend(items){
  const svg=$("trendChart");
