@@ -128,6 +128,19 @@ function deriveMovementEvents(){
   const dir=majority?(up>down?"升水共振":"降水共振"):"方向分歧";
   e.signal=dir!=="方向分歧"&&((e.pct>0)===(up>down))?dir:(dir==="方向分歧"?dir:"多数方向背离");
  }
+ // C: cross-market concurrence is an observation only. Do not infer a betting side
+ // because odds prices from 1X2, handicap and totals are not directionally equivalent.
+ const crossSeen=new Set();
+ for(const e of movement){
+  const t=Date.parse(e.timestamp);
+  const peers=movement.filter(x=>x.match_id===e.match_id&&Math.abs(Date.parse(x.timestamp)-t)<=600000);
+  const markets=[...new Set(peers.map(x=>x.market))];
+  if(markets.length<2)continue;
+  const windowKey=[e.match_id,Math.floor(t/60000),markets.sort().join(",")].join("|");
+  if(crossSeen.has(windowKey))continue;
+  crossSeen.add(windowKey);
+  out.push({match_id:e.match_id,timestamp:e.timestamp,bookmaker:"多市场观察",market:"cross_market",selection:markets.join(" + "),change:"跨市场同时异动",event_type:"cross_market_concurrence",signal:"仅提示联动观察，不代表方向一致",note:"欧指、亚洲让球和大小球价格不可直接按升降水方向等同解释"});
+ }
  return out.sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
 }
 function render(){const q=$("matchSearch").value.toLowerCase(),league=$("leagueFilter").value;const leagues=[...new Set(db.matches.map(x=>x.league).filter(Boolean))];const lf=$("leagueFilter");const old=lf.value;lf.innerHTML='<option value="">全部联赛</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join("");lf.value=leagues.includes(old)?old:"";
