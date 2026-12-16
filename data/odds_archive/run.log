@@ -1,63 +1,58 @@
 live: 0 场在售已更新
-500: 46 场已合并（回看 4 天）
+500: 27 场已合并（回看 4 天）
 written data/odds_archive/odds_open_close.csv
-rows 7152
-  竞彩初盘           17/7152    0.2%
-  竞彩收盘           17/7152    0.2%
-  让球初盘           17/7152    0.2%
-  让球收盘           17/7152    0.2%
-  欧赔初盘         7093/7152   99.2%
-  欧赔收盘         7093/7152   99.2%
-  亚盘初盘         7142/7152   99.9%
-  亚盘收盘         7142/7152   99.9%
-  大小球初盘        7092/7152   99.2%
-  大小球收盘        7092/7152   99.2%
-  胜平负结果        7109/7152   99.4%
-  让球结果         7109/7152   99.4%
-  已收盘 17/7152
-rows 7152
-  竞彩初盘           17/7152    0.2%
-  竞彩收盘           17/7152    0.2%
-  让球初盘           17/7152    0.2%
-  让球收盘           17/7152    0.2%
-  欧赔初盘         7093/7152   99.2%
-  欧赔收盘         7093/7152   99.2%
-  亚盘初盘         7142/7152   99.9%
-  亚盘收盘         7142/7152   99.9%
-  大小球初盘        7092/7152   99.2%
-  大小球收盘        7092/7152   99.2%
-  胜平负结果        7109/7152   99.4%
-  让球结果         7109/7152   99.4%
-  已收盘 17/7152
---- sgodds markets 2026-12-15T11:27Z
+rows 7153
+  竞彩初盘           17/7153    0.2%
+  竞彩收盘           17/7153    0.2%
+  让球初盘           17/7153    0.2%
+  让球收盘           17/7153    0.2%
+  欧赔初盘         7094/7153   99.2%
+  欧赔收盘         7094/7153   99.2%
+  亚盘初盘         7143/7153   99.9%
+  亚盘收盘         7143/7153   99.9%
+  大小球初盘        7093/7153   99.2%
+  大小球收盘        7093/7153   99.2%
+  胜平负结果        7110/7153   99.4%
+  让球结果         7110/7153   99.4%
+  已收盘 17/7153
+rows 7153
+  竞彩初盘           17/7153    0.2%
+  竞彩收盘           17/7153    0.2%
+  让球初盘           17/7153    0.2%
+  让球收盘           17/7153    0.2%
+  欧赔初盘         7094/7153   99.2%
+  欧赔收盘         7094/7153   99.2%
+  亚盘初盘         7143/7153   99.9%
+  亚盘收盘         7143/7153   99.9%
+  大小球初盘        7093/7153   99.2%
+  大小球收盘        7093/7153   99.2%
+  胜平负结果        7110/7153   99.4%
+  让球结果         7110/7153   99.4%
+  已收盘 17/7153
+--- sgodds markets 2026-12-16T03:15Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
-  english-premier: 20 场在窗口内（累计 211 场）
-  spanish-league: 20 场在窗口内（累计 211 场）
-  italian-league: 20 场在窗口内（累计 211 场）
-  german-league: 18 场在窗口内（累计 211 场）
-  french-league: 18 场在窗口内（累计 211 场）
-  dutch-league: 17 场在窗口内（累计 211 场）
-  english-league-champ: 36 场在窗口内（累计 211 场）
-  j-league: 21 场在窗口内（累计 211 场）
-  k-league: 6 场在窗口内（累计 211 场）
-  a-league: 10 场在窗口内（累计 211 场）
-  swedish-league: 0 场在窗口内（累计 211 场）
-  us-soccer-league: 6 场在窗口内（累计 211 场）
-完成：新增 0，更新 192，共 211 场，盘口变动 30 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
-sgodds_markets: 211 场  亚盘 208  1X2 211  盘口变动 30
---- titan movement 2026-12-15T11:27Z
-2026-12-15: 新增 31，更新 515，CSV 共 6126 行，盘口变动 2445 行 → data/odds_archive/titan_movement.csv
+  english-premier: 21 场在窗口内（累计 216 场）
+  spanish-league: 17 场在窗口内（累计 216 场）
+  italian-league: 18 场在窗口内（累计 216 场）
+  german-league: 21 场在窗口内（累计 225 场）
+  french-league: 17 场在窗口内（累计 225 场）
+  dutch-league: 15 场在窗口内（累计 225 场）
+  english-league-champ: 25 场在窗口内（累计 225 场）
+  j-league: 16 场在窗口内（累计 225 场）
+  k-league: 3 场在窗口内（累计 225 场）
+  a-league: 10 场在窗口内（累计 226 场）
+  swedish-league: 0 场在窗口内（累计 226 场）
+  us-soccer-league: 6 场在窗口内（累计 226 场）
+完成：新增 15，更新 154，共 226 场，盘口变动 30 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+sgodds_markets: 226 场  亚盘 222  1X2 226  盘口变动 30
+--- titan movement 2026-12-16T03:15Z
+2026-12-16: 新增 595，更新 1，CSV 共 6721 行，盘口变动 2629 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-15T11:28Z
+--- asian movement 2026-12-16T03:15Z
 待采集 0 场，预算 600 秒
-完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 1s → data/odds_archive/asian_movement.csv
+完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
-  honghuo: 葡超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 西甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 法乙 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 意甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 荷乙 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
-written docs/odds/matches.json  6 场  欧指 0 家数据齐全 亚指 6 场  7 KB
+  honghuo: 澳超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+written docs/odds/matches.json  1 场  欧指 0 家数据齐全 亚指 1 场  1 KB
 written docs/odds/index.html (16 KB)
 written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (72 KB, 299 rows, last 20 days)
