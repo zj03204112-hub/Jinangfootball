@@ -56,6 +56,10 @@ function normalizeTipsme(records,metaById={}){
  }
  return {matches,snapshots,events};
 }
+function stableValue(v){if(Array.isArray(v))return "["+v.map(stableValue).join(",")+"]";if(v&&typeof v==="object")return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+stableValue(v[k])).join(",")+"}";return JSON.stringify(v)}
+function snapshotIdentity(s){return [s.match_id,s.bookmaker_id??s.bookmaker,s.market,s.selection||"",s.updated_at||s.timestamp||"",s.source||"",stableValue(s.open||{}),stableValue(s.latest||{})].join("|")}
+function eventIdentity(e){return [e.match_id,e.bookmaker_id??e.bookmaker,e.market,e.selection,e.timestamp,e.event_type,e.change,e.open,e.latest].join("|")}
+function dedupeBy(items,keyFn){const seen=new Set(),out=[];for(const item of items){const k=keyFn(item);if(seen.has(k))continue;seen.add(k);out.push(item)}return out}
 $("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;try{
  let incoming={matches:[],snapshots:[],events:[]};
  for(const f of files){const raw=await f.text();let data;
@@ -68,9 +72,9 @@ $("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.leng
  }
  const mm=new Map(db.matches.map(m=>[String(m.match_id),m]));
  for(const m of incoming.matches){const id=String(m.match_id),old=mm.get(id)||{};mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff})}
- db.matches=[...mm.values()];db.snapshots.push(...incoming.snapshots);db.events.push(...incoming.events);selected=selected||db.matches[0]?.match_id||null;
+ db.matches=[...mm.values()];const before=db.snapshots.length;db.snapshots=dedupeBy([...db.snapshots,...incoming.snapshots],snapshotIdentity);const added=db.snapshots.length-before;const skipped=incoming.snapshots.length-added;db.events=dedupeBy([...db.events,...incoming.events],eventIdentity);selected=selected||db.matches[0]?.match_id||null;
  try{localStorage.setItem("oddsRadarV4Data",JSON.stringify(db))}catch(_){}
- $("connection").textContent="已追加 "+files.length+" 个文件 · "+db.snapshots.length+" 条快照（本机保存）";$("fixtureStatus").textContent="已导入";render();
+ $("connection").textContent="已追加 "+files.length+" 个文件 · 新增 "+added+" 条快照 · 跳过重复 "+Math.max(0,skipped)+" 条（本机保存）";$("fixtureStatus").textContent="已导入";render();
  }catch(err){alert("导入失败："+err.message)}e.target.value=""};
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="odds-radar-v4-merged.json";a.click();URL.revokeObjectURL(url)};\n$("clearBtn").onclick=()=>{db={matches:[],snapshots:[],events:[]};selected=null;localStorage.removeItem("oddsRadarV4Data");$("connection").textContent="离线模式 · 等待导入";render()};
 $("matchSearch").oninput=render;$("leagueFilter").onchange=render;$("bookFilter").onchange=render;$("moveThreshold")?.addEventListener("change",render);
