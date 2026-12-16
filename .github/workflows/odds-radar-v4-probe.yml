@@ -1,0 +1,63 @@
+name: Odds Radar V4 - Manual API Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      match_id:
+        description: "Tipsme football match ID"
+        required: true
+        type: string
+      hkjc:
+        description: "Probe HKJC markets (includes correct score)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate input
+        shell: bash
+        run: |
+          if ! [[ "${{ inputs.match_id }}" =~ ^[0-9]+$ ]]; then
+            echo "match_id must contain digits only"
+            exit 1
+          fi
+
+      - name: Make one Tipsme request
+        env:
+          TIPSME_API_KEY: ${{ secrets.TIPSME_API_KEY }}
+          MATCH_ID: ${{ inputs.match_id }}
+          HKJC: ${{ inputs.hkjc }}
+        run: |
+          if [ -z "$TIPSME_API_KEY" ]; then
+            echo "TIPSME_API_KEY repository secret is missing or unavailable to this workflow."
+            exit 1
+          fi
+          if [ "$HKJC" = "true" ]; then
+            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --hkjc --output odds_radar_v4/data/tipsme_raw.jsonl
+          else
+            python odds_radar_v4/tipsme_probe.py --match-id "$MATCH_ID" --output odds_radar_v4/data/tipsme_raw.jsonl
+          fi
+
+      - name: Upload raw response artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odds-radar-tipsme-probe
+          path: odds_radar_v4/data/tipsme_raw.jsonl
+          if-no-files-found: ignore
+          retention-days: 1
