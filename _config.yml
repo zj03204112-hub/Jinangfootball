@@ -1,0 +1,3 @@
+# Explicitly include the standalone Odds Radar V4 dashboard in the existing Jekyll Pages build.
+include:
+  - odds-radar-v4
