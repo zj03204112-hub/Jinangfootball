@@ -1,0 +1,101 @@
+import json
+import tempfile
+import unittest
+import urllib.error
+from pathlib import Path
+from unittest.mock import patch
+
+from odds_radar_v4 import daily_collector as collector
+
+
+def fixture(mid, status="scheduled"):
+    return {
+        "id": mid,
+        "kickoffUtc": "2026-12-16T13:30:00Z",
+        "competition": {"name": "Test League"},
+        "home": {"name": f"Home {mid}"},
+        "away": {"name": f"Away {mid}"},
+        "status": status,
+        "isHkjc": False,
+    }
+
+
+class CollectorTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name)
+        self.patches = [
+            patch.object(collector, "OUT", self.out),
+            patch.object(collector, "KEY", "unit-test-key"),
+            patch.object(collector, "LIMIT", 25),
+            patch.object(collector.time, "sleep", lambda _: None),
+        ]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.patches):
+            p.stop()
+        self.tmp.cleanup()
+
+    def test_nested_data_and_fixture_metadata(self):
+        rows = collector.data_rows({"data": [fixture(17)]})
+        self.assertEqual(len(rows), 1)
+        meta = collector.fixture_meta(rows[0])
+        self.assertEqual(meta["match_id"], "17")
+        self.assertEqual(meta["league"], "Test League")
+        self.assertEqual(meta["home"], "Home 17")
+        self.assertEqual(meta["away"], "Away 17")
+
+    def test_request_cap_and_all_fixtures_kept_in_bundle(self):
+        rows = [fixture(i) for i in range(1, 28)]
+        calls = []
+        def fake_get(path):
+            if path.startswith("/matches?"):
+                return 200, {"data": rows}, {"x-quota-remaining": "29"}
+            calls.append(path)
+            return 200, {"data": {"matchId": int(path.split("/")[2]), "matchResult": []}}, {}
+        with patch.object(collector, "get", side_effect=fake_get):
+            self.assertEqual(collector.main(), 0)
+        odds_calls = [x for x in calls if x.startswith("/matches/")]
+        self.assertEqual(len(odds_calls), 25)
+        bundle = json.loads((self.out / "latest_bundle.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(bundle["matches"]), 27)
+        self.assertEqual(len(bundle["records"]), 25)
+
+    def test_existing_success_is_not_requested_again(self):
+        rows = [fixture(1), fixture(2)]
+        day = collector.dt.datetime.now(collector.dt.timezone(collector.dt.timedelta(minutes=collector.TZ))).date().isoformat()
+        path = self.out / f"odds_{day}.jsonl"
+        path.write_text(json.dumps({"record_type": "match_odds", "http_status": 200, "match_id": 1}) + "\n", encoding="utf-8")
+        calls = []
+        def fake_get(url):
+            if url.startswith("/matches?"):
+                return 200, {"data": rows}, {}
+            calls.append(url)
+            return 200, {"data": {"matchId": 2}}, {}
+        with patch.object(collector, "get", side_effect=fake_get):
+            self.assertEqual(collector.main(), 0)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("/matches/2/odds", calls[0])
+
+    def test_http_429_stops_remaining_requests_and_preserves_error(self):
+        rows = [fixture(i) for i in range(1, 5)]
+        calls = []
+        def fake_get(url):
+            if url.startswith("/matches?"):
+                return 200, {"data": rows}, {}
+            calls.append(url)
+            raise urllib.error.HTTPError(url, 429, "rate limited", {}, None)
+        with patch.object(collector, "get", side_effect=fake_get):
+            self.assertEqual(collector.main(), 0)
+        self.assertEqual(len(calls), 1)
+        day = collector.dt.datetime.now(collector.dt.timezone(collector.dt.timedelta(minutes=collector.TZ))).date().isoformat()
+        lines = (self.out / f"odds_{day}.jsonl").read_text(encoding="utf-8").splitlines()
+        rec = json.loads(lines[-1])
+        self.assertEqual(rec["http_status"], 429)
+        self.assertEqual(rec["record_type"], "match_odds_error")
+
+
+if __name__ == "__main__":
+    unittest.main()
