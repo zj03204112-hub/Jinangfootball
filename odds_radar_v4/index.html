@@ -86,13 +86,48 @@ function validForMarket(x){if(market==="eu")return ["home","draw","away"].every(
 function deriveMovementEvents(){
  const threshold=Number($("moveThreshold")?.value||3)/100, groups=new Map(), out=[];
  const keys={eu:["home","draw","away"],ah:["home_water","away_water"],ou:["over","under"],cs:["odds"],htft:["odds"]};
- for(const s of db.snapshots){if(!s.match_id||!s.bookmaker||!s.market||!s.updated_at)continue;const k=[s.match_id,s.bookmaker_id??s.bookmaker,s.market].join("|");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(s)}
- for(const arr of groups.values()){arr.sort((a,b)=>Date.parse(a.updated_at)-Date.parse(b.updated_at));for(let i=1;i<arr.length;i++){const p=arr[i-1],s=arr[i],t=Date.parse(s.updated_at);if(!Number.isFinite(t)||t<=Date.parse(p.updated_at))continue;
-  for(const key of (keys[s.market]||[])){const a=Number(p.latest?.[key]),b=Number(s.latest?.[key]);if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0)continue;const pct=(b-a)/a;if(Math.abs(pct)<threshold)continue;out.push({match_id:String(s.match_id),timestamp:s.updated_at,bookmaker:s.bookmaker,bookmaker_id:s.bookmaker_id,market:s.market,selection:key,change:pct<0?"降水":"升水",open:a,latest:b,pct,source:s.source||"导入快照",event_type:"consecutive_snapshot_move"})}
-  if(s.market==="ah"&&p.latest?.line!=null&&s.latest?.line!=null&&String(p.latest.line)!==String(s.latest.line))out.push({match_id:String(s.match_id),timestamp:s.updated_at,bookmaker:s.bookmaker,market:"ah",selection:"让球盘位",change:"盘位变化",open:p.latest.line,latest:s.latest.line,event_type:"handicap_line_change"});
- }}
- const buckets=new Map();for(const e of out.filter(x=>x.pct!==undefined)){const b=Math.floor(Date.parse(e.timestamp)/600000),k=[e.match_id,e.market,e.selection,b].join("|");if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(e)}
- for(const es of buckets.values()){const up=es.filter(x=>x.pct>0).length,down=es.filter(x=>x.pct<0).length,n=up+down;if(n<2)continue;const dir=Math.max(up,down)/n>=.67?(up>down?"升水共振":"降水共振"):"方向分歧";es.forEach(e=>e.signal=(dir!=="方向分歧"&&((e.pct>0)===(up>down)))?dir:(dir==="方向分歧"?dir:"多数方向背离"))}
+ for(const s of db.snapshots){
+  const t=Date.parse(s.updated_at||"");
+  if(!s.match_id||!s.bookmaker||!s.market||!Number.isFinite(t))continue;
+  const bookKey=s.bookmaker_id!=null?"id:"+s.bookmaker_id:"name:"+String(s.bookmaker).trim().toLowerCase();
+  const k=[s.match_id,bookKey,s.market].join("|");
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(s);
+ }
+ for(const arr of groups.values()){
+  arr.sort((a,b)=>Date.parse(a.updated_at)-Date.parse(b.updated_at));
+  for(let i=1;i<arr.length;i++){
+   const p=arr[i-1],s=arr[i],pt=Date.parse(p.updated_at),t=Date.parse(s.updated_at);
+   if(!Number.isFinite(pt)||!Number.isFinite(t)||t<=pt)continue;
+   for(const key of (keys[s.market]||[])){
+    const a=Number(p.latest?.[key]),b=Number(s.latest?.[key]);
+    if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0)continue;
+    const pct=(b-a)/a;
+    if(Math.abs(pct)<threshold)continue;
+    out.push({match_id:String(s.match_id),timestamp:s.updated_at,bookmaker:s.bookmaker,bookmaker_id:s.bookmaker_id,market:s.market,selection:key,change:pct<0?"降水":"升水",open:a,latest:b,pct,source:s.source||"导入快照",event_type:"consecutive_snapshot_move"});
+   }
+   if(s.market==="ah"&&p.latest?.line!=null&&s.latest?.line!=null&&String(p.latest.line)!==String(s.latest.line)){
+    out.push({match_id:String(s.match_id),timestamp:s.updated_at,bookmaker:s.bookmaker,bookmaker_id:s.bookmaker_id,market:"ah",selection:"让球盘位",change:"盘位变化",open:p.latest.line,latest:s.latest.line,event_type:"handicap_line_change"});
+   }
+  }
+ }
+ // True rolling 10-minute window: do not split events at clock-boundary buckets.
+ const movement=out.filter(x=>x.pct!==undefined);
+ for(const e of movement){
+  const t=Date.parse(e.timestamp);
+  const peers=movement.filter(x=>x.match_id===e.match_id&&x.market===e.market&&x.selection===e.selection&&Math.abs(Date.parse(x.timestamp)-t)<=600000);
+  const byBook=new Map();
+  for(const x of peers){
+   const id=x.bookmaker_id!=null?"id:"+x.bookmaker_id:"name:"+String(x.bookmaker).trim().toLowerCase();
+   const old=byBook.get(id);
+   if(!old||Math.abs(Date.parse(x.timestamp)-t)<Math.abs(Date.parse(old.timestamp)-t))byBook.set(id,x);
+  }
+  const es=[...byBook.values()],up=es.filter(x=>x.pct>0).length,down=es.filter(x=>x.pct<0).length,n=up+down;
+  if(n<2)continue;
+  const majority= Math.max(up,down)/n>=.67;
+  const dir=majority?(up>down?"升水共振":"降水共振"):"方向分歧";
+  e.signal=dir!=="方向分歧"&&((e.pct>0)===(up>down))?dir:(dir==="方向分歧"?dir:"多数方向背离");
+ }
  return out.sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
 }
 function render(){const q=$("matchSearch").value.toLowerCase(),league=$("leagueFilter").value;const leagues=[...new Set(db.matches.map(x=>x.league).filter(Boolean))];const lf=$("leagueFilter");const old=lf.value;lf.innerHTML='<option value="">全部联赛</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join("");lf.value=leagues.includes(old)?old:"";
