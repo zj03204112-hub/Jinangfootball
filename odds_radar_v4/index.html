@@ -124,7 +124,7 @@ function deriveMovementEvents(){
   }
   const es=[...byBook.values()],up=es.filter(x=>x.pct>0).length,down=es.filter(x=>x.pct<0).length,n=up+down;
   if(n<2)continue;
-  const majority= Math.max(up,down)/n>=.67;
+  const majority= Math.max(up,down)/n>=(2/3);
   const dir=majority?(up>down?"升水共振":"降水共振"):"方向分歧";
   e.signal=dir!=="方向分歧"&&((e.pct>0)===(up>down))?dir:(dir==="方向分歧"?dir:"多数方向背离");
  }
