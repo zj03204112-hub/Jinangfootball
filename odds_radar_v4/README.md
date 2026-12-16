@@ -13,12 +13,12 @@
 公司名单是目标名单，不代表五类市场均有免费数据。每家公司每个市场必须独立核实覆盖率、时间粒度、历史可用性和授权/使用条款。没有数据就标记 unavailable，不允许跨公司补值或伪造赔率。不要绕过登录、付费墙、验证码或访问控制。
 
 ## 目录
-- index.html：独立监测面板，可导入 JSON 快照文件。
+- index.html：独立监测面板，可导入标准化 JSON，也可直接导入 Tipsme 原始 JSONL。
 - schema.json：标准化数据格式。
 - README.md：项目说明与实施边界。
 
 ## JSON 导入格式
-顶层包含 matches、snapshots、events 三个数组。示例见 schema.json。前端目前是数据展示原型，不代表已经连通实时采集或已部署 GitHub Pages。
+顶层包含 matches、snapshots、events 三个数组。示例见 schema.json。前端目前不直连供应商 API，不代表已经部署实时采集或 GitHub Pages。\n\n### 直接导入 Tipsme 原始 JSONL\n\n在页面点击“导入数据文件”，可选择 GitHub Actions artifact 中的 `tipsme_raw.jsonl`。页面会识别 `source=tipsme` 的原始记录，并转换通用赔率接口实际返回的欧指（`matchResult`）、亚洲让球（`asianHandicap`）和大小球（`overUnder`）。\n\n- `最小值` / `最大值` 聚合行会被排除，不计为博彩公司。\n- 保留供应商原始公司显示名与 `bookmakerId`，不根据脱敏名称猜测 Pinnacle、Bet365 等身份；目标公司覆盖数只统计已明确匹配的标准公司名称。\n- 该接口响应不包含真实主客队名称与联赛信息时，页面显示“主队名称待补 / 客队名称待补”，不会编造赛程信息。可在标准化 JSON 的 `matches` 中补充已核实的比赛元数据。\n- 开盘与最新来自供应商字段；异动列表标记为“开盘至最新差异”，不是声称掌握了中间每次变盘的准确时间。\n- 正确比分和半全场不会从此通用接口虚构出来；没有数据时保持空白。
 
 ## 后续实施顺序
 1. 数据源覆盖与免费性审计。
