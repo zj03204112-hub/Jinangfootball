@@ -88,6 +88,13 @@ async function loadAutoData(){
   const metaById=Object.fromEntries(bundle.matches.map(m=>[String(m.match_id),m]));
   const incoming=normalizeTipsme(bundle.records,metaById);
   const mm=new Map(db.matches.map(m=>[String(m.match_id),m]));
+  // Include every fixture returned by the schedule endpoint, even when that match has no odds.
+  for(const m of bundle.matches){
+   const id=String(m.match_id),old=mm.get(id)||{};
+   mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),
+    away:m.away&&!String(m.away).includes("待补")?m.away:(old.away||m.away),
+    league:m.league&&!String(m.league).includes("待补")?m.league:(old.league||m.league),kickoff:m.kickoff||old.kickoff});
+  }
   for(const m of incoming.matches){
    const id=String(m.match_id),old=mm.get(id)||{};
    mm.set(id,{...old,...m,home:m.home&&!String(m.home).includes("待补")?m.home:(old.home||m.home),
