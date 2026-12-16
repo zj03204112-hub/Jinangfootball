@@ -27,11 +27,11 @@ $("bookFilter").insertAdjacentHTML("beforeend",BOOKS.map(x=>'<option value="'+es
 $("marketTabs").innerHTML=Object.entries(MARKETS).map(([k,v])=>'<button class="tab '+(k===market?'active':'')+'" data-market="'+k+'">'+v+'</button>').join("");
 $("marketTabs").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(!b)return;market=b.dataset.market;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
 $("importBtn").onclick=()=>$("fileInput").click();
-function normalizeTipsme(records){
+function normalizeTipsme(records,metaById={}){
  const matches=[],snapshots=[],events=[],seen=new Set();
  for(const rec of records){
   if(rec.http_status!==200||!rec.raw?.data)continue;
-  const d=rec.raw.data,id=String(rec.match_id??d.matchId),meta=rec.match_meta||{};
+  const d=rec.raw.data,id=String(rec.match_id??d.matchId),meta=rec.match_meta||metaById[id]||{};
   if(!seen.has(id)){matches.push({match_id:id,league:meta.league||"Tipsme · 赛事信息待补",kickoff:meta.kickoff||"",home:meta.home||"主队名称待补",away:meta.away||"客队名称待补"});seen.add(id)}
   const updated=d.lastUpdatedUtc||rec.fetched_at_utc;
   const markets=[
@@ -60,8 +60,8 @@ $("fileInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
  const raw=await f.text();let data;
  if(f.name.endsWith(".jsonl")||f.name.endsWith(".ndjson")){const lines=raw.split(/\r?\n/).filter(Boolean).map(x=>JSON.parse(x));data=lines.length===1?lines[0]:{records:lines}}
  else data=JSON.parse(raw);
- if(Array.isArray(data.records)&&data.records.some(x=>x.source==="tipsme"))data=normalizeTipsme(data.records);
- else if(data.source==="tipsme"&&data.raw?.data)data=normalizeTipsme([data]);
+ if(Array.isArray(data.records)&&data.records.some(x=>x.source==="tipsme"))data=normalizeTipsme(data.records,Object.fromEntries((data.matches||[]).map(m=>[String(m.match_id),m])));
+ else if(data.source==="tipsme"&&data.raw?.data)data=normalizeTipsme([data],data.match_meta?{[String(data.match_id)]:data.match_meta}:{});
  if(!Array.isArray(data.matches)||!Array.isArray(data.snapshots))throw Error("无法识别数据格式。支持 Tipsme 原始 JSONL、单条原始响应或标准化 JSON（matches[] / snapshots[]）。");
  db={matches:data.matches,snapshots:data.snapshots,events:Array.isArray(data.events)?data.events:[]};selected=db.matches[0]?.match_id??null;
  $("connection").textContent="已载入 "+f.name+" · "+(data.snapshots.some(x=>x.source==="Tipsme")?"Tipsme 原始数据已解析":"标准化离线数据");$("fixtureStatus").textContent="已导入";render()
