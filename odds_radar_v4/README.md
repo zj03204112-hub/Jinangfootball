@@ -68,3 +68,9 @@ Each invocation makes one API request only. No scheduled polling or GitHub Actio
 - 原始事件按比赛、公司、市场、选项、事件时间、事件类型、变化和值去重。
 - 页面提示本批新增和跳过的快照数量。此规则用于识别重复导入，不会把不同时间的报价合并成一条。
 - 去重仅在当前浏览器导入/本地数据层执行；GitHub Actions artifact、原始 JSONL 和供应商数据不会被修改。
+
+## 页面脚本与本机恢复检查
+- 页面加载时会尝试从当前浏览器 localStorage 恢复此前导入的 matches、snapshots 和 events；恢复失败时提示重新导入备份。
+- 清空操作会移除该页面使用的 `oddsRadarV4Data` 本机缓存。
+- 页面更新后已对完整内嵌 JavaScript 执行语法编译检查；这属于静态语法检查，不等于真实浏览器端到端测试。
+- 原始 Tipsme 单场 JSONL 目前只有一次请求响应，不能作为相邻快照异动的真实验证集。
