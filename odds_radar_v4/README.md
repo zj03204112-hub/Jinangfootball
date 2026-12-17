@@ -41,7 +41,7 @@ python tipsme_probe.py --match-id 115318
 python tipsme_probe.py --match-id 115318 --hkjc
 ```
 
-Each invocation makes one API request only. No scheduled polling or GitHub Actions workflow is enabled. Never commit API keys or raw secrets. Free-plan allowance is only 30 general requests/day plus 50 fixture-list requests/day; common odds are available on Free, but historical retention and match-level coverage are limited. The HKJC board includes correct score, but it is a single HKJC market board, not 10-bookmaker correct-score coverage. Half-time/full-time combined odds remain unverified.
+Each invocation makes one API request only. GitHub Actions 已配置每日 10:00（日本时间）采集工作流及手动单场探测工作流；小时级轮询尚未部署。当前采集器对竞彩/北单标识采用 fail-closed：只有赛程字段明确包含竞彩/北单编号或标识才会请求赔率，`isHkjc` 不等于竞彩/北单。Free 计划额度以实际响应头为准，当前工作流将单次运行普通赔率请求限制为最多 25 次；不得把每日额度误当作每小时额度。Never commit API keys or raw secrets. The HKJC board includes correct score, but it is a single HKJC market board, not 10-bookmaker correct-score coverage. Half-time/full-time combined odds remain unverified.
 
 
 ## 多批次快照合并（前端）
@@ -74,3 +74,11 @@ Each invocation makes one API request only. No scheduled polling or GitHub Actio
 - 清空操作会移除该页面使用的 `oddsRadarV4Data` 本机缓存。
 - 页面更新后已对完整内嵌 JavaScript 执行语法编译检查；这属于静态语法检查，不等于真实浏览器端到端测试。
 - 原始 Tipsme 单场 JSONL 目前只有一次请求响应，不能作为相邻快照异动的真实验证集。
+
+## 2026-12-17 运行审计与数据边界
+- 2026-12-16 手动触发的每日采集运行成功：赛程列表返回 24 场，赔率请求 4 次成功、0 次失败。该次 bundle 的 24 场没有任何一场包含已识别的竞彩/北单标识；因此这 4 次历史赔率请求不能证明“竞彩/北单专属过滤”已经正确运行。
+- 当前分支采集器已改为严格过滤：无明确竞彩/北单标识时，不采集赔率。新 bundle 同时保留完整赛程原始响应、字段键清单及各彩票字段出现次数，便于核实 Tipsme 实际是否提供官方竞彩/北单编号。
+- 官方竞彩赛程入口可核验：竞彩网（中国体育彩票竞猜游戏官方信息发布平台）`https://www.sporttery.cn/football/list_1_2026.html`。需从官方赛程建立竞彩编号与 Tipsme match_id 的映射；未完成双向核对前，不得把 Tipsme 的普通足球赛程标记为竞彩。
+- 当前没有确认可用的免费北单官方结构化赛程接口；北单匹配需单独找可追溯来源，不能用竞彩编号替代。
+- 小时级采集未部署。Free额度下不能对所有比赛每小时各请求一次；必须先按真实响应头核算总预算，再明确监控名单/轮询频率。每小时轮询形成的是采集时点快照，不等于供应商提供了历史逐笔盘口。
+- 这次代码更新只增加赛程原始字段审计留档，不修改 V5.1、历史预测快照或正式数据库。
