@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from odds_radar_v4 import daily_collector as collector
 from odds_radar_v4 import sporttery_jc_adapter as sporttery
+from odds_radar_v4 import beidan_official_scraper as beidan
 
 
 def fixture(mid, status="scheduled"):
@@ -33,6 +34,7 @@ class CollectorTests(unittest.TestCase):
             patch.object(collector, "LIMIT", 25),
             patch.object(collector.time, "sleep", lambda _: None),
             patch.object(collector.sporttery_jc_adapter, "fetch_fixtures", return_value=[]),
+            patch.object(collector.beidan_official_scraper, "collect", return_value={"source":"bjlot.com.cn","pages_fetched":1,"candidates":[],"confirmed_count":0}),
         ]
         for p in self.patches:
             p.start()
@@ -97,6 +99,24 @@ class CollectorTests(unittest.TestCase):
         mappings, ambiguous = sporttery.map_to_tipsme(wrong, official)
         self.assertEqual(mappings, {})
         self.assertEqual(ambiguous, [])
+
+    def test_beidan_scraper_requires_explicit_official_number_and_marker(self):
+        html = "<table><tr><td>北单第12345期 场次 201 2026-12-17 19:30</td><td>主队A vs 客队B</td></tr></table>"
+        parser = beidan.PageParser()
+        parser.feed(html)
+        pages = [{"url":"https://www.bjlot.com.cn/test","rows":parser.rows}]
+        candidates = beidan.extract_candidates(pages)
+        self.assertEqual(len(candidates), 1)
+        self.assertTrue(candidates[0]["confirmed"])
+        self.assertEqual(candidates[0]["sequence_candidate"], "12345")
+
+    def test_beidan_scraper_does_not_confirm_ordinary_fixture_row(self):
+        html = "<table><tr><td>2026-12-17 19:30 主队A vs 客队B</td></tr></table>"
+        parser = beidan.PageParser()
+        parser.feed(html)
+        candidates = beidan.extract_candidates([{"url":"https://www.bjlot.com.cn/test","rows":parser.rows}])
+        self.assertEqual(len(candidates), 1)
+        self.assertFalse(candidates[0]["confirmed"])
 
     def test_nested_data_and_fixture_metadata(self):
         rows = collector.data_rows({"data": [fixture(17)]})
