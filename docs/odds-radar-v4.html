@@ -87,8 +87,8 @@ $("fileInput").onchange=async e=>{const files=[...e.target.files];if(!files.leng
 async function loadAutoData(){
  const btn=$("refreshAutoBtn");if(btn)btn.disabled=true;
  try{
-  const url="https://raw.githubusercontent.com/zj03204112-hub/Jinangfootball/feature/odds-radar-v4-independent/odds_radar_v4/data/auto/latest_bundle.json?ts="+Date.now();
-  url.searchParams.set("_",String(Date.now()));
+  const url=new URL("https://raw.githubusercontent.com/zj03204112-hub/Jinangfootball/feature/odds-radar-v4-independent/odds_radar_v4/data/auto/latest_bundle.json");
+  url.searchParams.set("ts",String(Date.now()));
   const response=await fetch(url.toString(),{cache:"no-store"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const bundle=await response.json();
