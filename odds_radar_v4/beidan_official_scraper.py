@@ -152,7 +152,8 @@ def collect():
     return {
         "source": "bjlot.com.cn",
         "fetched_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "pages_fetched": len(pages),
+        "pages_attempted": len(pages),
+        "pages_fetched": sum(1 for p in pages if p.get("status") == 200),
         "page_errors": [{"url": p.get("url"), "error": p.get("error")} for p in pages if p.get("error")],
         "pages": [{
             "url": p.get("url"),
