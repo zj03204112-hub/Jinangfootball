@@ -19,6 +19,26 @@ def data_rows(payload):
     value=payload.get("data",[]) if isinstance(payload,dict) else payload
     return value if isinstance(value,list) else []
 
+def lottery_types(x):
+    """Only accept explicit, verifiable China lottery identifiers; isHkjc is unrelated."""
+    import re
+    out=set()
+    for key in ("lottery_types","lotteryTypes"):
+        values=x.get(key) or []
+        if isinstance(values,str): values=[values]
+        for value in values:
+            v=str(value).strip().lower()
+            if v in ("jc","jczq","竞彩足球") or "竞彩" in v: out.add("竞彩")
+            if v in ("bd","beidan","北京单场") or "北单" in v: out.add("北单")
+    jc_values=[x.get(k) for k in ("jc_num","jcNum","jingcai_code","jingcaiCode","sporttery_match_num")]
+    bd_values=[x.get(k) for k in ("bd_num","bdNum","beidan_num","beidanNum","beidan_code","beidanCode")]
+    code=str(x.get("lottery_code") or x.get("lotteryCode") or "").strip()
+    if any(v not in (None,"") for v in jc_values) or re.fullmatch(r"周[一二三四五六日天]\\d{3}",code):
+        out.add("竞彩")
+    if any(v not in (None,"") for v in bd_values) or re.match(r"^(北单|BD)\\s*[-#]?\\d+",code,re.I):
+        out.add("北单")
+    return sorted(out)
+
 def fixture_meta(x):
     comp=x.get("competition") or {}
     home=x.get("home") or {}
@@ -26,7 +46,11 @@ def fixture_meta(x):
     return {"match_id":str(x.get("id")),"league":comp.get("name") or comp.get("nameOriginal") or "联赛名称待补",
             "kickoff":x.get("kickoffUtc") or "","home":home.get("name") or home.get("nameOriginal") or "主队名称待补",
             "away":away.get("name") or away.get("nameOriginal") or "客队名称待补","status":x.get("status"),
-            "isHkjc":x.get("isHkjc"),"source":"Tipsme","source_match_id":x.get("id")}
+            "isHkjc":x.get("isHkjc"),"lottery_types":lottery_types(x),
+            "lottery_code":x.get("lottery_code") or x.get("lotteryCode") or "",
+            "jc_num":x.get("jc_num") or x.get("jcNum") or "",
+            "bd_num":x.get("bd_num") or x.get("bdNum") or x.get("beidan_num") or "",
+            "source":"Tipsme","source_match_id":x.get("id")}
 
 def write_json(path,obj):
     tmp=path.with_suffix(path.suffix+".tmp")
@@ -42,11 +66,13 @@ def main():
     code,fixture_payload,fixture_headers=get("/matches?"+query)
     if code!=200: raise RuntimeError(f"fixture HTTP {code}")
     fixtures=data_rows(fixture_payload)
+    # Tipsme's documented fixture schema has no JJC / Beidan flag.
+    # Fail closed; do not mistake isHkjc or league name for a lottery classification.
     eligible=[]
     for x in fixtures:
         if not isinstance(x,dict): continue
         if str(x.get("status","")).lower() not in ("scheduled","live"): continue
-        if x.get("id") is None: continue
+        if x.get("id") is None or not lottery_types(x): continue
         eligible.append(x)
     eligible.sort(key=lambda x:str(x.get("kickoffUtc","")))
     # Preserve all fixture rows; only query odds for the first LIMIT upcoming/live matches.
@@ -89,15 +115,15 @@ def main():
         for line in odds_path.read_text(encoding="utf-8").splitlines():
             try: all_records.append(json.loads(line))
             except Exception: pass
-    matches=[fixture_meta(x) for x in fixtures if isinstance(x,dict) and x.get("id") is not None]
+    matches=[fixture_meta(x) for x in fixtures if isinstance(x,dict) and x.get("id") is not None and lottery_types(x)]
     bundle={"source":"tipsme","record_type":"daily_bundle","date":day,"fetched_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
             "fixture_http_status":code,"fixture_quota_headers":fixture_headers,"fixtures_count":len(fixtures),
             "matches":matches,"records":all_records}
     write_json(OUT/"latest_bundle.json",bundle)
-    write_json(OUT/f"summary_{day}.json",{"date":day,"fixtures_returned":len(fixtures),"scheduled_live":len(eligible),
+    write_json(OUT/f"summary_{day}.json",{"date":day,"fixtures_returned":len(fixtures),"lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),
         "odds_requests_selected":len(chosen),"odds_requests_succeeded_this_run":success,"failed_this_run":failed,
         "skipped_existing":skipped,"ordinary_request_cap":LIMIT,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"})
-    print(json.dumps({"date":day,"fixtures":len(fixtures),"scheduled_live":len(eligible),"success":success,"failed":failed,
+    print(json.dumps({"date":day,"fixtures":len(fixtures),"lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),"success":success,"failed":failed,
         "skipped_existing":skipped,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"},ensure_ascii=False,indent=2))
     return 0
 if __name__=="__main__": raise SystemExit(main())
