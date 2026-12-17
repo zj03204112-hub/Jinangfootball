@@ -50,7 +50,7 @@ def parse_payload(payload):
             home = str(item.get("homeTeamAllName") or "").strip()
             away = str(item.get("awayTeamAllName") or "").strip()
             kickoff = _kickoff(item)
-            if not code or not re.fullmatch(r"周[一二三四五六日天]\\d{3}", code):
+            if not code or not re.fullmatch(r"周[一二三四五六日天]\d{3}", code):
                 continue
             if mid is None or not home or not away or kickoff is None:
                 continue
