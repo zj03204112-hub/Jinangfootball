@@ -115,10 +115,19 @@ def main():
         for line in odds_path.read_text(encoding="utf-8").splitlines():
             try: all_records.append(json.loads(line))
             except Exception: pass
-    matches=[fixture_meta(x) for x in fixtures if isinstance(x,dict) and x.get("id") is not None and lottery_types(x)]
+    # Keep the provider fixture payload intact for schema auditing and future official lottery-ID mapping.
+    # Do not infer JJC/Beidan membership from HKJC flags, league names, or bookmaker coverage.
+    matches=[fixture_meta(x) for x in fixtures if isinstance(x,dict) and x.get("id") is not None]
+    fixture_dicts=[x for x in fixtures if isinstance(x,dict)]
+    fixture_field_keys=sorted({key for row in fixture_dicts for key in row.keys()})
+    lottery_field_presence={key:sum(1 for row in fixture_dicts if row.get(key) not in (None, "", [], {}))
+        for key in ("lottery_types","lotteryTypes","jc_num","jcNum","jingcai_code","jingcaiCode",
+                    "sporttery_match_num","bd_num","bdNum","beidan_num","beidanNum","beidan_code",
+                    "beidanCode","lottery_code","lotteryCode","isHkjc")}
     bundle={"source":"tipsme","record_type":"daily_bundle","date":day,"fetched_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
             "fixture_http_status":code,"fixture_quota_headers":fixture_headers,"fixtures_count":len(fixtures),
-            "matches":matches,"records":all_records}
+            "lottery_field_presence":lottery_field_presence,"fixture_field_keys":fixture_field_keys,
+            "fixture_payload_raw":fixture_payload,"matches":matches,"records":all_records}
     write_json(OUT/"latest_bundle.json",bundle)
     write_json(OUT/f"summary_{day}.json",{"date":day,"fixtures_returned":len(fixtures),"lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),
         "odds_requests_selected":len(chosen),"odds_requests_succeeded_this_run":success,"failed_this_run":failed,
