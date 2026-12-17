@@ -22,24 +22,15 @@ def data_rows(payload):
     return value if isinstance(value,list) else []
 
 def lottery_types(x):
-    """Only accept explicit, verifiable China lottery identifiers; isHkjc is unrelated."""
-    import re
-    out=set()
-    for key in ("lottery_types","lotteryTypes"):
-        values=x.get(key) or []
-        if isinstance(values,str): values=[values]
-        for value in values:
-            v=str(value).strip().lower()
-            if v in ("jc","jczq","竞彩足球") or "竞彩" in v: out.add("竞彩")
-            if v in ("bd","beidan","北京单场") or "北单" in v: out.add("北单")
-    jc_values=[x.get(k) for k in ("jc_num","jcNum","jingcai_code","jingcaiCode","sporttery_match_num")]
-    bd_values=[x.get(k) for k in ("bd_num","bdNum","beidan_num","beidanNum","beidan_code","beidanCode")]
-    code=str(x.get("lottery_code") or x.get("lotteryCode") or "").strip()
-    if any(v not in (None,"") for v in jc_values) or re.fullmatch(r"周[一二三四五六日天]\d{3}",code):
-        out.add("竞彩")
-    if any(v not in (None,"") for v in bd_values) or re.match(r"^(北单|BD)\s*[-#]?\d+",code,re.I):
-        out.add("北单")
-    return sorted(out)
+    """Return only classifications proven by an official-site one-to-one mapping.
+
+    Tipsme/provider lottery hints are retained in the raw payload for auditing,
+    but are not accepted as proof that a fixture is JJC or Beidan.
+    """
+    values=x.get("official_lottery_types") or []
+    if isinstance(values,str): values=[values]
+    allowed={"竞彩","北单"}
+    return sorted({str(v).strip() for v in values if str(v).strip() in allowed})
 
 def fixture_meta(x):
     comp=x.get("competition") or {}
@@ -91,7 +82,7 @@ def main():
     for x in fixtures:
         official=jc_mappings.get(str(x.get("id")))
         if official:
-            x["lottery_types"]=["竞彩"]
+            x["official_lottery_types"]=["竞彩"]
             x["lottery_code"]=official["lottery_code"]
             x["sporttery_match_num"]=official["lottery_code"]
             x["sporttery_match_id"]=official["sporttery_match_id"]
