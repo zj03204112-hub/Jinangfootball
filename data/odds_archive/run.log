@@ -29,7 +29,7 @@ rows 7160
   胜平负结果        7117/7160   99.4%
   让球结果         7117/7160   99.4%
   已收盘 17/7160
---- sgodds markets 2026-12-17T05:51Z
+--- sgodds markets 2026-12-17T10:38Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 16 场在窗口内（累计 273 场）
   spanish-league: 23 场在窗口内（累计 273 场）
@@ -45,12 +45,12 @@ rows 7160
   us-soccer-league: 6 场在窗口内（累计 273 场）
 完成：新增 0，更新 177，共 273 场，盘口变动 31 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 273 场  亚盘 269  1X2 273  盘口变动 31
---- titan movement 2026-12-17T05:52Z
-2026-12-17: 新增 21，更新 468，CSV 共 7563 行，盘口变动 3059 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2026-12-17T10:38Z
+2026-12-17: 新增 54，更新 489，CSV 共 7617 行，盘口变动 3116 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-17T05:52Z
+--- asian movement 2026-12-17T10:38Z
 待采集 0 场，预算 600 秒
-完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 1s → data/odds_archive/asian_movement.csv
+完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 荷兰杯 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 意大利杯 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
@@ -58,7 +58,7 @@ asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 英联赛杯 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 杯赛 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 日职 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 日职 失败（honghuo sports/baseseason failed: The read operation timed o），用缓存
+  honghuo: 日职 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
 written docs/odds/matches.json  7 场  欧指 0 家数据齐全 亚指 7 场  8 KB
 written docs/odds/index.html (16 KB)
 written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (74 KB, 306 rows, last 20 days)
