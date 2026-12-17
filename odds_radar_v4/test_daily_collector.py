@@ -72,6 +72,9 @@ class CollectorTests(unittest.TestCase):
         bundle = json.loads((self.out / "latest_bundle.json").read_text(encoding="utf-8"))
         self.assertEqual(len(bundle["matches"]), 27)
         self.assertEqual(len(bundle["records"]), 25)
+        self.assertEqual(len(bundle["fixture_payload_raw"]["data"]), 27)
+        self.assertIn("lottery_types", bundle["fixture_field_keys"])
+        self.assertEqual(bundle["lottery_field_presence"]["lottery_types"], 27)
 
     def test_existing_success_is_not_requested_again(self):
         rows = [fixture(1), fixture(2)]
