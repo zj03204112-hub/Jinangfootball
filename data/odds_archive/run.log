@@ -1,5 +1,5 @@
 live: 0 场在售已更新
-500: 34 场已合并（回看 4 天）
+500: 14 场已合并（回看 4 天）
 written data/odds_archive/odds_open_close.csv
 rows 7160
   竞彩初盘           17/7160    0.2%
@@ -12,8 +12,8 @@ rows 7160
   亚盘收盘         7150/7160   99.9%
   大小球初盘        7100/7160   99.2%
   大小球收盘        7100/7160   99.2%
-  胜平负结果        7112/7160   99.3%
-  让球结果         7112/7160   99.3%
+  胜平负结果        7117/7160   99.4%
+  让球结果         7117/7160   99.4%
   已收盘 17/7160
 rows 7160
   竞彩初盘           17/7160    0.2%
@@ -26,29 +26,29 @@ rows 7160
   亚盘收盘         7150/7160   99.9%
   大小球初盘        7100/7160   99.2%
   大小球收盘        7100/7160   99.2%
-  胜平负结果        7112/7160   99.3%
-  让球结果         7112/7160   99.3%
+  胜平负结果        7117/7160   99.4%
+  让球结果         7117/7160   99.4%
   已收盘 17/7160
---- sgodds markets 2026-12-16T23:26Z
+--- sgodds markets 2026-12-17T03:34Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
-  english-premier: 21 场在窗口内（累计 226 场）
-  spanish-league: 17 场在窗口内（累计 226 场）
-  italian-league: 18 场在窗口内（累计 226 场）
-  german-league: 21 场在窗口内（累计 226 场）
-  french-league: 17 场在窗口内（累计 226 场）
-  dutch-league: 15 场在窗口内（累计 226 场）
-  english-league-champ: 25 场在窗口内（累计 226 场）
-  j-league: 16 场在窗口内（累计 226 场）
-  k-league: 3 场在窗口内（累计 226 场）
-  a-league: 10 场在窗口内（累计 226 场）
-  swedish-league: 0 场在窗口内（累计 226 场）
-  us-soccer-league: 6 场在窗口内（累计 226 场）
-完成：新增 0，更新 169，共 226 场，盘口变动 30 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
-sgodds_markets: 226 场  亚盘 222  1X2 226  盘口变动 30
---- titan movement 2026-12-16T23:27Z
-2026-12-16: 新增 3，更新 947，CSV 共 7079 行，盘口变动 2865 行 → data/odds_archive/titan_movement.csv
+  english-premier: 16 场在窗口内（累计 226 场）
+  spanish-league: 23 场在窗口内（累计 236 场）
+  italian-league: 24 场在窗口内（累计 246 场）
+  german-league: 19 场在窗口内（累计 246 场）
+  french-league: 11 场在窗口内（累计 246 场）
+  dutch-league: 17 场在窗口内（累计 255 场）
+  english-league-champ: 36 场在窗口内（累计 267 场）
+  j-league: 12 场在窗口内（累计 267 场）
+  k-league: 0 场在窗口内（累计 267 场）
+  a-league: 13 场在窗口内（累计 272 场）
+  swedish-league: 0 场在窗口内（累计 272 场）
+  us-soccer-league: 6 场在窗口内（累计 273 场）
+完成：新增 47，更新 130，共 273 场，盘口变动 31 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+sgodds_markets: 273 场  亚盘 269  1X2 273  盘口变动 31
+--- titan movement 2026-12-17T03:34Z
+2026-12-17: 新增 463，更新 5，CSV 共 7542 行，盘口变动 3047 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-16T23:27Z
+--- asian movement 2026-12-17T03:35Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 1s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
@@ -58,7 +58,7 @@ asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 英联赛杯 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 杯赛 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 日职 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 日职 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 日职 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
 written docs/odds/matches.json  7 场  欧指 0 家数据齐全 亚指 7 场  8 KB
 written docs/odds/index.html (16 KB)
 written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (74 KB, 306 rows, last 20 days)
