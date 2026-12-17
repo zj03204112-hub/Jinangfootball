@@ -33,9 +33,9 @@ def lottery_types(x):
     jc_values=[x.get(k) for k in ("jc_num","jcNum","jingcai_code","jingcaiCode","sporttery_match_num")]
     bd_values=[x.get(k) for k in ("bd_num","bdNum","beidan_num","beidanNum","beidan_code","beidanCode")]
     code=str(x.get("lottery_code") or x.get("lotteryCode") or "").strip()
-    if any(v not in (None,"") for v in jc_values) or re.fullmatch(r"周[一二三四五六日天]\\d{3}",code):
+    if any(v not in (None,"") for v in jc_values) or re.fullmatch(r"周[一二三四五六日天]\d{3}",code):
         out.add("竞彩")
-    if any(v not in (None,"") for v in bd_values) or re.match(r"^(北单|BD)\\s*[-#]?\\d+",code,re.I):
+    if any(v not in (None,"") for v in bd_values) or re.match(r"^(北单|BD)\s*[-#]?\d+",code,re.I):
         out.add("北单")
     return sorted(out)
 
