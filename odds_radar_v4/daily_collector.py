@@ -3,6 +3,7 @@
 from __future__ import annotations
 import datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
+from odds_radar_v4 import sporttery_jc_adapter
 
 BASE="https://api.tipsme.hk/v1/football"
 KEY=os.getenv("TIPSME_API_KEY")
@@ -50,6 +51,9 @@ def fixture_meta(x):
             "lottery_code":x.get("lottery_code") or x.get("lotteryCode") or "",
             "jc_num":x.get("jc_num") or x.get("jcNum") or "",
             "bd_num":x.get("bd_num") or x.get("bdNum") or x.get("beidan_num") or "",
+            "sporttery_match_num":x.get("sporttery_match_num") or "",
+            "sporttery_match_id":x.get("sporttery_match_id") or "",
+            "lottery_source":x.get("lottery_source") or "",
             "source":"Tipsme","source_match_id":x.get("id")}
 
 def write_json(path,obj):
@@ -65,13 +69,32 @@ def main():
     query=urllib.parse.urlencode({"date":day,"tz":TZ,"page":1,"pageSize":400,"locale":"zh-CN"})
     code,fixture_payload,fixture_headers=get("/matches?"+query)
     if code!=200: raise RuntimeError(f"fixture HTTP {code}")
-    fixtures=data_rows(fixture_payload)
-    # Tipsme's documented fixture schema has no JJC / Beidan flag.
-    # Fail closed; do not mistake isHkjc or league name for a lottery classification.
+    provider_fixtures=data_rows(fixture_payload)
+    # Supplement Tipsme fixtures with the official Sporttery JJC schedule.
+    # The official feed is independent of the Tipsme quota. If it fails, keep
+    # collecting no unclassified matches rather than guessing from league/HKJC.
+    sporttery_error=""
+    try:
+        sporttery_jc_fixtures=sporttery_jc_adapter.fetch_fixtures()
+    except Exception as exc:
+        sporttery_jc_fixtures=[]
+        sporttery_error=str(exc)
+    fixtures=[dict(x) for x in provider_fixtures if isinstance(x,dict)]
+    jc_mappings,jc_ambiguous=sporttery_jc_adapter.map_to_tipsme(fixtures,sporttery_jc_fixtures)
+    for x in fixtures:
+        official=jc_mappings.get(str(x.get("id")))
+        if official:
+            x["lottery_types"]=["竞彩"]
+            x["lottery_code"]=official["lottery_code"]
+            x["sporttery_match_num"]=official["lottery_code"]
+            x["sporttery_match_id"]=official["sporttery_match_id"]
+            x["lottery_source"]="sporttery.cn"
+            x["sporttery_official_fixture"]=official
+    # Fail closed: only a one-to-one exact official mapping can classify JJC.
     eligible=[]
     for x in fixtures:
-        if not isinstance(x,dict): continue
-        if str(x.get("status","")).lower() not in ("scheduled","live"): continue
+        if str(x.get("status","")).lower() not in ("scheduled","live","ns","not_started","not started","tbd"):
+            continue
         if x.get("id") is None or not lottery_types(x): continue
         eligible.append(x)
     eligible.sort(key=lambda x:str(x.get("kickoffUtc","")))
@@ -126,13 +149,22 @@ def main():
                     "beidanCode","lottery_code","lotteryCode","isHkjc")}
     bundle={"source":"tipsme","record_type":"daily_bundle","date":day,"fetched_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
             "fixture_http_status":code,"fixture_quota_headers":fixture_headers,"fixtures_count":len(fixtures),
+            "sporttery_jc_fixtures_returned":len(sporttery_jc_fixtures),
+            "sporttery_jc_matched":len(jc_mappings),"sporttery_jc_ambiguous_tipsme_ids":jc_ambiguous,
+            "sporttery_jc_fetch_error":sporttery_error,
+            "sporttery_jc_fixtures":sporttery_jc_fixtures,
             "lottery_field_presence":lottery_field_presence,"fixture_field_keys":fixture_field_keys,
             "fixture_payload_raw":fixture_payload,"matches":matches,"records":all_records}
     write_json(OUT/"latest_bundle.json",bundle)
-    write_json(OUT/f"summary_{day}.json",{"date":day,"fixtures_returned":len(fixtures),"lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),
+    write_json(OUT/f"summary_{day}.json",{"date":day,"fixtures_returned":len(fixtures),
+        "sporttery_jc_fixtures_returned":len(sporttery_jc_fixtures),"sporttery_jc_matched":len(jc_mappings),
+        "sporttery_jc_ambiguous":len(jc_ambiguous),"sporttery_jc_fetch_error":sporttery_error,
+        "lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),
         "odds_requests_selected":len(chosen),"odds_requests_succeeded_this_run":success,"failed_this_run":failed,
         "skipped_existing":skipped,"ordinary_request_cap":LIMIT,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"})
-    print(json.dumps({"date":day,"fixtures":len(fixtures),"lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),"success":success,"failed":failed,
+    print(json.dumps({"date":day,"fixtures":len(fixtures),"sporttery_jc_fixtures":len(sporttery_jc_fixtures),
+        "sporttery_jc_matched":len(jc_mappings),"lottery_fixtures_in_scope":len(eligible),
+        "success":success,"failed":failed,"sporttery_error":sporttery_error,
         "skipped_existing":skipped,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"},ensure_ascii=False,indent=2))
     return 0
 if __name__=="__main__": raise SystemExit(main())
