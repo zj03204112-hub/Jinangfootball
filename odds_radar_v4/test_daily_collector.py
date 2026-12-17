@@ -18,6 +18,7 @@ def fixture(mid, status="scheduled"):
         "away": {"name": f"Away {mid}"},
         "status": status,
         "isHkjc": False,
+        "lottery_types": ["竞彩"],
     }
 
 
@@ -38,6 +39,14 @@ class CollectorTests(unittest.TestCase):
         for p in reversed(self.patches):
             p.stop()
         self.tmp.cleanup()
+
+    def test_only_explicit_lottery_classification_is_accepted(self):
+        ordinary = fixture(88)
+        ordinary.pop("lottery_types")
+        ordinary["isHkjc"] = True  # HKJC flag is not a JJC / Beidan flag.
+        self.assertEqual(collector.lottery_types(ordinary), [])
+        self.assertEqual(collector.lottery_types({**fixture(89), "lottery_types": ["北单"]}), ["北单"])
+        self.assertEqual(collector.lottery_types({**fixture(90), "lottery_code": "周三001"}), ["竞彩"])
 
     def test_nested_data_and_fixture_metadata(self):
         rows = collector.data_rows({"data": [fixture(17)]})
