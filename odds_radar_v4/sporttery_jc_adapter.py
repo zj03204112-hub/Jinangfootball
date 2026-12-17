@@ -1,93 +1,121 @@
 #!/usr/bin/env python3
-"""Read-only adapter for the official Sporttery China football fixture feed.
+"""HTML-only scraper for the official Sporttery JJC schedule page.
 
-Only explicitly numbered JJC fixtures are returned. Matching to Tipsme is
-conservative: exact normalized home/away names and kickoff within 90 minutes.
-No fuzzy team-name substitution is performed.
+No JSON/API endpoints are called. A fixture is accepted only when its visible
+HTML row contains an explicit JJC match number, both teams, and a parseable
+kickoff date/time. Incomplete rows are ignored rather than guessed.
 """
 from __future__ import annotations
-
 import datetime as dt
-import json
+from html.parser import HTMLParser
 import re
 import urllib.request
 
-URL = "https://webapi.sporttery.cn/gateway/jc/football/getMatchListV1.qry?clientCode=3001"
-USER_AGENT = "OddsRadarV4-SportteryAdapter/1.0"
+URL = "https://www.sporttery.cn/jc/zqszsc/"
+USER_AGENT = "OddsRadarV4-SportteryOfficialPageScraper/1.0"
+CODE_RE = re.compile(r"周[一二三四五六日天]\d{3}")
+DATE_RE = re.compile(r"20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}日?")
+TIME_RE = re.compile(r"(?:[01]?\d|2[0-3]):[0-5]\d")
 
 
-def _name(value):
-    value = str(value or "").strip().lower()
-    return re.sub(r"[\s\u3000·・.．,，:：'’‘\u2019\u2018()（）\[\]【】_-]+", "", value)
+class _Rows(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self.cells = []
+        self.row_depth = 0
+        self.cell_depth = 0
+        self.current_cell = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            if self.row_depth == 0:
+                self.cells = []
+            self.row_depth += 1
+        elif tag in ("td", "th") and self.row_depth:
+            self.cell_depth += 1
+            self.current_cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell_depth:
+            self.cells.append(" ".join(" ".join(self.current_cell).split()))
+            self.current_cell = []
+            self.cell_depth -= 1
+        elif tag == "tr" and self.row_depth:
+            self.row_depth -= 1
+            if self.row_depth == 0 and self.cells:
+                self.rows.append(self.cells)
+
+    def handle_data(self, data):
+        value = " ".join(data.split())
+        if value and self.row_depth and self.cell_depth:
+            self.current_cell.append(value)
 
 
-def _kickoff(match):
-    date = str(match.get("matchDate") or "").strip()
-    clock = str(match.get("matchTime") or "").strip()
-    if not date or not clock:
+def _kickoff(row_text):
+    date_match = DATE_RE.search(row_text)
+    time_match = TIME_RE.search(row_text)
+    if not date_match or not time_match:
         return None
+    raw = date_match.group(0).replace("年", "-").replace("月", "-").replace("日", "").replace("/", "-").replace(".", "-")
     try:
-        local = dt.datetime.fromisoformat(f"{date}T{clock}")
-        return local.replace(tzinfo=dt.timezone(dt.timedelta(hours=8))).astimezone(dt.timezone.utc)
+        date = dt.date.fromisoformat(raw)
+        clock = dt.time.fromisoformat(time_match.group(0))
     except ValueError:
         return None
+    return dt.datetime.combine(date, clock, tzinfo=dt.timezone(dt.timedelta(hours=8))).astimezone(dt.timezone.utc)
 
 
-def parse_payload(payload):
-    """Parse the published getMatchListV1.qry response shape."""
-    value = payload.get("value") if isinstance(payload, dict) else None
-    groups = value.get("matchInfoList", []) if isinstance(value, dict) else []
-    out = []
-    for group in groups if isinstance(groups, list) else []:
-        if not isinstance(group, dict):
+def parse_html(html):
+    parser = _Rows()
+    parser.feed(html)
+    fixtures = []
+    for cells in parser.rows:
+        text = " ".join(cells)
+        code = CODE_RE.search(text)
+        if not code:
             continue
-        children = group.get("subMatchList") or []
-        for item in children if isinstance(children, list) else []:
-            if not isinstance(item, dict):
-                continue
-            code = str(item.get("matchNum") or "").strip()
-            mid = item.get("matchId")
-            home = str(item.get("homeTeamAllName") or "").strip()
-            away = str(item.get("awayTeamAllName") or "").strip()
-            kickoff = _kickoff(item)
-            if not code or not re.fullmatch(r"周[一二三四五六日天]\d{3}", code):
-                continue
-            if mid is None or not home or not away or kickoff is None:
-                continue
-            out.append({
-                "lottery_type": "竞彩",
-                "lottery_code": code,
-                "sporttery_match_id": str(mid),
-                "home": home,
-                "away": away,
-                "league": str(item.get("leagueAllName") or "").strip(),
-                "kickoff_utc": kickoff.isoformat(),
-                "source": "sporttery.cn",
-            })
-    return out
+        team_match = re.search(r"([^\s]+(?:[\s·・-][^\s]+){0,3})\s*(?:vs|VS|ＶＳ)\s*([^\s]+(?:[\s·・-][^\s]+){0,3})", text)
+        kickoff = _kickoff(text)
+        if not team_match or not kickoff:
+            continue
+        fixtures.append({
+            "lottery_type": "竞彩",
+            "lottery_code": code.group(0),
+            "home": team_match.group(1).strip(),
+            "away": team_match.group(2).strip(),
+            "kickoff_utc": kickoff.isoformat(),
+            "source": "sporttery.cn",
+            "source_page": URL,
+            "source_row": cells,
+        })
+    return fixtures
 
 
 def fetch_fixtures(timeout=20):
     request = urllib.request.Request(URL, headers={
-        "Accept": "application/json",
+        "Accept": "text/html,application/xhtml+xml",
         "User-Agent": USER_AGENT,
         "Referer": "https://www.sporttery.cn/",
+        "Accept-Language": "zh-CN,zh;q=0.9",
     })
     with urllib.request.urlopen(request, timeout=timeout) as response:
         if response.status != 200:
-            raise RuntimeError(f"Sporttery fixture HTTP {response.status}")
-        return parse_payload(json.loads(response.read().decode("utf-8")))
+            raise RuntimeError(f"Sporttery page HTTP {response.status}")
+        charset = response.headers.get_content_charset() or "utf-8"
+        html = response.read().decode(charset, errors="replace")
+    return parse_html(html)
+
+
+def _name(value):
+    return re.sub(r"[\s\u3000·・.．,，:：'’‘\u2019\u2018()（）\[\]【】_-]+", "", str(value or "").strip().lower())
 
 
 def map_to_tipsme(tipsme_fixtures, sporttery_fixtures, tolerance_minutes=90):
-    """Return unique exact mappings only; ambiguous matches are rejected."""
     indexed = {}
     for official in sporttery_fixtures:
-        key = (_name(official.get("home")), _name(official.get("away")))
-        indexed.setdefault(key, []).append(official)
-
-    mappings = {}
-    ambiguous = []
+        indexed.setdefault((_name(official.get("home")), _name(official.get("away"))), []).append(official)
+    mappings, ambiguous = {}, []
     for fixture in tipsme_fixtures:
         home = (fixture.get("home") or {}).get("name") or (fixture.get("home") or {}).get("nameOriginal")
         away = (fixture.get("away") or {}).get("name") or (fixture.get("away") or {}).get("nameOriginal")
@@ -107,3 +135,8 @@ def map_to_tipsme(tipsme_fixtures, sporttery_fixtures, tolerance_minutes=90):
         elif len(candidates) > 1:
             ambiguous.append(str(fixture.get("id")))
     return mappings, ambiguous
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(fetch_fixtures(), ensure_ascii=False, indent=2))
