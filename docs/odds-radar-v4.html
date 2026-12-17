@@ -6,7 +6,7 @@
 @media(max-width:1000px){.layout{grid-template-columns:240px 1fr}.metrics{grid-template-columns:repeat(3,1fr)}.contentgrid{grid-template-columns:1fr}}@media(max-width:700px){.top{padding:0 12px}.tag{display:none}.layout{display:block}aside{border-right:0;border-bottom:1px solid var(--line)}.matchlist{display:flex;max-height:150px;gap:6px}.match{min-width:190px}.main{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:18px}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand">JINANGFOOTBALL <span style="color:#fff">/</span> ODDS RADAR <span class="pill">V4</span></div><div class="tag">多公司 · 多盘口 · 逐笔留痕</div><div class="status"><i class="dot"></i><span id="connection">离线模式 · 等待导入</span></div></header>
-<div class="layout"><aside><div class="row between"><div class="label">赛事监控</div><span class="pill" id="matchCount">0 场</span></div><input class="search" id="matchSearch" type="search" placeholder="搜索联赛 / 主队 / 客队"><div class="row" style="margin-bottom:10px"><select id="leagueFilter" style="width:100%"><option value="">全部联赛</option></select></div><div class="matchlist" id="matchList"><div class="empty">导入数据后显示比赛</div></div><div class="notice">比赛列表仅展示导入文件中的真实记录。不会自动补齐缺失比赛或盘口。</div></aside>
+<div class="layout"><aside><div class="row between"><div class="label">赛事监控</div><span class="pill" id="matchCount">0 场</span></div><input class="search" id="matchSearch" type="search" placeholder="搜索联赛 / 主队 / 客队"><div class="row" style="margin-bottom:10px"><select id="leagueFilter" style="width:100%"><option value="">全部联赛</option></select></div><div class="label" style="margin-top:14px">比赛日期（前后各2天）</div><input id="dateFilter" type="date" style="width:100%;margin-bottom:6px"><div class="sub" id="dateRangeNote">显示所选日期前后各2天的竞彩 / 北单比赛</div><div class="matchlist" id="matchList"><div class="empty">导入数据后显示比赛</div></div><div class="notice">比赛列表仅展示导入文件中的真实记录。不会自动补齐缺失比赛或盘口。</div></aside>
 <main class="main"><div class="row between toolbar"><div><div class="label">数据控制台</div><div style="font-size:18px;font-weight:750">盘口监控总览</div></div><div class="row"><select id="bookFilter"><option value="">全部博彩公司</option></select><button id="refreshAutoBtn">刷新自动数据</button><button id="importBtn" class="btn-primary">追加导入文件</button><input id="fileInput" type="file" accept=".json,.jsonl,.ndjson" multiple hidden><button id="exportBtn">导出合并数据</button><button id="clearBtn">清空</button></div></div>
 <div class="metrics"><div class="metric"><span>当前比赛</span><strong id="mMatches">0</strong><em>导入的比赛数</em></div><div class="metric"><span>公司覆盖</span><strong id="mBooks">0/10</strong><em>已确认名称的公司</em></div><div class="metric"><span>有效盘口记录</span><strong id="mRecords">0</strong><em>当前比赛 / 当前盘口</em></div><div class="metric"><span>异动事件</span><strong id="mEvents">0</strong><em>数据源提供或规则生成</em></div><div class="metric"><span>字段完整度</span><strong id="mQuality">—</strong><em>仅按导入字段检查</em></div></div>
 <div class="fixture"><div class="row between"><div><div class="label" id="fixtureLeague">尚未选择比赛</div><h2 id="fixtureTitle">导入数据开始监控</h2><div class="sub" id="fixtureMeta">支持标准化 JSON / JSONL 文件</div></div><span class="pill warn" id="fixtureStatus">未载入数据</span></div></div>
@@ -126,7 +126,7 @@ async function loadAutoData(){
 $("refreshAutoBtn").onclick=loadAutoData;
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="odds-radar-v4-merged.json";a.click();URL.revokeObjectURL(url)};
 $("clearBtn").onclick=()=>{db={matches:[],snapshots:[],events:[],calibration:[]};selected=null;localStorage.removeItem("oddsRadarV4Data");$("connection").textContent="离线模式 · 等待导入";render()};
-$("matchSearch").oninput=render;$("leagueFilter").onchange=render;$("bookFilter").onchange=render;$("moveThreshold")?.addEventListener("change",render);
+$("matchSearch").oninput=render;$("leagueFilter").onchange=render;$("dateFilter").onchange=render;$("bookFilter").onchange=render;$("moveThreshold")?.addEventListener("change",render);
 function currentMatch(){return db.matches.find(m=>String(m.match_id)===String(selected))}
 function rowsFor(){return db.snapshots.filter(x=>String(x.match_id)===String(selected)&&(! $("bookFilter").value||x.bookmaker===$("bookFilter").value))}
 function validForMarket(x){if(market==="eu")return ["home","draw","away"].every(k=>x.open?.[k]!=null&&x.latest?.[k]!=null);if(market==="ah")return ["line","home_water","away_water"].every(k=>x.open?.[k]!=null&&x.latest?.[k]!=null);if(market==="ou")return ["line","over","under"].every(k=>x.open?.[k]!=null&&x.latest?.[k]!=null);return x.open?.odds!=null&&x.latest?.odds!=null}
@@ -191,9 +191,30 @@ function deriveMovementEvents(){
  }
  return out.sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
 }
-function render(){const q=$("matchSearch").value.toLowerCase(),league=$("leagueFilter").value;const leagues=[...new Set(db.matches.map(x=>x.league).filter(Boolean))];const lf=$("leagueFilter");const old=lf.value;lf.innerHTML='<option value="">全部联赛</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join("");lf.value=leagues.includes(old)?old:"";
-const ms=db.matches.filter(m=>(!league||m.league===league)&&[m.home,m.away,m.league].join(" ").toLowerCase().includes(q));$("matchCount").textContent=ms.length+" 场";$("mMatches").textContent=db.matches.length;
-$("matchList").innerHTML=ms.length?ms.map(m=>'<div class="match '+(String(m.match_id)===String(selected)?'active':'')+'" data-id="'+esc(m.match_id)+'"><div class="teams">'+esc(m.home)+' <span class="neutral">vs</span> '+esc(m.away)+'</div><div class="sub">'+esc(m.league||"联赛未知")+' · '+esc(m.kickoff||"开赛时间未知")+'</div></div>').join(""):'<div class="empty">没有匹配的比赛</div>';
+function localDay(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function lotteryTypes(m){
+ const out=new Set(),jc=[m.jc_num,m.jcNum,m.jc,m.jingcai_code,m.jingcaiCode,m.sporttery_match_num].filter(Boolean);
+ const bd=[m.bd_num,m.bdNum,m.beidan_num,m.beidanNum,m.beidan_code,m.beidanCode].filter(Boolean);
+ if(jc.length||/^周[一二三四五六日天]\\d{3}$/u.test(String(m.lottery_code||m.lotteryCode||"")))out.add("竞彩");
+ if(bd.length||/^(北单|BD)\\s*[-#]?\\d+/i.test(String(m.lottery_code||m.lotteryCode||"")))out.add("北单");
+ const types=Array.isArray(m.lottery_types)?m.lottery_types:(Array.isArray(m.lotteryTypes)?m.lotteryTypes:[]);
+ for(const t of types){const v=String(t).toLowerCase();if(v.includes("竞彩")||v==="jc"||v==="jczq")out.add("竞彩");if(v.includes("北单")||v==="bd"||v==="beidan")out.add("北单")}
+ const type=String(m.lottery_type||m.lotteryType||"").toLowerCase();
+ if(type==="jc"||type==="jczq"||type.includes("竞彩"))out.add("竞彩");
+ if(type==="bd"||type==="beidan"||type.includes("北单"))out.add("北单");
+ return [...out];
+}
+function matchDay(m){const t=Date.parse(m.kickoff||m.kickoffUtc||"");return Number.isFinite(t)?localDay(new Date(t)):""}
+function render(){const q=$("matchSearch").value.toLowerCase(),league=$("leagueFilter").value;
+ const dateInput=$("dateFilter");if(dateInput&&!dateInput.value)dateInput.value=localDay(new Date());
+ const center=new Date((dateInput?.value||localDay(new Date()))+"T12:00:00"),from=new Date(center),to=new Date(center);from.setDate(from.getDate()-2);to.setDate(to.getDate()+2);
+ const fromDay=localDay(from),toDay=localDay(to);$("dateRangeNote").textContent="显示 "+fromDay+" 至 "+toDay+" · 仅限竞彩 / 北单编号已核实的比赛";
+ const eligible=db.matches.filter(m=>lotteryTypes(m).length>0);
+ const leagues=[...new Set(eligible.map(x=>x.league).filter(Boolean))];const lf=$("leagueFilter");const old=lf.value;lf.innerHTML='<option value="">全部联赛</option>'+leagues.map(x=>'<option>'+esc(x)+'</option>').join("");lf.value=leagues.includes(old)?old:"";
+ const ms=eligible.filter(m=>{const day=matchDay(m);return day>=fromDay&&day<=toDay&&(!league||m.league===league)&&[m.home,m.away,m.league].join(" ").toLowerCase().includes(q)});
+ $("matchCount").textContent=ms.length+" 场";$("mMatches").textContent=ms.length;
+if(!ms.some(x=>String(x.match_id)===String(selected)))selected=ms[0]?.match_id||null;
+$("matchList").innerHTML=ms.length?ms.map(m=>'<div class="match '+(String(m.match_id)===String(selected)?'active':'')+'" data-id="'+esc(m.match_id)+'"><div class="teams">'+esc(m.home)+' <span class="neutral">vs</span> '+esc(m.away)+'</div><div class="sub">'+esc(m.league||"联赛未知")+' · '+esc(m.kickoff||"开赛时间未知")+' · '+lotteryTypes(m).join(" / ")+'</div></div>').join(""):'<div class="empty">所选日期前后2天内没有已核实竞彩 / 北单编号的比赛</div>';
 $("matchList").querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{selected=el.dataset.id;render()});
 const m=currentMatch();$("fixtureTitle").textContent=m?m.home+" vs "+m.away:"导入数据开始监控";$("fixtureLeague").textContent=m?.league||"尚未选择比赛";$("fixtureMeta").textContent=m?[m.kickoff||"开赛时间未知","Match ID: "+m.match_id].join(" · "):"支持标准化 JSON / JSONL 文件";
 const rows=rowsFor(),derivedEvents=deriveMovementEvents(),allEvents=[...db.events,...derivedEvents],marketRows=market==="events"?allEvents.filter(x=>String(x.match_id)===String(selected)&&(! $("bookFilter").value||x.bookmaker===$("bookFilter").value)):rows.filter(x=>x.market===market);
