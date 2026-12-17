@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from odds_radar_v4 import sporttery_jc_adapter
+from odds_radar_v4 import beidan_official_scraper
 
 BASE="https://api.tipsme.hk/v1/football"
 KEY=os.getenv("TIPSME_API_KEY")
@@ -79,6 +80,12 @@ def main():
     except Exception as exc:
         sporttery_jc_fixtures=[]
         sporttery_error=str(exc)
+    beidan_error=""
+    try:
+        beidan_snapshot=beidan_official_scraper.collect()
+    except Exception as exc:
+        beidan_snapshot={"source":"bjlot.com.cn","pages_fetched":0,"candidates":[],"confirmed_count":0}
+        beidan_error=str(exc)
     fixtures=[dict(x) for x in provider_fixtures if isinstance(x,dict)]
     jc_mappings,jc_ambiguous=sporttery_jc_adapter.map_to_tipsme(fixtures,sporttery_jc_fixtures)
     for x in fixtures:
@@ -153,18 +160,27 @@ def main():
             "sporttery_jc_matched":len(jc_mappings),"sporttery_jc_ambiguous_tipsme_ids":jc_ambiguous,
             "sporttery_jc_fetch_error":sporttery_error,
             "sporttery_jc_fixtures":sporttery_jc_fixtures,
+            "beidan_official_site":beidan_snapshot,
+            "beidan_official_site_error":beidan_error,
             "lottery_field_presence":lottery_field_presence,"fixture_field_keys":fixture_field_keys,
             "fixture_payload_raw":fixture_payload,"matches":matches,"records":all_records}
     write_json(OUT/"latest_bundle.json",bundle)
     write_json(OUT/f"summary_{day}.json",{"date":day,"fixtures_returned":len(fixtures),
         "sporttery_jc_fixtures_returned":len(sporttery_jc_fixtures),"sporttery_jc_matched":len(jc_mappings),
         "sporttery_jc_ambiguous":len(jc_ambiguous),"sporttery_jc_fetch_error":sporttery_error,
+        "beidan_pages_fetched":beidan_snapshot.get("pages_fetched",0),
+        "beidan_candidates":len(beidan_snapshot.get("candidates",[])),
+        "beidan_confirmed":beidan_snapshot.get("confirmed_count",0),
+        "beidan_fetch_error":beidan_error,
         "lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),
         "odds_requests_selected":len(chosen),"odds_requests_succeeded_this_run":success,"failed_this_run":failed,
         "skipped_existing":skipped,"ordinary_request_cap":LIMIT,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"})
     print(json.dumps({"date":day,"fixtures":len(fixtures),"sporttery_jc_fixtures":len(sporttery_jc_fixtures),
         "sporttery_jc_matched":len(jc_mappings),"lottery_fixtures_in_scope":len(eligible),
         "success":success,"failed":failed,"sporttery_error":sporttery_error,
+        "beidan_pages_fetched":beidan_snapshot.get("pages_fetched",0),
+        "beidan_candidates":len(beidan_snapshot.get("candidates",[])),
+        "beidan_confirmed":beidan_snapshot.get("confirmed_count",0),"beidan_error":beidan_error,
         "skipped_existing":skipped,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"},ensure_ascii=False,indent=2))
     return 0
 if __name__=="__main__": raise SystemExit(main())
