@@ -49,8 +49,11 @@ class CollectorTests(unittest.TestCase):
         ordinary.pop("lottery_types")
         ordinary["isHkjc"] = True  # HKJC flag is not a JJC / Beidan flag.
         self.assertEqual(collector.lottery_types(ordinary), [])
-        self.assertEqual(collector.lottery_types({**fixture(89), "lottery_types": ["北单"]}), ["北单"])
-        self.assertEqual(collector.lottery_types({**fixture(90), "lottery_code": "周三001"}), ["竞彩"])
+        # Provider-side hints/codes must not classify a fixture as an official lottery match.
+        self.assertEqual(collector.lottery_types(fixture(89)), [])
+        self.assertEqual(collector.lottery_types({**fixture(90), "lottery_code": "周三001"}), [])
+        self.assertEqual(collector.lottery_types({**fixture(91), "official_lottery_types": ["竞彩"]}), ["竞彩"])
+        self.assertEqual(collector.lottery_types({**fixture(92), "official_lottery_types": ["北单"]}), ["北单"])
 
     def test_official_sporttery_jc_parser_and_exact_mapping(self):
         html = """<table><tr><td>周四001</td><td>测试联赛</td><td>测试主队 vs 测试客队</td><td>2026-12-17 19:30</td></tr></table>"""
@@ -114,7 +117,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(meta["away"], "Away 17")
 
     def test_request_cap_and_all_fixtures_kept_in_bundle(self):
-        rows = [fixture(i) for i in range(1, 28)]
+        rows = [{**fixture(i), "official_lottery_types": ["竞彩"]} for i in range(1, 28)]
         calls = []
         def fake_get(path):
             if path.startswith("/matches?"):
@@ -133,7 +136,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(bundle["lottery_field_presence"]["lottery_types"], 27)
 
     def test_existing_success_is_not_requested_again(self):
-        rows = [fixture(1), fixture(2)]
+        rows = [{**fixture(1), "official_lottery_types": ["竞彩"]}, {**fixture(2), "official_lottery_types": ["竞彩"]}]
         day = collector.dt.datetime.now(collector.dt.timezone(collector.dt.timedelta(minutes=collector.TZ))).date().isoformat()
         path = self.out / f"odds_{day}.jsonl"
         path.write_text(json.dumps({"record_type": "match_odds", "http_status": 200, "match_id": 1}) + "\n", encoding="utf-8")
@@ -149,7 +152,7 @@ class CollectorTests(unittest.TestCase):
         self.assertIn("/matches/2/odds", calls[0])
 
     def test_http_429_stops_remaining_requests_and_preserves_error(self):
-        rows = [fixture(i) for i in range(1, 5)]
+        rows = [{**fixture(i), "official_lottery_types": ["竞彩"]} for i in range(1, 5)]
         calls = []
         def fake_get(url):
             if url.startswith("/matches?"):
