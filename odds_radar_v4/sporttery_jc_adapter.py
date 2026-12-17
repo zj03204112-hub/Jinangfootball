@@ -75,9 +75,11 @@ def parse_html(html):
         code = CODE_RE.search(text)
         if not code:
             continue
-        team_match = re.search(r"([^\s]+(?:[\s·・-][^\s]+){0,3})\s*(?:vs|VS|ＶＳ)\s*([^\s]+(?:[\s·・-][^\s]+){0,3})", text)
+        team_cell = next((cell for cell in cells if re.search(r"\bvs\b|ＶＳ", cell, re.I)), "")
+        team_match = re.search(r"(.+?)\s*(?:vs|VS|ＶＳ)\s*(.+)", team_cell)
         kickoff = _kickoff(text)
         if not team_match or not kickoff:
+            continue
             continue
         fixtures.append({
             "lottery_type": "竞彩",
