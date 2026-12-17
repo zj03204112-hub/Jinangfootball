@@ -42,14 +42,19 @@ jobs:
           from pathlib import Path
           p = Path("odds_radar_v4/data/official_site_probe/beidan_official_site_snapshot.json")
           d = json.loads(p.read_text(encoding="utf-8"))
-          print(json.dumps({
+          summary = {
               "source": d.get("source"),
+              "pages_attempted": d.get("pages_attempted"),
               "pages_fetched": d.get("pages_fetched"),
               "page_errors": d.get("page_errors"),
               "candidate_rows": len(d.get("candidates", [])),
               "confirmed_rows": d.get("confirmed_count"),
               "sample_candidates": d.get("candidates", [])[:5],
-          }, ensure_ascii=False, indent=2))
+          }
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          # Do not report a green validation when the official site was never reached.
+          if not d.get("pages_fetched"):
+              raise SystemExit("OFFICIAL_SITE_UNREACHABLE: no official Beijing lottery HTML page was fetched")
           PY
 
       - name: Upload official-site snapshot
