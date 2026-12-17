@@ -87,7 +87,7 @@ Each invocation makes one API request only. GitHub Actions 已配置每日 10:00
 ## 官方竞彩映射实现（2026-12-17）
 - 新增 `sporttery_jc_adapter.py`，从中国体育彩票官方 `webapi.sporttery.cn` 读取竞彩足球赛程；提取 `matchNum`、`matchId`、联赛、主客队和北京时间开球时间。
 - Tipsme 赛程通过“主队精确名称 + 客队精确名称 + 开球时间 ±90 分钟”与官方赛程一对一映射。只有唯一匹配才加入 `lottery_types=["竞彩"]`、官方竞彩编号和官方 matchId。
-- 北单不由此适配器推断。当前不自动调用球小策的计点接口；其文档列明 `/fixtures` 每次 2 点，必须先确认额度/授权。
+- 北单不由竞彩适配器推断，独立从北京体彩网官方公开网页抓取。
 - 已增加模拟接口响应解析和精确映射测试；当前只能确认测试代码已提交，尚未有下一次 GitHub Actions 实际运行结果。
 
 
