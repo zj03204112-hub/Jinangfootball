@@ -53,25 +53,12 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collector.lottery_types({**fixture(90), "lottery_code": "周三001"}), ["竞彩"])
 
     def test_official_sporttery_jc_parser_and_exact_mapping(self):
-        payload = {
-            "value": {
-                "matchInfoList": [{
-                    "subMatchList": [{
-                        "matchNum": "周四001",
-                        "matchId": 987654,
-                        "leagueAllName": "测试联赛",
-                        "homeTeamAllName": "测试主队",
-                        "awayTeamAllName": "测试客队",
-                        "matchDate": "2026-12-17",
-                        "matchTime": "19:30",
-                    }]
-                }]
-            }
-        }
-        official = sporttery.parse_payload(payload)
+        html = """<table><tr><td>周四001</td><td>测试联赛</td><td>测试主队 vs 测试客队</td><td>2026-12-17 19:30</td></tr></table>"""
+        official = sporttery.parse_html(html)
         self.assertEqual(len(official), 1)
         self.assertEqual(official[0]["lottery_code"], "周四001")
-        self.assertEqual(official[0]["sporttery_match_id"], "987654")
+        self.assertEqual(official[0]["home"], "测试主队")
+        self.assertEqual(official[0]["away"], "测试客队")
         tipsme = [{
             "id": 123,
             "kickoffUtc": "2026-12-17T11:30:00Z",
@@ -81,7 +68,6 @@ class CollectorTests(unittest.TestCase):
         mappings, ambiguous = sporttery.map_to_tipsme(tipsme, official)
         self.assertEqual(ambiguous, [])
         self.assertEqual(mappings["123"]["lottery_code"], "周四001")
-
     def test_official_mapping_rejects_team_or_time_mismatch(self):
         official = [{
             "lottery_code": "周四001",
