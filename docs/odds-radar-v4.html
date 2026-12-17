@@ -195,8 +195,8 @@ function localDay(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);r
 function lotteryTypes(m){
  const out=new Set(),jc=[m.jc_num,m.jcNum,m.jc,m.jingcai_code,m.jingcaiCode,m.sporttery_match_num].filter(Boolean);
  const bd=[m.bd_num,m.bdNum,m.beidan_num,m.beidanNum,m.beidan_code,m.beidanCode].filter(Boolean);
- if(jc.length||/^周[一二三四五六日天]\\d{3}$/u.test(String(m.lottery_code||m.lotteryCode||"")))out.add("竞彩");
- if(bd.length||/^(北单|BD)\\s*[-#]?\\d+/i.test(String(m.lottery_code||m.lotteryCode||"")))out.add("北单");
+ if(jc.length||/^周[一二三四五六日天]\d{3}$/u.test(String(m.lottery_code||m.lotteryCode||"")))out.add("竞彩");
+ if(bd.length||/^(北单|BD)\s*[-#]?\d+/i.test(String(m.lottery_code||m.lotteryCode||"")))out.add("北单");
  const types=Array.isArray(m.lottery_types)?m.lottery_types:(Array.isArray(m.lotteryTypes)?m.lotteryTypes:[]);
  for(const t of types){const v=String(t).toLowerCase();if(v.includes("竞彩")||v==="jc"||v==="jczq")out.add("竞彩");if(v.includes("北单")||v==="bd"||v==="beidan")out.add("北单")}
  const type=String(m.lottery_type||m.lotteryType||"").toLowerCase();
