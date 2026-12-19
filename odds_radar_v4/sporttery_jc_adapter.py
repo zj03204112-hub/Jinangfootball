@@ -94,7 +94,9 @@ def parse_html(html):
     return fixtures
 
 
-def fetch_fixtures(timeout=20):
+def fetch_page_snapshot(timeout=20):
+    """Fetch the public official HTML page and retain diagnostics for parser audits."""
+    import hashlib
     request = urllib.request.Request(URL, headers={
         "Accept": "text/html,application/xhtml+xml",
         "User-Agent": USER_AGENT,
@@ -102,11 +104,36 @@ def fetch_fixtures(timeout=20):
         "Accept-Language": "zh-CN,zh;q=0.9",
     })
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        if response.status != 200:
-            raise RuntimeError(f"Sporttery page HTTP {response.status}")
+        status = response.status
+        final_url = response.geturl()
+        headers = {k: v for k, v in response.headers.items()
+                   if k.lower() in ("content-type", "content-length", "last-modified", "etag")}
         charset = response.headers.get_content_charset() or "utf-8"
-        html = response.read().decode(charset, errors="replace")
-    return parse_html(html)
+        raw = response.read()
+        html = raw.decode(charset, errors="replace")
+    if status != 200:
+        raise RuntimeError(f"Sporttery page HTTP {status}")
+    fixtures = parse_html(html)
+    parser = _Rows()
+    parser.feed(html)
+    return {
+        "source": "sporttery.cn",
+        "requested_url": URL,
+        "final_url": final_url,
+        "http_status": status,
+        "response_headers": headers,
+        "content_type": headers.get("Content-Type", ""),
+        "html_bytes": len(raw),
+        "html_sha256": hashlib.sha256(raw).hexdigest(),
+        "html": html,
+        "parsed_table_rows": len(parser.rows),
+        "parsed_fixtures": len(fixtures),
+        "fixtures": fixtures,
+    }
+
+
+def fetch_fixtures(timeout=20):
+    return fetch_page_snapshot(timeout=timeout)["fixtures"]
 
 
 def _name(value):
