@@ -39,7 +39,7 @@ def fixture_meta(x):
     return {"match_id":str(x.get("id")),"league":comp.get("name") or comp.get("nameOriginal") or "联赛名称待补",
             "kickoff":x.get("kickoffUtc") or "","home":home.get("name") or home.get("nameOriginal") or "主队名称待补",
             "away":away.get("name") or away.get("nameOriginal") or "客队名称待补","status":x.get("status"),
-            "isHkjc":x.get("isHkjc"),"lottery_types":lottery_types(x),
+            "isHkjc":x.get("isHkjc"),"official_lottery_types":lottery_types(x),"lottery_types":lottery_types(x),
             "lottery_code":x.get("lottery_code") or x.get("lotteryCode") or "",
             "jc_num":x.get("jc_num") or x.get("jcNum") or "",
             "bd_num":x.get("bd_num") or x.get("bdNum") or x.get("beidan_num") or "",
