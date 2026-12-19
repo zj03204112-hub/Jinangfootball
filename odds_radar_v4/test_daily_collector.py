@@ -107,6 +107,14 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(candidates), 1)
         self.assertFalse(candidates[0]["confirmed"])
 
+    def test_fixture_meta_carries_only_verified_official_types(self):
+        ordinary = fixture(77)
+        self.assertEqual(collector.fixture_meta(ordinary)["official_lottery_types"], [])
+        verified = {**ordinary, "official_lottery_types": ["竞彩", "unverified"]}
+        meta = collector.fixture_meta(verified)
+        self.assertEqual(meta["official_lottery_types"], ["竞彩"])
+        self.assertEqual(meta["lottery_types"], ["竞彩"])
+
     def test_nested_data_and_fixture_metadata(self):
         rows = collector.data_rows({"data": [fixture(17)]})
         self.assertEqual(len(rows), 1)
