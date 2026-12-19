@@ -62,7 +62,7 @@ jobs:
 
       - name: Collect official-classified fixtures and odds
         working-directory: collector
-        run: python odds_radar_v4/daily_collector.py
+        run: python -m odds_radar_v4.daily_collector
 
       - name: Publish timestamped bundle to main
         shell: bash
