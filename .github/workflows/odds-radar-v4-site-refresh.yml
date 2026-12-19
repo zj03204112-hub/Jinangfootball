@@ -1,0 +1,89 @@
+name: Odds Radar V4 - Daily site data refresh
+
+on:
+  schedule:
+    - cron: "15 1 * * *" # 10:15 Japan time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-radar-v4-site-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TIPSME_API_KEY: ${{ secrets.TIPSME_API_KEY }}
+      MAX_ODDS_REQUESTS: "25"
+      FIXTURE_TZ_MINUTES: "540"
+    steps:
+      - name: Validate secret
+        shell: bash
+        run: |
+          if [ -z "$TIPSME_API_KEY" ]; then
+            echo "::error::TIPSME_API_KEY repository secret is missing."
+            exit 1
+          fi
+
+      - name: Checkout site branch
+        uses: actions/checkout@v4
+        with:
+          ref: publish/odds-radar-v4-site
+          path: site
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout isolated collector
+        uses: actions/checkout@v4
+        with:
+          ref: feature/odds-radar-v4-independent
+          path: collector
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline collector tests
+        working-directory: collector
+        run: python -m unittest odds_radar_v4.test_daily_collector -v
+
+      - name: Collect official-classified fixtures and odds
+        working-directory: collector
+        run: python odds_radar_v4/daily_collector.py
+
+      - name: Publish timestamped bundle to site branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site/docs/odds/radar-v4/data/auto
+          cp collector/odds_radar_v4/data/auto/latest_bundle.json site/docs/odds/radar-v4/data/auto/latest_bundle.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("site/docs/odds/radar-v4/data/auto/latest_bundle.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          print(json.dumps({
+              "date": d.get("date"),
+              "fetched_at_utc": d.get("fetched_at_utc"),
+              "fixtures": len(d.get("matches", [])),
+              "odds_records": len(d.get("records", [])),
+              "official_jc_matches": d.get("sporttery_jc_matched", 0),
+              "official_beidan_matches": (d.get("beidan_official_site") or {}).get("confirmed_count", 0),
+              "sporttery_error": d.get("sporttery_jc_fetch_error", ""),
+              "beidan_error": d.get("beidan_official_site_error", "")
+          }, ensure_ascii=False, indent=2))
+          PY
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/odds/radar-v4/data/auto/latest_bundle.json
+          if git diff --cached --quiet; then
+            echo "No bundle changes to publish."
+          else
+            git commit -m "data(odds-radar): refresh daily site bundle"
+            git push origin HEAD:publish/odds-radar-v4-site
+          fi
