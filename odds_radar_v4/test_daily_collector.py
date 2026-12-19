@@ -71,6 +71,16 @@ class CollectorTests(unittest.TestCase):
         mappings, ambiguous = sporttery.map_to_tipsme(tipsme, official)
         self.assertEqual(ambiguous, [])
         self.assertEqual(mappings["123"]["lottery_code"], "周四001")
+    def test_official_sporttery_parser_supports_separate_home_vs_away_cells(self):
+        html = """<table><tr><td>周六006</td><td>英超</td><td>布伦特福德</td><td>vs</td><td>纽卡斯尔联</td><td>2026-12-19</td><td>20:30</td></tr></table>"""
+        official = sporttery.parse_html(html)
+        self.assertEqual(len(official), 1)
+        self.assertEqual(official[0]["lottery_code"], "周六006")
+        self.assertEqual(official[0]["sporttery_match_id"], "周六006")
+        self.assertEqual(official[0]["home"], "布伦特福德")
+        self.assertEqual(official[0]["away"], "纽卡斯尔联")
+        self.assertEqual(official[0]["kickoff_utc"], "2026-12-19T12:30:00+00:00")
+
     def test_official_mapping_rejects_team_or_time_mismatch(self):
         official = [{
             "lottery_code": "周四001",
