@@ -88,25 +88,31 @@ def main():
             x["sporttery_match_id"]=official["sporttery_match_id"]
             x["lottery_source"]="sporttery.cn"
             x["sporttery_official_fixture"]=official
-    # Fail closed: only a one-to-one exact official mapping can classify JJC.
+    # Odds collection scope is ALL upcoming/live provider fixtures, independent
+    # of official lottery classification. JJC/Beidan labels remain fail-closed
+    # and are used only for the separate official filters in the website.
     eligible=[]
     for x in fixtures:
         if str(x.get("status","")).lower() not in ("scheduled","live","ns","not_started","not started","tbd"):
             continue
-        if x.get("id") is None or not lottery_types(x): continue
+        if x.get("id") is None: continue
         eligible.append(x)
     eligible.sort(key=lambda x:str(x.get("kickoffUtc","")))
-    # Preserve all fixture rows; only query odds for the first LIMIT upcoming/live matches.
-    chosen=eligible[:LIMIT]
     odds_path=OUT/f"odds_{day}.jsonl"
-    existing=set()
+    already_requested=set()
+    requests_used=0
     if odds_path.exists():
         for line in odds_path.read_text(encoding="utf-8").splitlines():
             try:
                 rec=json.loads(line)
-                if rec.get("record_type")=="match_odds" and rec.get("http_status")==200: existing.add(str(rec.get("match_id")))
+                if rec.get("record_type") in ("match_odds","match_odds_error"):
+                    already_requested.add(str(rec.get("match_id")))
+                    requests_used+=1
             except Exception: pass
-    records=[]; success=failed=skipped=0
+    remaining=max(0,LIMIT-requests_used)
+    skipped=sum(1 for x in eligible if str(x.get("id")) in already_requested)
+    chosen=[x for x in eligible if str(x.get("id")) not in already_requested][:remaining]
+    records=[]; success=failed=0
     with odds_path.open("a",encoding="utf-8") as f:
         for fixture in chosen:
             mid=str(fixture["id"])
