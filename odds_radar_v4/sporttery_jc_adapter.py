@@ -69,11 +69,11 @@ def _kickoff(row_text):
 def _teams_from_cells(cells):
     """Read either a combined 'home vs away' cell or adjacent home/VS/away cells."""
     for cell in cells:
-        match = re.search(r"(.+?)\\s*(?:vs|ＶＳ)\\s*(.+)", cell, re.I)
+        match = re.search(r"(.+?)\s*(?:vs|ＶＳ)\s*(.+)", cell, re.I)
         if match:
             return match.group(1).strip(), match.group(2).strip()
     for index, cell in enumerate(cells):
-        if re.fullmatch(r"\\s*(?:vs|ＶＳ)\\s*", cell, re.I) and index > 0 and index + 1 < len(cells):
+        if re.fullmatch(r"\s*(?:vs|ＶＳ)\s*", cell, re.I) and index > 0 and index + 1 < len(cells):
             home, away = cells[index - 1].strip(), cells[index + 1].strip()
             if home and away:
                 return home, away
