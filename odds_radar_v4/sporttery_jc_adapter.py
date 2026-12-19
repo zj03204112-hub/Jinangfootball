@@ -66,34 +66,49 @@ def _kickoff(row_text):
     return dt.datetime.combine(date, clock, tzinfo=dt.timezone(dt.timedelta(hours=8))).astimezone(dt.timezone.utc)
 
 
+def _teams_from_cells(cells):
+    """Read either a combined 'home vs away' cell or adjacent home/VS/away cells."""
+    for cell in cells:
+        match = re.search(r"(.+?)\\s*(?:vs|ＶＳ)\\s*(.+)", cell, re.I)
+        if match:
+            return match.group(1).strip(), match.group(2).strip()
+    for index, cell in enumerate(cells):
+        if re.fullmatch(r"\\s*(?:vs|ＶＳ)\\s*", cell, re.I) and index > 0 and index + 1 < len(cells):
+            home, away = cells[index - 1].strip(), cells[index + 1].strip()
+            if home and away:
+                return home, away
+    return None
+
+
 def parse_html(html):
     parser = _Rows()
     parser.feed(html)
     fixtures = []
+    seen = set()
     for cells in parser.rows:
         text = " ".join(cells)
         code = CODE_RE.search(text)
-        if not code:
-            continue
-        team_cell = next((cell for cell in cells if re.search(r"\bvs\b|ＶＳ", cell, re.I)), "")
-        team_match = re.search(r"(.+?)\s*(?:vs|VS|ＶＳ)\s*(.+)", team_cell)
+        teams = _teams_from_cells(cells)
         kickoff = _kickoff(text)
-        if not team_match or not kickoff:
+        if not code or not teams or not kickoff:
             continue
+        home, away = teams
+        identity = (code.group(0), _name(home), _name(away), kickoff.isoformat())
+        if identity in seen:
             continue
+        seen.add(identity)
         fixtures.append({
             "lottery_type": "竞彩",
             "lottery_code": code.group(0),
-            "home": team_match.group(1).strip(),
-            "away": team_match.group(2).strip(),
+            "sporttery_match_id": code.group(0),
+            "home": home,
+            "away": away,
             "kickoff_utc": kickoff.isoformat(),
             "source": "sporttery.cn",
             "source_page": URL,
             "source_row": cells,
         })
     return fixtures
-
-
 def fetch_page_snapshot(timeout=20):
     """Fetch the public official HTML page and retain diagnostics for parser audits."""
     import hashlib
