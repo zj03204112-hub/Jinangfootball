@@ -116,7 +116,6 @@ def main():
     with odds_path.open("a",encoding="utf-8") as f:
         for fixture in chosen:
             mid=str(fixture["id"])
-            if mid in existing: skipped+=1; continue
             fetched=dt.datetime.now(dt.timezone.utc).isoformat()
             try:
                 status,payload,headers=get(f"/matches/{int(mid)}/odds?locale=zh-CN")
@@ -169,11 +168,14 @@ def main():
         "beidan_candidates":len(beidan_snapshot.get("candidates",[])),
         "beidan_confirmed":beidan_snapshot.get("confirmed_count",0),
         "beidan_fetch_error":beidan_error,
-        "lottery_fixtures_in_scope":len(eligible),"scheduled_live":len(eligible),
+        "odds_fixtures_in_scope":len(eligible),"official_lottery_fixtures_in_scope":sum(1 for x in eligible if lottery_types(x)),"scheduled_live":len(eligible),
+        "odds_requests_used_before_run":requests_used,"odds_requests_remaining_at_start":remaining,
         "odds_requests_selected":len(chosen),"odds_requests_succeeded_this_run":success,"failed_this_run":failed,
         "skipped_existing":skipped,"ordinary_request_cap":LIMIT,"bundle":"odds_radar_v4/data/auto/latest_bundle.json"})
     print(json.dumps({"date":day,"fixtures":len(fixtures),"sporttery_jc_fixtures":len(sporttery_jc_fixtures),
-        "sporttery_jc_matched":len(jc_mappings),"lottery_fixtures_in_scope":len(eligible),
+        "sporttery_jc_matched":len(jc_mappings),"odds_fixtures_in_scope":len(eligible),
+        "official_lottery_fixtures_in_scope":sum(1 for x in eligible if lottery_types(x)),
+        "odds_requests_used_before_run":requests_used,"odds_requests_remaining_at_start":remaining,
         "success":success,"failed":failed,"sporttery_error":sporttery_error,
         "beidan_pages_fetched":beidan_snapshot.get("pages_fetched",0),
         "beidan_candidates":len(beidan_snapshot.get("candidates",[])),
