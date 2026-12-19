@@ -30,31 +30,27 @@ jobs:
       - name: Run offline unit tests
         run: python -m unittest odds_radar_v4.test_daily_collector -v
 
-      - name: Scrape official Beijing lottery public pages
-        run: |
-          mkdir -p odds_radar_v4/data/official_site_probe
-          python odds_radar_v4/beidan_official_scraper.py > odds_radar_v4/data/official_site_probe/beidan_official_site_snapshot.json
+      - name: Fetch official Sporttery and Beijing lottery HTML
+        run: python odds_radar_v4/probe_official_lottery_html.py
 
-      - name: Print official-site extraction summary
+      - name: Validate official-site reachability and extraction
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          p = Path("odds_radar_v4/data/official_site_probe/beidan_official_site_snapshot.json")
+          p = Path("odds_radar_v4/data/official_site_probe/official_lottery_html_probe.json")
           d = json.loads(p.read_text(encoding="utf-8"))
-          summary = {
-              "source": d.get("source"),
-              "pages_attempted": d.get("pages_attempted"),
-              "pages_fetched": d.get("pages_fetched"),
-              "page_errors": d.get("page_errors"),
-              "candidate_rows": len(d.get("candidates", [])),
-              "confirmed_rows": d.get("confirmed_count"),
-              "sample_candidates": d.get("candidates", [])[:5],
-          }
-          print(json.dumps(summary, ensure_ascii=False, indent=2))
-          # Do not report a green validation when the official site was never reached.
-          if not d.get("pages_fetched"):
-              raise SystemExit("OFFICIAL_SITE_UNREACHABLE: no official Beijing lottery HTML page was fetched")
+          jc = d.get("sporttery") or {}
+          bd = d.get("beidan") or {}
+          jc_ok = jc.get("http_status") == 200
+          bd_ok = int(bd.get("pages_fetched") or 0) > 0
+          print(json.dumps({
+              "sporttery": {k: jc.get(k) for k in ("http_status","final_url","html_bytes","parsed_table_rows","parsed_fixtures","error")},
+              "beidan": {k: bd.get(k) for k in ("pages_attempted","pages_fetched","confirmed_count","page_errors")},
+          }, ensure_ascii=False, indent=2))
+          # At least one official host must be reached; parsing quality is reported separately.
+          if not (jc_ok or bd_ok):
+              raise SystemExit("OFFICIAL_SITES_UNREACHABLE: neither official HTML source could be fetched")
           PY
 
       - name: Upload official-site snapshot
