@@ -1,5 +1,7 @@
 name: Odds Radar V4 - Daily site data refresh and deploy
 
+# Collection now covers every scheduled/live fixture; official lottery tagging remains independently verified.
+
 on:
   schedule:
     - cron: "15 1 * * *" # 10:15 Japan time
