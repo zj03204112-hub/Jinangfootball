@@ -120,7 +120,7 @@ async function loadAutoData(){
   const ageHours=Number.isFinite(bundleTime)?Math.max(0,(Date.now()-bundleTime)/3600000):null;
   const freshness=ageHours===null?"时间未知":ageHours>24?"数据滞后（超过24小时未更新）":"数据较新";
   const verifiedJc=Number(bundle.sporttery_jc_matched||0),verifiedBd=Number((bundle.beidan_official_site||{}).confirmed_count||0);
-  $("connection").textContent="数据包日期 "+bundle.date+" · "+freshness+" · 官方竞彩匹配 "+verifiedJc+" 场 · 北单确认 "+verifiedBd+" 场";
+  const jcError=String(bundle.sporttery_jc_fetch_error||"").slice(0,100),bdError=String(bundle.beidan_official_site_error||"").slice(0,100);\n  const sourceWarning=[jcError?"竞彩网抓取受阻："+jcError:"",bdError?"北单抓取受阻："+bdError:""].filter(Boolean).join("；");\n  $("connection").textContent="数据包日期 "+bundle.date+" · "+freshness+" · 官方竞彩匹配 "+verifiedJc+" 场 · 北单确认 "+verifiedBd+" 场"+(sourceWarning?" · "+sourceWarning:"");
   $("fixtureStatus").textContent="自动数据已载入";
   render();
  }catch(err){
