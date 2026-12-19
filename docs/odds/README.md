@@ -36,3 +36,12 @@ GitHub Actions 每小时跑一次：
 3. `build_match_page.py` 与 `build_odds_page.py` 重新出页面
 
 Actions 上没有本地数据库，所以战绩 / 排名 / 伤停读的是仓库里的 `context.json`，由本地运行时刷新。
+
+
+## Odds Radar V4
+
+独立实验版页面已加入：**[打开 Odds Radar V4](./radar-v4/)**。
+
+页面默认只显示经过官方HTML核验的竞彩 / 北单比赛，可按日期前后2天筛选。页面读取静态数据包 `radar-v4/data/auto/latest_bundle.json`；若数据包超过24小时，页面会明确提示数据滞后。官方站点抓取未成功时，不会将未核验比赛伪装成竞彩或北单。
+
+当前实验分支的数据包日期：2026-12-16。此数据包用于页面连通性与字段展示验证，不代表当前实时盘口。
