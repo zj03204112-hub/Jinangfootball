@@ -2,7 +2,9 @@
 """Probe official public lottery HTML pages and preserve raw snapshots."""
 from __future__ import annotations
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from odds_radar_v4 import sporttery_jc_adapter, beidan_official_scraper
 
 OUT = Path("odds_radar_v4/data/official_site_probe")
