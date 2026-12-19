@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/odds/radar-v4/**"
       - "docs/odds/index.html"
+      - ".github/workflows/odds-radar-v4-pages-deploy.yml"
   workflow_dispatch:
 
 permissions:
