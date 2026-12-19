@@ -1,0 +1,52 @@
+name: Odds Radar V4 - Pages validation
+
+on:
+  pull_request:
+    paths:
+      - "docs/odds/radar-v4/**"
+      - "docs/odds/index.html"
+      - ".github/workflows/odds-radar-v4-pages-check.yml"
+  push:
+    branches:
+      - publish/odds-radar-v4-site
+    paths:
+      - "docs/odds/radar-v4/**"
+      - "docs/odds/index.html"
+      - ".github/workflows/odds-radar-v4-pages-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate static page and bundle
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          page = Path("docs/odds/radar-v4/index.html").read_text(encoding="utf-8")
+          bundle = json.loads(Path("docs/odds/radar-v4/data/auto/latest_bundle.json").read_text(encoding="utf-8"))
+          assert 'id="fixtureDate"' in page
+          assert 'id="lotteryFilter"' in page
+          assert 'Math.abs(dayDistance(kickoffDay,anchor))<=2' in page
+          assert 'data/auto/latest_bundle.json' in page
+          assert isinstance(bundle.get("matches"), list)
+          assert isinstance(bundle.get("records"), list)
+          Path("/tmp/odds-radar-v4-inline.js").write_text(page.split("<script>",1)[1].split("</script>",1)[0],encoding="utf-8")
+          print(json.dumps({
+              "bundle_date": bundle.get("date"),
+              "fetched_at_utc": bundle.get("fetched_at_utc"),
+              "fixture_rows": len(bundle["matches"]),
+              "odds_records": len(bundle["records"]),
+              "verified_jc": bundle.get("sporttery_jc_matched", 0),
+              "verified_beidan": (bundle.get("beidan_official_site") or {}).get("confirmed_count", 0)
+          }, ensure_ascii=False, indent=2))
+          PY
+          node --check /tmp/odds-radar-v4-inline.js
