@@ -1,3092 +1,3029 @@
 {
   "source": "tipsme",
   "record_type": "daily_bundle",
-  "date": "2026-12-16",
-  "fetched_at_utc": "2026-12-16T13:16:43.417398+00:00",
+  "date": "2026-12-19",
+  "fetched_at_utc": "2026-12-19T06:06:20.005285+00:00",
   "fixture_http_status": 200,
   "fixture_quota_headers": {
     "X-RateLimit-Limit": "30",
     "X-RateLimit-Remaining": "29",
-    "X-RateLimit-Reset": "28",
+    "X-RateLimit-Reset": "5",
     "X-Quota-Limit": "30",
-    "X-Quota-Remaining": "24",
-    "X-Quota-Reset": "9807",
+    "X-Quota-Remaining": "30",
+    "X-Quota-Reset": "35644",
     "X-Matches-Bonus-Limit": "50",
-    "X-Matches-Bonus-Remaining": "44",
-    "X-Matches-Bonus-Reset": "9807"
+    "X-Matches-Bonus-Remaining": "49",
+    "X-Matches-Bonus-Reset": "35644"
   },
-  "fixtures_count": 24,
+  "fixtures_count": 67,
+  "sporttery_jc_fixtures_returned": 0,
+  "sporttery_jc_matched": 0,
+  "sporttery_jc_ambiguous_tipsme_ids": [],
+  "sporttery_jc_fetch_error": "HTTP Error 567: Unknown Status",
+  "sporttery_jc_fixtures": [],
+  "beidan_official_site": {
+    "source": "bjlot.com.cn",
+    "fetched_at_utc": "2026-12-19T06:06:20.004258+00:00",
+    "pages_attempted": 1,
+    "pages_fetched": 0,
+    "page_errors": [
+      {
+        "url": "https://www.bjlot.com.cn/",
+        "error": "<urlopen error [Errno 101] Network is unreachable>"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://www.bjlot.com.cn/",
+        "status": null,
+        "html_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "html": "",
+        "text_excerpt": "",
+        "rows": []
+      }
+    ],
+    "candidates": [],
+    "confirmed_count": 0
+  },
+  "beidan_official_site_error": "",
+  "lottery_field_presence": {
+    "lottery_types": 0,
+    "lotteryTypes": 0,
+    "jc_num": 0,
+    "jcNum": 0,
+    "jingcai_code": 0,
+    "jingcaiCode": 0,
+    "sporttery_match_num": 0,
+    "bd_num": 0,
+    "bdNum": 0,
+    "beidan_num": 0,
+    "beidanNum": 0,
+    "beidan_code": 0,
+    "beidanCode": 0,
+    "lottery_code": 0,
+    "lotteryCode": 0,
+    "isHkjc": 67
+  },
+  "fixture_field_keys": [
+    "away",
+    "awayCards",
+    "awayLogo",
+    "competition",
+    "corners",
+    "home",
+    "homeCards",
+    "homeLogo",
+    "id",
+    "isBracket",
+    "isCup",
+    "isHkjc",
+    "isNeutralVenue",
+    "kickoffUtc",
+    "minute",
+    "score",
+    "status"
+  ],
+  "fixture_payload_raw": {
+    "data": [
+      {
+        "id": 117728,
+        "kickoffUtc": "2026-12-18T16:00:00Z",
+        "competition": {
+          "name": "杯赛",
+          "nameOriginal": "盃賽"
+        },
+        "home": {
+          "name": "阿尔艾因",
+          "nameOriginal": "艾阿恩"
+        },
+        "away": {
+          "name": "沙德",
+          "nameOriginal": "艾薩德"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%89%BE%E9%98%BF%E6%81%A9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%89%BE%E8%96%A9%E5%BE%B7.png"
+      },
+      {
+        "id": 117637,
+        "kickoffUtc": "2026-12-18T17:00:00Z",
+        "competition": {
+          "name": "法国足总杯",
+          "nameOriginal": "法國足總盃"
+        },
+        "home": {
+          "name": "尼斯",
+          "nameOriginal": "尼斯"
+        },
+        "away": {
+          "name": "图鲁兹",
+          "nameOriginal": "圖盧茲"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B0%BC%E6%96%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%9C%96%E7%9B%A7%E8%8C%B2.png"
+      },
+      {
+        "id": 117638,
+        "kickoffUtc": "2026-12-18T17:00:00Z",
+        "competition": {
+          "name": "法国足总杯",
+          "nameOriginal": "法國足總盃"
+        },
+        "home": {
+          "name": "兰斯",
+          "nameOriginal": "蘭斯"
+        },
+        "away": {
+          "name": "鲁昂",
+          "nameOriginal": "魯昂"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%98%AD%E6%96%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%AD%AF%E6%98%82.png"
+      },
+      {
+        "id": 117639,
+        "kickoffUtc": "2026-12-18T17:00:00Z",
+        "competition": {
+          "name": "法国足总杯",
+          "nameOriginal": "法國足總盃"
+        },
+        "home": {
+          "name": "尼姆",
+          "nameOriginal": "尼姆"
+        },
+        "away": {
+          "name": "康城",
+          "nameOriginal": "康城"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B0%BC%E5%A7%86.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%BA%B7%E5%9F%8E.png"
+      },
+      {
+        "id": 117640,
+        "kickoffUtc": "2026-12-18T17:30:00Z",
+        "competition": {
+          "name": "意大利甲组联赛",
+          "nameOriginal": "意大利甲組聯賽"
+        },
+        "home": {
+          "name": "费辛隆尼",
+          "nameOriginal": "費辛隆尼"
+        },
+        "away": {
+          "name": "拉齐奥",
+          "nameOriginal": "拉素"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%B2%BB%E8%BE%9B%E9%9A%86%E5%B0%BC.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%8B%89%E7%B4%A0.png"
+      },
+      {
+        "id": 117641,
+        "kickoffUtc": "2026-12-18T17:30:00Z",
+        "competition": {
+          "name": "德国乙组联赛",
+          "nameOriginal": "德國乙組聯賽"
+        },
+        "home": {
+          "name": "纽伦堡",
+          "nameOriginal": "紐倫堡"
+        },
+        "away": {
+          "name": "奥斯纳布克",
+          "nameOriginal": "奧斯納貝克"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%B4%90%E5%80%AB%E5%A0%A1.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A5%A7%E6%96%AF%E7%B4%8D%E8%B2%9D%E5%85%8B.png"
+      },
+      {
+        "id": 117642,
+        "kickoffUtc": "2026-12-18T17:30:00Z",
+        "competition": {
+          "name": "德国乙组联赛",
+          "nameOriginal": "德國乙組聯賽"
+        },
+        "home": {
+          "name": "科特布斯",
+          "nameOriginal": "科特布斯"
+        },
+        "away": {
+          "name": "基尔高士丁",
+          "nameOriginal": "基爾"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%A7%91%E7%89%B9%E5%B8%83%E6%96%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%9F%BA%E7%88%BE.png"
+      },
+      {
+        "id": 117643,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰甲组联赛",
+          "nameOriginal": "荷蘭甲組聯賽"
+        },
+        "home": {
+          "name": "特尔斯达",
+          "nameOriginal": "泰斯達"
+        },
+        "away": {
+          "name": "威廉二世",
+          "nameOriginal": "威廉二世"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%B3%B0%E6%96%AF%E9%81%94.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A8%81%E5%BB%89%E4%BA%8C%E4%B8%96.png"
+      },
+      {
+        "id": 117644,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰乙组联赛",
+          "nameOriginal": "荷蘭乙組聯賽"
+        },
+        "home": {
+          "name": "格拉夫夏普",
+          "nameOriginal": "迪加史卓普"
+        },
+        "away": {
+          "name": "赫拉克勒斯",
+          "nameOriginal": "荷華高斯"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%BF%AA%E5%8A%A0%E5%8F%B2%E5%8D%93%E6%99%AE.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%8D%B7%E8%8F%AF%E9%AB%98%E6%96%AF.png"
+      },
+      {
+        "id": 117645,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰乙组联赛",
+          "nameOriginal": "荷蘭乙組聯賽"
+        },
+        "home": {
+          "name": "多德勒支",
+          "nameOriginal": "多德勒支"
+        },
+        "away": {
+          "name": "丹博斯治",
+          "nameOriginal": "丹保殊"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A4%9A%E5%BE%B7%E5%8B%92%E6%94%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E4%B8%B9%E4%BF%9D%E6%AE%8A.png"
+      },
+      {
+        "id": 117646,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰乙组联赛",
+          "nameOriginal": "荷蘭乙組聯賽"
+        },
+        "home": {
+          "name": "马斯特裏赫特",
+          "nameOriginal": "馬斯特里赫特"
+        },
+        "away": {
+          "name": "奥斯",
+          "nameOriginal": "奧斯"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%A6%AC%E6%96%AF%E7%89%B9%E9%87%8C%E8%B5%AB%E7%89%B9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A5%A7%E6%96%AF.png"
+      },
+      {
+        "id": 117647,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰乙组联赛",
+          "nameOriginal": "荷蘭乙組聯賽"
+        },
+        "home": {
+          "name": "比达",
+          "nameOriginal": "NAC"
+        },
+        "away": {
+          "name": "罗达JC",
+          "nameOriginal": "洛達"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/NAC.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%B4%9B%E9%81%94.png"
+      },
+      {
+        "id": 117648,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰乙组联赛",
+          "nameOriginal": "荷蘭乙組聯賽"
+        },
+        "home": {
+          "name": "RKC华域克",
+          "nameOriginal": "華域克"
+        },
+        "away": {
+          "name": "阿贾克斯青年队",
+          "nameOriginal": "阿積士青年隊"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%8F%AF%E5%9F%9F%E5%85%8B.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%98%BF%E7%A9%8D%E5%A3%AB%E9%9D%92%E5%B9%B4%E9%9A%8A.png"
+      },
+      {
+        "id": 117649,
+        "kickoffUtc": "2026-12-18T19:00:00Z",
+        "competition": {
+          "name": "荷兰乙组联赛",
+          "nameOriginal": "荷蘭乙組聯賽"
+        },
+        "home": {
+          "name": "华伦丹",
+          "nameOriginal": "禾寧丹"
+        },
+        "away": {
+          "name": "埃门",
+          "nameOriginal": "安曼"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%A6%BE%E5%AF%A7%E4%B8%B9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%AE%89%E6%9B%BC.png"
+      },
+      {
+        "id": 117633,
+        "kickoffUtc": "2026-12-18T19:30:00Z",
+        "competition": {
+          "name": "德国甲组联赛",
+          "nameOriginal": "德國甲組聯賽"
+        },
+        "home": {
+          "name": "拜仁慕尼黑",
+          "nameOriginal": "拜仁慕尼黑"
+        },
+        "away": {
+          "name": "云达不莱梅",
+          "nameOriginal": "雲達不來梅"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%8B%9C%E4%BB%81%E6%85%95%E5%B0%BC%E9%BB%91.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%9B%B2%E9%81%94%E4%B8%8D%E4%BE%86%E6%A2%85.png"
+      },
+      {
+        "id": 117650,
+        "kickoffUtc": "2026-12-18T19:45:00Z",
+        "competition": {
+          "name": "意大利甲组联赛",
+          "nameOriginal": "意大利甲組聯賽"
+        },
+        "home": {
+          "name": "莱切",
+          "nameOriginal": "萊切"
+        },
+        "away": {
+          "name": "国际米兰",
+          "nameOriginal": "國際米蘭"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%90%8A%E5%88%87.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%9C%8B%E9%9A%9B%E7%B1%B3%E8%98%AD.png"
+      },
+      {
+        "id": 117651,
+        "kickoffUtc": "2026-12-18T19:45:00Z",
+        "competition": {
+          "name": "比利时甲组联赛",
+          "nameOriginal": "比利時甲組聯賽"
+        },
+        "home": {
+          "name": "安特卫普",
+          "nameOriginal": "安特衛普"
+        },
+        "away": {
+          "name": "奥特希费利",
+          "nameOriginal": "奧特海維利"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%AE%89%E7%89%B9%E8%A1%9B%E6%99%AE.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A5%A7%E7%89%B9%E6%B5%B7%E7%B6%AD%E5%88%A9.png"
+      },
+      {
+        "id": 117652,
+        "kickoffUtc": "2026-12-18T19:45:00Z",
+        "competition": {
+          "name": "英格兰甲组联赛",
+          "nameOriginal": "英格蘭甲組聯賽"
+        },
+        "home": {
+          "name": "剑桥联",
+          "nameOriginal": "劍橋聯"
+        },
+        "away": {
+          "name": "斯蒂文尼奇",
+          "nameOriginal": "史提芬納治"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8A%8D%E6%A9%8B%E8%81%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8F%B2%E6%8F%90%E8%8A%AC%E7%B4%8D%E6%B2%BB.png"
+      },
+      {
+        "id": 117653,
+        "kickoffUtc": "2026-12-18T19:45:00Z",
+        "competition": {
+          "name": "法国足总杯",
+          "nameOriginal": "法國足總盃"
+        },
+        "home": {
+          "name": "克莱蒙",
+          "nameOriginal": "克萊蒙特"
+        },
+        "away": {
+          "name": "红星",
+          "nameOriginal": "紅星"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%85%8B%E8%90%8A%E8%92%99%E7%89%B9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%B4%85%E6%98%9F.png"
+      },
+      {
+        "id": 117654,
+        "kickoffUtc": "2026-12-18T19:45:00Z",
+        "competition": {
+          "name": "法国足总杯",
+          "nameOriginal": "法國足總盃"
+        },
+        "home": {
+          "name": "凡尔赛",
+          "nameOriginal": "FC凡爾賽"
+        },
+        "away": {
+          "name": "南特",
+          "nameOriginal": "南特"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/FC%E5%87%A1%E7%88%BE%E8%B3%BD.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8D%97%E7%89%B9.png"
+      },
+      {
+        "id": 117655,
+        "kickoffUtc": "2026-12-18T20:00:00Z",
+        "competition": {
+          "name": "英格兰冠军联赛",
+          "nameOriginal": "英格蘭冠軍聯賽"
+        },
+        "home": {
+          "name": "西布罗姆维奇",
+          "nameOriginal": "西布朗"
+        },
+        "away": {
+          "name": "谢菲尔德联",
+          "nameOriginal": "錫菲聯"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%A5%BF%E5%B8%83%E6%9C%97.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%8C%AB%E8%8F%B2%E8%81%AF.png"
+      },
+      {
+        "id": 117618,
+        "kickoffUtc": "2026-12-19T02:00:00Z",
+        "competition": {
+          "name": "美国职业联赛",
+          "nameOriginal": "美國職業聯賽"
+        },
+        "home": {
+          "name": "温哥华白帽",
+          "nameOriginal": "溫哥華白帽"
+        },
+        "away": {
+          "name": "新英格兰革命",
+          "nameOriginal": "新英倫革命"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%BA%AB%E5%93%A5%E8%8F%AF%E7%99%BD%E5%B8%BD.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%96%B0%E8%8B%B1%E5%80%AB%E9%9D%A9%E5%91%BD.png"
+      },
+      {
+        "id": 117738,
+        "kickoffUtc": "2026-12-19T02:00:00Z",
+        "competition": {
+          "name": "女子墨西哥超级联赛",
+          "nameOriginal": "女子墨西哥超級聯賽"
+        },
+        "home": {
+          "name": "蒙特雷女足",
+          "nameOriginal": "蒙特雷女足"
+        },
+        "away": {
+          "name": "阿美利加会女足",
+          "nameOriginal": "CF阿美利加女足"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%92%99%E7%89%B9%E9%9B%B7%E5%A5%B3%E8%B6%B3.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/CF%E9%98%BF%E7%BE%8E%E5%88%A9%E5%8A%A0%E5%A5%B3%E8%B6%B3.png"
+      },
+      {
+        "id": 117657,
+        "kickoffUtc": "2026-12-19T04:00:00Z",
+        "competition": {
+          "name": "澳洲甲组足球联赛",
+          "nameOriginal": "澳洲職業聯賽"
+        },
+        "home": {
+          "name": "威灵顿凤凰",
+          "nameOriginal": "威靈頓鳳凰"
+        },
+        "away": {
+          "name": "奥克兰FC",
+          "nameOriginal": "奧克蘭FC"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A8%81%E9%9D%88%E9%A0%93%E9%B3%B3%E5%87%B0.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A5%A7%E5%85%8B%E8%98%ADFC.png"
+      },
+      {
+        "id": 117658,
+        "kickoffUtc": "2026-12-19T04:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "京都不死鸟",
+          "nameOriginal": "京都不死鳥"
+        },
+        "away": {
+          "name": "FC冈山",
+          "nameOriginal": "岡山綠雉"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E4%BA%AC%E9%83%BD%E4%B8%8D%E6%AD%BB%E9%B3%A5.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B2%A1%E5%B1%B1%E7%B6%A0%E9%9B%89.png"
+      },
+      {
+        "id": 117665,
+        "kickoffUtc": "2026-12-19T04:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "千叶市原",
+          "nameOriginal": "千葉市原"
+        },
+        "away": {
+          "name": "樱花",
+          "nameOriginal": "大阪櫻花"
+        },
+        "status": "unknown",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8D%83%E8%91%89%E5%B8%82%E5%8E%9F.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A4%A7%E9%98%AA%E6%AB%BB%E8%8A%B1.png"
+      },
+      {
+        "id": 117666,
+        "kickoffUtc": "2026-12-19T05:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "名古屋八鲸",
+          "nameOriginal": "名古屋鯨魚",
+          "ranking": "11"
+        },
+        "away": {
+          "name": "广岛三箭",
+          "nameOriginal": "廣島三箭",
+          "ranking": "4"
+        },
+        "status": "live",
+        "minute": "中",
+        "score": {
+          "current": "0-4",
+          "halfTime": "0-4"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "0-3",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117667,
+        "kickoffUtc": "2026-12-19T05:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "水户蜀葵",
+          "nameOriginal": "水戶蜀葵",
+          "ranking": "16"
+        },
+        "away": {
+          "name": "FC东京",
+          "nameOriginal": "FC東京",
+          "ranking": "1"
+        },
+        "status": "live",
+        "minute": "中",
+        "score": {
+          "current": "0-0",
+          "halfTime": "0-0"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 1,
+          "red": 0
+        },
+        "corners": "2-8",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117668,
+        "kickoffUtc": "2026-12-19T05:30:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "福冈黄蜂",
+          "nameOriginal": "福岡黃蜂",
+          "ranking": "20"
+        },
+        "away": {
+          "name": "清水鼓动",
+          "nameOriginal": "清水心跳",
+          "ranking": "15"
+        },
+        "status": "live",
+        "minute": "32",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "5-0",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117669,
+        "kickoffUtc": "2026-12-19T05:30:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "长崎",
+          "nameOriginal": "長崎成功丸",
+          "ranking": "19"
+        },
+        "away": {
+          "name": "浦和红钻",
+          "nameOriginal": "浦和紅鑽",
+          "ranking": "10"
+        },
+        "status": "live",
+        "minute": "32",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 1,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "0-2",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117802,
+        "kickoffUtc": "2026-12-19T05:55:00Z",
+        "competition": {
+          "name": "女子澳洲职业联赛",
+          "nameOriginal": "女子澳洲職業聯賽"
+        },
+        "home": {
+          "name": "墨尔本城女足",
+          "nameOriginal": "墨爾本城女足",
+          "ranking": "7"
+        },
+        "away": {
+          "name": "墨尔本胜利女足",
+          "nameOriginal": "墨爾本勝利女足",
+          "ranking": "5"
+        },
+        "status": "live",
+        "minute": "10",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "1-0",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117659,
+        "kickoffUtc": "2026-12-19T06:00:00Z",
+        "competition": {
+          "name": "澳洲甲组足球联赛",
+          "nameOriginal": "澳洲職業聯賽"
+        },
+        "home": {
+          "name": "布里斯本狮吼",
+          "nameOriginal": "布里斯班獅吼",
+          "ranking": "4"
+        },
+        "away": {
+          "name": "西部悉尼",
+          "nameOriginal": "西悉尼流浪者",
+          "ranking": "5"
+        },
+        "status": "live",
+        "minute": "5",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 1,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "0-0",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117670,
+        "kickoffUtc": "2026-12-19T06:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "神户胜利船",
+          "nameOriginal": "神戶勝利船",
+          "ranking": "5"
+        },
+        "away": {
+          "name": "横滨水手",
+          "nameOriginal": "橫濱水手",
+          "ranking": "6"
+        },
+        "status": "live",
+        "minute": "2",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "0-0",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117671,
+        "kickoffUtc": "2026-12-19T06:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "鹿岛鹿角",
+          "nameOriginal": "鹿島鹿角",
+          "ranking": "8"
+        },
+        "away": {
+          "name": "东京绿茵",
+          "nameOriginal": "東京綠茵",
+          "ranking": "18"
+        },
+        "status": "live",
+        "minute": "2",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "0-0",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117672,
+        "kickoffUtc": "2026-12-19T06:00:00Z",
+        "competition": {
+          "name": "女子澳洲职业联赛",
+          "nameOriginal": "女子澳洲職業聯賽"
+        },
+        "home": {
+          "name": "堪培拉联女足",
+          "nameOriginal": "坎培拉聯女足",
+          "ranking": "2"
+        },
+        "away": {
+          "name": "纽卡素喷射机女足",
+          "nameOriginal": "紐卡素噴射機女足",
+          "ranking": "10"
+        },
+        "status": "live",
+        "minute": "5",
+        "score": {
+          "current": "0-0"
+        },
+        "homeCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "awayCards": {
+          "yellow": 0,
+          "red": 0
+        },
+        "corners": "1-0",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true
+      },
+      {
+        "id": 117538,
+        "kickoffUtc": "2026-12-19T07:00:00Z",
+        "competition": {
+          "name": "香港超",
+          "nameOriginal": "港超"
+        },
+        "home": {
+          "name": "东方体育会",
+          "nameOriginal": "東方體育會",
+          "ranking": "8"
+        },
+        "away": {
+          "name": "理文",
+          "nameOriginal": "理文",
+          "ranking": "1"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": false,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%9D%B1%E6%96%B9%E9%AB%94%E8%82%B2%E6%9C%83.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%90%86%E6%96%87.png"
+      },
+      {
+        "id": 117673,
+        "kickoffUtc": "2026-12-19T07:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "大坂飞脚",
+          "nameOriginal": "大阪飛腳",
+          "ranking": "13"
+        },
+        "away": {
+          "name": "町田泽维亚",
+          "nameOriginal": "町田澤維亞",
+          "ranking": "3"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A4%A7%E9%98%AA%E9%A3%9B%E8%85%B3.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%94%BA%E7%94%B0%E6%BE%A4%E7%B6%AD%E4%BA%9E.png"
+      },
+      {
+        "id": 117674,
+        "kickoffUtc": "2026-12-19T07:00:00Z",
+        "competition": {
+          "name": "日本职业联赛",
+          "nameOriginal": "日本職業聯賽"
+        },
+        "home": {
+          "name": "川崎前锋",
+          "nameOriginal": "川崎前鋒",
+          "ranking": "7"
+        },
+        "away": {
+          "name": "柏太阳神",
+          "nameOriginal": "柏雷素爾",
+          "ranking": "2"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B7%9D%E5%B4%8E%E5%89%8D%E9%8B%92.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%9F%8F%E9%9B%B7%E7%B4%A0%E7%88%BE.png"
+      },
+      {
+        "id": 117660,
+        "kickoffUtc": "2026-12-19T08:40:00Z",
+        "competition": {
+          "name": "澳洲甲组足球联赛",
+          "nameOriginal": "澳洲職業聯賽"
+        },
+        "home": {
+          "name": "墨尔本中心",
+          "nameOriginal": "墨爾本城",
+          "ranking": "6"
+        },
+        "away": {
+          "name": "墨尔本胜利",
+          "nameOriginal": "墨爾本勝利",
+          "ranking": "8"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A2%A8%E7%88%BE%E6%9C%AC%E5%9F%8E.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A2%A8%E7%88%BE%E6%9C%AC%E5%8B%9D%E5%88%A9.png"
+      },
+      {
+        "id": 117619,
+        "kickoffUtc": "2026-12-19T11:00:00Z",
+        "competition": {
+          "name": "泰超",
+          "nameOriginal": "泰國甲組聯賽"
+        },
+        "home": {
+          "name": "罗勇",
+          "nameOriginal": "羅勇",
+          "ranking": "9"
+        },
+        "away": {
+          "name": "曼谷联合队",
+          "nameOriginal": "曼谷聯",
+          "ranking": "2"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%BE%85%E5%8B%87.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%9B%BC%E8%B0%B7%E8%81%AF.png"
+      },
+      {
+        "id": 117739,
+        "kickoffUtc": "2026-12-19T11:00:00Z",
+        "competition": {
+          "name": "女子德国甲组联赛",
+          "nameOriginal": "女子德國甲組聯賽"
+        },
+        "home": {
+          "name": "科隆女足",
+          "nameOriginal": "科隆女足",
+          "ranking": "6"
+        },
+        "away": {
+          "name": "史特加女足",
+          "nameOriginal": "史特加女足",
+          "ranking": "10"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%A7%91%E9%9A%86%E5%A5%B3%E8%B6%B3.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8F%B2%E7%89%B9%E5%8A%A0%E5%A5%B3%E8%B6%B3.png"
+      },
+      {
+        "id": 117803,
+        "kickoffUtc": "2026-12-19T11:00:00Z",
+        "competition": {
+          "name": "女子澳洲职业联赛",
+          "nameOriginal": "女子澳洲職業聯賽"
+        },
+        "home": {
+          "name": "珀斯光辉女足",
+          "nameOriginal": "珀斯光輝女足",
+          "ranking": "1"
+        },
+        "away": {
+          "name": "西悉尼流浪者女足",
+          "nameOriginal": "西悉尼流浪者女足",
+          "ranking": "9"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%8F%80%E6%96%AF%E5%85%89%E8%BC%9D%E5%A5%B3%E8%B6%B3.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%A5%BF%E6%82%89%E5%B0%BC%E6%B5%81%E6%B5%AA%E8%80%85%E5%A5%B3%E8%B6%B3.png"
+      },
+      {
+        "id": 117620,
+        "kickoffUtc": "2026-12-19T11:30:00Z",
+        "competition": {
+          "name": "泰超",
+          "nameOriginal": "泰國甲組聯賽"
+        },
+        "home": {
+          "name": "清莱联",
+          "nameOriginal": "清萊聯",
+          "ranking": "13"
+        },
+        "away": {
+          "name": "萨莱星座",
+          "nameOriginal": "拉西薩萊聯",
+          "ranking": "16"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%B8%85%E8%90%8A%E8%81%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%8B%89%E8%A5%BF%E8%96%A9%E8%90%8A%E8%81%AF.png"
+      },
+      {
+        "id": 117621,
+        "kickoffUtc": "2026-12-19T12:00:00Z",
+        "competition": {
+          "name": "泰超",
+          "nameOriginal": "泰國甲組聯賽"
+        },
+        "home": {
+          "name": "斯沙克特聨",
+          "nameOriginal": "四色菊聯",
+          "ranking": "6"
+        },
+        "away": {
+          "name": "素可泰",
+          "nameOriginal": "素可泰",
+          "ranking": "10"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%9B%9B%E8%89%B2%E8%8F%8A%E8%81%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%B4%A0%E5%8F%AF%E6%B3%B0.png"
+      },
+      {
+        "id": 117675,
+        "kickoffUtc": "2026-12-19T12:00:00Z",
+        "competition": {
+          "name": "德国乙组联赛",
+          "nameOriginal": "德國乙組聯賽"
+        },
+        "home": {
+          "name": "圣保利",
+          "nameOriginal": "聖保利",
+          "ranking": "9"
+        },
+        "away": {
+          "name": "柏林赫塔",
+          "nameOriginal": "哈化柏林",
+          "ranking": "1"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%81%96%E4%BF%9D%E5%88%A9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%93%88%E5%8C%96%E6%9F%8F%E6%9E%97.png"
+      },
+      {
+        "id": 117676,
+        "kickoffUtc": "2026-12-19T12:00:00Z",
+        "competition": {
+          "name": "德国乙组联赛",
+          "nameOriginal": "德國乙組聯賽"
+        },
+        "home": {
+          "name": "沃尔夫斯堡",
+          "nameOriginal": "禾夫斯堡",
+          "ranking": "3"
+        },
+        "away": {
+          "name": "比勒费尔德",
+          "nameOriginal": "比勒費爾德",
+          "ranking": "7"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%A6%BE%E5%A4%AB%E6%96%AF%E5%A0%A1.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%AF%94%E5%8B%92%E8%B2%BB%E7%88%BE%E5%BE%B7.png"
+      },
+      {
+        "id": 117677,
+        "kickoffUtc": "2026-12-19T12:00:00Z",
+        "competition": {
+          "name": "德国乙组联赛",
+          "nameOriginal": "德國乙組聯賽"
+        },
+        "home": {
+          "name": "卡尔斯鲁厄",
+          "nameOriginal": "卡爾斯魯厄",
+          "ranking": "18"
+        },
+        "away": {
+          "name": "德累斯顿",
+          "nameOriginal": "特雷斯登",
+          "ranking": "8"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8D%A1%E7%88%BE%E6%96%AF%E9%AD%AF%E5%8E%84.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%89%B9%E9%9B%B7%E6%96%AF%E7%99%BB.png"
+      },
+      {
+        "id": 117622,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "泰超",
+          "nameOriginal": "泰國甲組聯賽"
+        },
+        "home": {
+          "name": "巴蜀基利",
+          "nameOriginal": "巴蜀",
+          "ranking": "1"
+        },
+        "away": {
+          "name": "乌泰他尼",
+          "nameOriginal": "烏泰他尼",
+          "ranking": "8"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B7%B4%E8%9C%80.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%83%8F%E6%B3%B0%E4%BB%96%E5%B0%BC.png"
+      },
+      {
+        "id": 117678,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰超级联赛",
+          "nameOriginal": "英格蘭超級聯賽"
+        },
+        "home": {
+          "name": "布伦特福德",
+          "nameOriginal": "賓福特",
+          "ranking": "5"
+        },
+        "away": {
+          "name": "纽卡斯尔联",
+          "nameOriginal": "紐卡素",
+          "ranking": "10"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%B3%93%E7%A6%8F%E7%89%B9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%B4%90%E5%8D%A1%E7%B4%A0.png"
+      },
+      {
+        "id": 117740,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰冠军联赛",
+          "nameOriginal": "英格蘭冠軍聯賽"
+        },
+        "home": {
+          "name": "伯明翰",
+          "nameOriginal": "伯明翰",
+          "ranking": "5"
+        },
+        "away": {
+          "name": "西汉姆联",
+          "nameOriginal": "韋斯咸",
+          "ranking": "10"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E4%BC%AF%E6%98%8E%E7%BF%B0.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%9F%8B%E6%96%AF%E5%92%B8.png"
+      },
+      {
+        "id": 117741,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰冠军联赛",
+          "nameOriginal": "英格蘭冠軍聯賽"
+        },
+        "home": {
+          "name": "布里斯托尔城",
+          "nameOriginal": "布里斯托城",
+          "ranking": "20"
+        },
+        "away": {
+          "name": "加的夫城",
+          "nameOriginal": "卡迪夫城",
+          "ranking": "16"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B8%83%E9%87%8C%E6%96%AF%E6%89%98%E5%9F%8E.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8D%A1%E8%BF%AA%E5%A4%AB%E5%9F%8E.png"
+      },
+      {
+        "id": 117742,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰冠军联赛",
+          "nameOriginal": "英格蘭冠軍聯賽"
+        },
+        "home": {
+          "name": "米尔沃尔",
+          "nameOriginal": "米禾爾",
+          "ranking": "18"
+        },
+        "away": {
+          "name": "查尔顿",
+          "nameOriginal": "查爾頓",
+          "ranking": "17"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%B1%B3%E7%A6%BE%E7%88%BE.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%9F%A5%E7%88%BE%E9%A0%93.png"
+      },
+      {
+        "id": 117743,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰冠军联赛",
+          "nameOriginal": "英格蘭冠軍聯賽"
+        },
+        "home": {
+          "name": "斯旺西",
+          "nameOriginal": "史雲斯",
+          "ranking": "6"
+        },
+        "away": {
+          "name": "普雷斯顿",
+          "nameOriginal": "普雷斯頓",
+          "ranking": "24"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%8F%B2%E9%9B%B2%E6%96%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%99%AE%E9%9B%B7%E6%96%AF%E9%A0%93.png"
+      },
+      {
+        "id": 117744,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰冠军联赛",
+          "nameOriginal": "英格蘭冠軍聯賽"
+        },
+        "home": {
+          "name": "沃特福德",
+          "nameOriginal": "屈福特",
+          "ranking": "22"
+        },
+        "away": {
+          "name": "博尔顿",
+          "nameOriginal": "保頓",
+          "ranking": "11"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B1%88%E7%A6%8F%E7%89%B9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E4%BF%9D%E9%A0%93.png"
+      },
+      {
+        "id": 117745,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰甲组联赛",
+          "nameOriginal": "英格蘭甲組聯賽"
+        },
+        "home": {
+          "name": "巴恩斯利",
+          "nameOriginal": "班士利",
+          "ranking": "24"
+        },
+        "away": {
+          "name": "哈德斯菲尔德",
+          "nameOriginal": "哈特斯菲爾德",
+          "ranking": "1"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%8F%AD%E5%A3%AB%E5%88%A9.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%93%88%E7%89%B9%E6%96%AF%E8%8F%B2%E7%88%BE%E5%BE%B7.png"
+      },
+      {
+        "id": 117746,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰甲组联赛",
+          "nameOriginal": "英格蘭甲組聯賽"
+        },
+        "home": {
+          "name": "谢菲尔德星期三",
+          "nameOriginal": "錫周三",
+          "ranking": "10"
+        },
+        "away": {
+          "name": "卢顿",
+          "nameOriginal": "盧頓",
+          "ranking": "4"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%8C%AB%E5%91%A8%E4%B8%89.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%9B%A7%E9%A0%93.png"
+      },
+      {
+        "id": 117747,
+        "kickoffUtc": "2026-12-19T12:30:00Z",
+        "competition": {
+          "name": "英格兰乙组联赛",
+          "nameOriginal": "英格蘭乙組聯賽"
+        },
+        "home": {
+          "name": "北安普敦",
+          "nameOriginal": "諾咸頓",
+          "ranking": "21"
+        },
+        "away": {
+          "name": "埃克赛特城",
+          "nameOriginal": "埃克塞特",
+          "ranking": "11"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%AB%BE%E5%92%B8%E9%A0%93.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%9F%83%E5%85%8B%E5%A1%9E%E7%89%B9.png"
+      },
+      {
+        "id": 117748,
+        "kickoffUtc": "2026-12-19T12:45:00Z",
+        "competition": {
+          "name": "女子英格兰超级联赛",
+          "nameOriginal": "女子英格蘭超級聯賽"
+        },
+        "home": {
+          "name": "白礼顿女足",
+          "nameOriginal": "白禮頓女足",
+          "ranking": "9"
+        },
+        "away": {
+          "name": "车路士女足",
+          "nameOriginal": "車路士女足",
+          "ranking": "1"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%99%BD%E7%A6%AE%E9%A0%93%E5%A5%B3%E8%B6%B3.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%BB%8A%E8%B7%AF%E5%A3%AB%E5%A5%B3%E8%B6%B3.png"
+      },
+      {
+        "id": 117679,
+        "kickoffUtc": "2026-12-19T13:00:00Z",
+        "competition": {
+          "name": "西班牙甲组联赛",
+          "nameOriginal": "西班牙甲組聯賽"
+        },
+        "home": {
+          "name": "塞维利亚",
+          "nameOriginal": "西維爾",
+          "ranking": "5"
+        },
+        "away": {
+          "name": "桑坦德",
+          "nameOriginal": "桑坦德",
+          "ranking": "10"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%A5%BF%E7%B6%AD%E7%88%BE.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%A1%91%E5%9D%A6%E5%BE%B7.png"
+      },
+      {
+        "id": 117749,
+        "kickoffUtc": "2026-12-19T13:00:00Z",
+        "competition": {
+          "name": "西班牙乙组联赛",
+          "nameOriginal": "西班牙乙組聯賽"
+        },
+        "home": {
+          "name": "沙巴度尔",
+          "nameOriginal": "沙巴度爾",
+          "ranking": "14"
+        },
+        "away": {
+          "name": "拉斯彭马斯",
+          "nameOriginal": "拉斯彭馬斯",
+          "ranking": "9"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%B2%99%E5%B7%B4%E5%BA%A6%E7%88%BE.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%8B%89%E6%96%AF%E5%BD%AD%E9%A6%AC%E6%96%AF.png"
+      },
+      {
+        "id": 117750,
+        "kickoffUtc": "2026-12-19T13:30:00Z",
+        "competition": {
+          "name": "南非超级联赛",
+          "nameOriginal": "南非超級聯賽"
+        },
+        "home": {
+          "name": "马鲁莫加兰斯",
+          "nameOriginal": "馬魯莫勇士",
+          "ranking": "11"
+        },
+        "away": {
+          "name": "卡萨酋长",
+          "nameOriginal": "凱撒酋長",
+          "ranking": "5"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%A6%AC%E9%AD%AF%E8%8E%AB%E5%8B%87%E5%A3%AB.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%87%B1%E6%92%92%E9%85%8B%E9%95%B7.png"
+      },
+      {
+        "id": 117751,
+        "kickoffUtc": "2026-12-19T13:30:00Z",
+        "competition": {
+          "name": "南非超级联赛",
+          "nameOriginal": "南非超級聯賽"
+        },
+        "home": {
+          "name": "瑟库库内联",
+          "nameOriginal": "塞古古尼聯",
+          "ranking": "6"
+        },
+        "away": {
+          "name": "高顿",
+          "nameOriginal": "金箭",
+          "ranking": "8"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A1%9E%E5%8F%A4%E5%8F%A4%E5%B0%BC%E8%81%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E9%87%91%E7%AE%AD.png"
+      },
+      {
+        "id": 117680,
+        "kickoffUtc": "2026-12-19T14:00:00Z",
+        "competition": {
+          "name": "意大利甲组联赛",
+          "nameOriginal": "意大利甲組聯賽"
+        },
+        "home": {
+          "name": "沙素路",
+          "nameOriginal": "薩斯索羅",
+          "ranking": "17"
+        },
+        "away": {
+          "name": "帕尔马",
+          "nameOriginal": "帕爾馬",
+          "ranking": "18"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%96%A9%E6%96%AF%E7%B4%A2%E7%BE%85.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%B8%95%E7%88%BE%E9%A6%AC.png"
+      },
+      {
+        "id": 117681,
+        "kickoffUtc": "2026-12-19T14:30:00Z",
+        "competition": {
+          "name": "德国甲组联赛",
+          "nameOriginal": "德國甲組聯賽"
+        },
+        "home": {
+          "name": "勒沃库森",
+          "nameOriginal": "利華古遜",
+          "ranking": "3"
+        },
+        "away": {
+          "name": "法兰克福",
+          "nameOriginal": "法蘭克福",
+          "ranking": "6"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%88%A9%E8%8F%AF%E5%8F%A4%E9%81%9C.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%B3%95%E8%98%AD%E5%85%8B%E7%A6%8F.png"
+      },
+      {
+        "id": 117682,
+        "kickoffUtc": "2026-12-19T14:30:00Z",
+        "competition": {
+          "name": "德国甲组联赛",
+          "nameOriginal": "德國甲組聯賽"
+        },
+        "home": {
+          "name": "艾华斯堡",
+          "nameOriginal": "艾華斯堡",
+          "ranking": "8"
+        },
+        "away": {
+          "name": "汉堡",
+          "nameOriginal": "漢堡",
+          "ranking": "14"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E8%89%BE%E8%8F%AF%E6%96%AF%E5%A0%A1.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%BC%A2%E5%A0%A1.png"
+      },
+      {
+        "id": 117683,
+        "kickoffUtc": "2026-12-19T14:30:00Z",
+        "competition": {
+          "name": "德国甲组联赛",
+          "nameOriginal": "德國甲組聯賽"
+        },
+        "home": {
+          "name": "美因茨",
+          "nameOriginal": "緬恩斯",
+          "ranking": "12"
+        },
+        "away": {
+          "name": "科隆",
+          "nameOriginal": "科隆",
+          "ranking": "11"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%B7%AC%E6%81%A9%E6%96%AF.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E7%A7%91%E9%9A%86.png"
+      },
+      {
+        "id": 117684,
+        "kickoffUtc": "2026-12-19T14:30:00Z",
+        "competition": {
+          "name": "德国甲组联赛",
+          "nameOriginal": "德國甲組聯賽"
+        },
+        "home": {
+          "name": "奥格斯堡",
+          "nameOriginal": "奧格斯堡",
+          "ranking": "9"
+        },
+        "away": {
+          "name": "帕德博恩",
+          "nameOriginal": "柏達邦",
+          "ranking": "15"
+        },
+        "status": "scheduled",
+        "isNeutralVenue": false,
+        "isCup": false,
+        "isBracket": false,
+        "isHkjc": true,
+        "homeLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E5%A5%A7%E6%A0%BC%E6%96%AF%E5%A0%A1.png",
+        "awayLogo": "https://assets.tipsme.hk/UploadFolder/Teams/%E6%9F%8F%E9%81%94%E9%82%A6.png"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "pageSize": 400,
+      "total": 67,
+      "totalPages": 1
+    }
+  },
   "matches": [
     {
-      "match_id": "117559",
-      "league": "埃及超",
-      "kickoff": "2026-12-15T15:00:00Z",
-      "home": "高纳",
-      "away": "艾柏卡尔瑟梅德",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117559
-    },
-    {
-      "match_id": "117577",
-      "league": "沙特职业联赛",
-      "kickoff": "2026-12-15T17:00:00Z",
-      "home": "吉达国民",
-      "away": "达曼协作",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117577
-    },
-    {
-      "match_id": "117561",
-      "league": "南非超级联赛",
-      "kickoff": "2026-12-15T17:30:00Z",
-      "home": "卡萨酋长",
-      "away": "TS银河",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117561
-    },
-    {
-      "match_id": "117562",
-      "league": "南非超级联赛",
-      "kickoff": "2026-12-15T17:30:00Z",
-      "home": "茨普帕",
-      "away": "阿马祖路",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117562
-    },
-    {
-      "match_id": "117563",
-      "league": "南非超级联赛",
-      "kickoff": "2026-12-15T17:30:00Z",
-      "home": "斯泰伦博斯",
-      "away": "米尔福德",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117563
-    },
-    {
-      "match_id": "117564",
-      "league": "埃及超",
-      "kickoff": "2026-12-15T18:00:00Z",
-      "home": "瓦迪戴加",
-      "away": "切拉米卡克里奥帕特拉",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117564
-    },
-    {
-      "match_id": "117565",
-      "league": "埃及超",
-      "kickoff": "2026-12-15T18:00:00Z",
-      "home": "奥林比亚艾卡纳",
-      "away": "艾德瀚德",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117565
-    },
-    {
-      "match_id": "117566",
-      "league": "西班牙杯",
-      "kickoff": "2026-12-15T18:00:00Z",
-      "home": "萨莫拉",
-      "away": "皇家贝蒂斯",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117566
-    },
-    {
-      "match_id": "117567",
-      "league": "西班牙杯",
-      "kickoff": "2026-12-15T18:00:00Z",
-      "home": "欧罗巴",
-      "away": "韦斯卡",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117567
-    },
-    {
-      "match_id": "117548",
-      "league": "英格兰甲组联赛",
-      "kickoff": "2026-12-15T19:45:00Z",
-      "home": "巴恩斯利",
-      "away": "米尔顿凯恩斯",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117548
-    },
-    {
-      "match_id": "117549",
-      "league": "英格兰甲组联赛",
-      "kickoff": "2026-12-15T19:45:00Z",
-      "home": "唐卡斯特",
-      "away": "牛津联",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117549
-    },
-    {
-      "match_id": "117550",
-      "league": "英格兰甲组联赛",
-      "kickoff": "2026-12-15T19:45:00Z",
-      "home": "彼得堡联",
-      "away": "诺士郡",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117550
-    },
-    {
-      "match_id": "117551",
-      "league": "英格兰乙组联赛",
-      "kickoff": "2026-12-15T19:45:00Z",
-      "home": "科尔切斯特联",
-      "away": "维尔港",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117551
-    },
-    {
-      "match_id": "117552",
-      "league": "意大利杯",
-      "kickoff": "2026-12-15T20:00:00Z",
-      "home": "博洛尼亚",
-      "away": "巴勒莫",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117552
-    },
-    {
-      "match_id": "117557",
-      "league": "英格兰联赛杯",
-      "kickoff": "2026-12-15T20:00:00Z",
-      "home": "曼彻斯特城",
-      "away": "布拉德福德",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117557
-    },
-    {
-      "match_id": "117568",
-      "league": "西班牙杯",
-      "kickoff": "2026-12-15T20:00:00Z",
-      "home": "卡泰真拿",
-      "away": "塞维利亚",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117568
-    },
-    {
-      "match_id": "117569",
-      "league": "西班牙杯",
-      "kickoff": "2026-12-15T20:00:00Z",
-      "home": "萨拉戈萨",
-      "away": "巴塞罗那",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117569
-    },
-    {
-      "match_id": "117555",
-      "league": "日本职业联赛",
-      "kickoff": "2026-12-16T10:00:00Z",
-      "home": "大坂飞脚",
-      "away": "柏太阳神",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117555
-    },
-    {
-      "match_id": "117556",
-      "league": "日本职业联赛",
-      "kickoff": "2026-12-16T10:00:00Z",
-      "home": "鹿岛鹿角",
-      "away": "町田泽维亚",
-      "status": "unknown",
-      "isHkjc": true,
-      "source": "Tipsme",
-      "source_match_id": 117556
-    },
-    {
-      "match_id": "117617",
+      "match_id": "117728",
       "league": "杯赛",
-      "kickoff": "2026-12-16T11:00:00Z",
-      "home": "马尼拉挖掘者",
-      "away": "武里南",
+      "kickoff": "2026-12-18T16:00:00Z",
+      "home": "阿尔艾因",
+      "away": "沙德",
       "status": "unknown",
       "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
       "source": "Tipsme",
-      "source_match_id": 117617
+      "source_match_id": 117728
     },
     {
-      "match_id": "117570",
+      "match_id": "117637",
+      "league": "法国足总杯",
+      "kickoff": "2026-12-18T17:00:00Z",
+      "home": "尼斯",
+      "away": "图鲁兹",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117637
+    },
+    {
+      "match_id": "117638",
+      "league": "法国足总杯",
+      "kickoff": "2026-12-18T17:00:00Z",
+      "home": "兰斯",
+      "away": "鲁昂",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117638
+    },
+    {
+      "match_id": "117639",
+      "league": "法国足总杯",
+      "kickoff": "2026-12-18T17:00:00Z",
+      "home": "尼姆",
+      "away": "康城",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117639
+    },
+    {
+      "match_id": "117640",
+      "league": "意大利甲组联赛",
+      "kickoff": "2026-12-18T17:30:00Z",
+      "home": "费辛隆尼",
+      "away": "拉齐奥",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117640
+    },
+    {
+      "match_id": "117641",
+      "league": "德国乙组联赛",
+      "kickoff": "2026-12-18T17:30:00Z",
+      "home": "纽伦堡",
+      "away": "奥斯纳布克",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117641
+    },
+    {
+      "match_id": "117642",
+      "league": "德国乙组联赛",
+      "kickoff": "2026-12-18T17:30:00Z",
+      "home": "科特布斯",
+      "away": "基尔高士丁",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117642
+    },
+    {
+      "match_id": "117643",
+      "league": "荷兰甲组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "特尔斯达",
+      "away": "威廉二世",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117643
+    },
+    {
+      "match_id": "117644",
+      "league": "荷兰乙组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "格拉夫夏普",
+      "away": "赫拉克勒斯",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117644
+    },
+    {
+      "match_id": "117645",
+      "league": "荷兰乙组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "多德勒支",
+      "away": "丹博斯治",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117645
+    },
+    {
+      "match_id": "117646",
+      "league": "荷兰乙组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "马斯特裏赫特",
+      "away": "奥斯",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117646
+    },
+    {
+      "match_id": "117647",
+      "league": "荷兰乙组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "比达",
+      "away": "罗达JC",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117647
+    },
+    {
+      "match_id": "117648",
+      "league": "荷兰乙组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "RKC华域克",
+      "away": "阿贾克斯青年队",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117648
+    },
+    {
+      "match_id": "117649",
+      "league": "荷兰乙组联赛",
+      "kickoff": "2026-12-18T19:00:00Z",
+      "home": "华伦丹",
+      "away": "埃门",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117649
+    },
+    {
+      "match_id": "117633",
+      "league": "德国甲组联赛",
+      "kickoff": "2026-12-18T19:30:00Z",
+      "home": "拜仁慕尼黑",
+      "away": "云达不莱梅",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117633
+    },
+    {
+      "match_id": "117650",
+      "league": "意大利甲组联赛",
+      "kickoff": "2026-12-18T19:45:00Z",
+      "home": "莱切",
+      "away": "国际米兰",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117650
+    },
+    {
+      "match_id": "117651",
+      "league": "比利时甲组联赛",
+      "kickoff": "2026-12-18T19:45:00Z",
+      "home": "安特卫普",
+      "away": "奥特希费利",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117651
+    },
+    {
+      "match_id": "117652",
+      "league": "英格兰甲组联赛",
+      "kickoff": "2026-12-18T19:45:00Z",
+      "home": "剑桥联",
+      "away": "斯蒂文尼奇",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117652
+    },
+    {
+      "match_id": "117653",
+      "league": "法国足总杯",
+      "kickoff": "2026-12-18T19:45:00Z",
+      "home": "克莱蒙",
+      "away": "红星",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117653
+    },
+    {
+      "match_id": "117654",
+      "league": "法国足总杯",
+      "kickoff": "2026-12-18T19:45:00Z",
+      "home": "凡尔赛",
+      "away": "南特",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117654
+    },
+    {
+      "match_id": "117655",
+      "league": "英格兰冠军联赛",
+      "kickoff": "2026-12-18T20:00:00Z",
+      "home": "西布罗姆维奇",
+      "away": "谢菲尔德联",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117655
+    },
+    {
+      "match_id": "117618",
+      "league": "美国职业联赛",
+      "kickoff": "2026-12-19T02:00:00Z",
+      "home": "温哥华白帽",
+      "away": "新英格兰革命",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117618
+    },
+    {
+      "match_id": "117738",
+      "league": "女子墨西哥超级联赛",
+      "kickoff": "2026-12-19T02:00:00Z",
+      "home": "蒙特雷女足",
+      "away": "阿美利加会女足",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117738
+    },
+    {
+      "match_id": "117657",
+      "league": "澳洲甲组足球联赛",
+      "kickoff": "2026-12-19T04:00:00Z",
+      "home": "威灵顿凤凰",
+      "away": "奥克兰FC",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117657
+    },
+    {
+      "match_id": "117658",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T04:00:00Z",
+      "home": "京都不死鸟",
+      "away": "FC冈山",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117658
+    },
+    {
+      "match_id": "117665",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T04:00:00Z",
+      "home": "千叶市原",
+      "away": "樱花",
+      "status": "unknown",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117665
+    },
+    {
+      "match_id": "117666",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T05:00:00Z",
+      "home": "名古屋八鲸",
+      "away": "广岛三箭",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117666
+    },
+    {
+      "match_id": "117667",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T05:00:00Z",
+      "home": "水户蜀葵",
+      "away": "FC东京",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117667
+    },
+    {
+      "match_id": "117668",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T05:30:00Z",
+      "home": "福冈黄蜂",
+      "away": "清水鼓动",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117668
+    },
+    {
+      "match_id": "117669",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T05:30:00Z",
+      "home": "长崎",
+      "away": "浦和红钻",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117669
+    },
+    {
+      "match_id": "117802",
+      "league": "女子澳洲职业联赛",
+      "kickoff": "2026-12-19T05:55:00Z",
+      "home": "墨尔本城女足",
+      "away": "墨尔本胜利女足",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117802
+    },
+    {
+      "match_id": "117659",
+      "league": "澳洲甲组足球联赛",
+      "kickoff": "2026-12-19T06:00:00Z",
+      "home": "布里斯本狮吼",
+      "away": "西部悉尼",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117659
+    },
+    {
+      "match_id": "117670",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T06:00:00Z",
+      "home": "神户胜利船",
+      "away": "横滨水手",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117670
+    },
+    {
+      "match_id": "117671",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T06:00:00Z",
+      "home": "鹿岛鹿角",
+      "away": "东京绿茵",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117671
+    },
+    {
+      "match_id": "117672",
+      "league": "女子澳洲职业联赛",
+      "kickoff": "2026-12-19T06:00:00Z",
+      "home": "堪培拉联女足",
+      "away": "纽卡素喷射机女足",
+      "status": "live",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117672
+    },
+    {
+      "match_id": "117538",
+      "league": "香港超",
+      "kickoff": "2026-12-19T07:00:00Z",
+      "home": "东方体育会",
+      "away": "理文",
+      "status": "scheduled",
+      "isHkjc": false,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117538
+    },
+    {
+      "match_id": "117673",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T07:00:00Z",
+      "home": "大坂飞脚",
+      "away": "町田泽维亚",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117673
+    },
+    {
+      "match_id": "117674",
+      "league": "日本职业联赛",
+      "kickoff": "2026-12-19T07:00:00Z",
+      "home": "川崎前锋",
+      "away": "柏太阳神",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117674
+    },
+    {
+      "match_id": "117660",
+      "league": "澳洲甲组足球联赛",
+      "kickoff": "2026-12-19T08:40:00Z",
+      "home": "墨尔本中心",
+      "away": "墨尔本胜利",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117660
+    },
+    {
+      "match_id": "117619",
+      "league": "泰超",
+      "kickoff": "2026-12-19T11:00:00Z",
+      "home": "罗勇",
+      "away": "曼谷联合队",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117619
+    },
+    {
+      "match_id": "117739",
+      "league": "女子德国甲组联赛",
+      "kickoff": "2026-12-19T11:00:00Z",
+      "home": "科隆女足",
+      "away": "史特加女足",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117739
+    },
+    {
+      "match_id": "117803",
+      "league": "女子澳洲职业联赛",
+      "kickoff": "2026-12-19T11:00:00Z",
+      "home": "珀斯光辉女足",
+      "away": "西悉尼流浪者女足",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117803
+    },
+    {
+      "match_id": "117620",
+      "league": "泰超",
+      "kickoff": "2026-12-19T11:30:00Z",
+      "home": "清莱联",
+      "away": "萨莱星座",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117620
+    },
+    {
+      "match_id": "117621",
+      "league": "泰超",
+      "kickoff": "2026-12-19T12:00:00Z",
+      "home": "斯沙克特聨",
+      "away": "素可泰",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117621
+    },
+    {
+      "match_id": "117675",
+      "league": "德国乙组联赛",
+      "kickoff": "2026-12-19T12:00:00Z",
+      "home": "圣保利",
+      "away": "柏林赫塔",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117675
+    },
+    {
+      "match_id": "117676",
+      "league": "德国乙组联赛",
+      "kickoff": "2026-12-19T12:00:00Z",
+      "home": "沃尔夫斯堡",
+      "away": "比勒费尔德",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117676
+    },
+    {
+      "match_id": "117677",
+      "league": "德国乙组联赛",
+      "kickoff": "2026-12-19T12:00:00Z",
+      "home": "卡尔斯鲁厄",
+      "away": "德累斯顿",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117677
+    },
+    {
+      "match_id": "117622",
+      "league": "泰超",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "巴蜀基利",
+      "away": "乌泰他尼",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117622
+    },
+    {
+      "match_id": "117678",
+      "league": "英格兰超级联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "布伦特福德",
+      "away": "纽卡斯尔联",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117678
+    },
+    {
+      "match_id": "117740",
+      "league": "英格兰冠军联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "伯明翰",
+      "away": "西汉姆联",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117740
+    },
+    {
+      "match_id": "117741",
+      "league": "英格兰冠军联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "布里斯托尔城",
+      "away": "加的夫城",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117741
+    },
+    {
+      "match_id": "117742",
+      "league": "英格兰冠军联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "米尔沃尔",
+      "away": "查尔顿",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117742
+    },
+    {
+      "match_id": "117743",
+      "league": "英格兰冠军联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "斯旺西",
+      "away": "普雷斯顿",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117743
+    },
+    {
+      "match_id": "117744",
+      "league": "英格兰冠军联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "沃特福德",
+      "away": "博尔顿",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117744
+    },
+    {
+      "match_id": "117745",
+      "league": "英格兰甲组联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "巴恩斯利",
+      "away": "哈德斯菲尔德",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117745
+    },
+    {
+      "match_id": "117746",
+      "league": "英格兰甲组联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "谢菲尔德星期三",
+      "away": "卢顿",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117746
+    },
+    {
+      "match_id": "117747",
+      "league": "英格兰乙组联赛",
+      "kickoff": "2026-12-19T12:30:00Z",
+      "home": "北安普敦",
+      "away": "埃克赛特城",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117747
+    },
+    {
+      "match_id": "117748",
+      "league": "女子英格兰超级联赛",
+      "kickoff": "2026-12-19T12:45:00Z",
+      "home": "白礼顿女足",
+      "away": "车路士女足",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117748
+    },
+    {
+      "match_id": "117679",
+      "league": "西班牙甲组联赛",
+      "kickoff": "2026-12-19T13:00:00Z",
+      "home": "塞维利亚",
+      "away": "桑坦德",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117679
+    },
+    {
+      "match_id": "117749",
+      "league": "西班牙乙组联赛",
+      "kickoff": "2026-12-19T13:00:00Z",
+      "home": "沙巴度尔",
+      "away": "拉斯彭马斯",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117749
+    },
+    {
+      "match_id": "117750",
       "league": "南非超级联赛",
-      "kickoff": "2026-12-16T13:30:00Z",
-      "home": "理查兹湾FC",
-      "away": "奥兰多海盗",
+      "kickoff": "2026-12-19T13:30:00Z",
+      "home": "马鲁莫加兰斯",
+      "away": "卡萨酋长",
       "status": "scheduled",
       "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
       "source": "Tipsme",
-      "source_match_id": 117570
+      "source_match_id": 117750
     },
     {
-      "match_id": "117579",
-      "league": "葡萄牙杯",
-      "kickoff": "2026-12-16T14:00:00Z",
-      "home": "凡恩尼斯",
-      "away": "马弗拉",
+      "match_id": "117751",
+      "league": "南非超级联赛",
+      "kickoff": "2026-12-19T13:30:00Z",
+      "home": "瑟库库内联",
+      "away": "高顿",
       "status": "scheduled",
       "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
       "source": "Tipsme",
-      "source_match_id": 117579
+      "source_match_id": 117751
     },
     {
-      "match_id": "117580",
-      "league": "沙特职业联赛",
-      "kickoff": "2026-12-16T14:30:00Z",
-      "home": "哈萨征服",
-      "away": "阿尔科鲁德",
+      "match_id": "117680",
+      "league": "意大利甲组联赛",
+      "kickoff": "2026-12-19T14:00:00Z",
+      "home": "沙素路",
+      "away": "帕尔马",
       "status": "scheduled",
       "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
       "source": "Tipsme",
-      "source_match_id": 117580
+      "source_match_id": 117680
     },
     {
-      "match_id": "117581",
-      "league": "沙特职业联赛",
-      "kickoff": "2026-12-16T14:45:00Z",
-      "home": "利雅得青年人",
-      "away": "尼奥姆",
+      "match_id": "117681",
+      "league": "德国甲组联赛",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "勒沃库森",
+      "away": "法兰克福",
       "status": "scheduled",
       "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
       "source": "Tipsme",
-      "source_match_id": 117581
+      "source_match_id": 117681
+    },
+    {
+      "match_id": "117682",
+      "league": "德国甲组联赛",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "艾华斯堡",
+      "away": "汉堡",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117682
+    },
+    {
+      "match_id": "117683",
+      "league": "德国甲组联赛",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "美因茨",
+      "away": "科隆",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117683
+    },
+    {
+      "match_id": "117684",
+      "league": "德国甲组联赛",
+      "kickoff": "2026-12-19T14:30:00Z",
+      "home": "奥格斯堡",
+      "away": "帕德博恩",
+      "status": "scheduled",
+      "isHkjc": true,
+      "lottery_types": [],
+      "lottery_code": "",
+      "jc_num": "",
+      "bd_num": "",
+      "sporttery_match_num": "",
+      "sporttery_match_id": "",
+      "lottery_source": "",
+      "source": "Tipsme",
+      "source_match_id": 117684
     }
   ],
-  "records": [
-    {
-      "source": "tipsme",
-      "record_type": "match_odds",
-      "date": "2026-12-16",
-      "match_id": 117570,
-      "match_meta": {
-        "match_id": "117570",
-        "league": "南非超级联赛",
-        "kickoff": "2026-12-16T13:30:00Z",
-        "home": "理查兹湾FC",
-        "away": "奥兰多海盗",
-        "status": "scheduled",
-        "isHkjc": true,
-        "source": "Tipsme",
-        "source_match_id": 117570
-      },
-      "fetched_at_utc": "2026-12-16T13:16:34.104376+00:00",
-      "http_status": 200,
-      "quota_headers": {
-        "X-RateLimit-Limit": "30",
-        "X-RateLimit-Remaining": "28",
-        "X-RateLimit-Reset": "25",
-        "X-Quota-Limit": "30",
-        "X-Quota-Remaining": "23",
-        "X-Quota-Reset": "9804"
-      },
-      "raw": {
-        "data": {
-          "matchId": 117570,
-          "lastUpdatedUtc": "2026-12-16T21:15:41.748796Z",
-          "matchResult": [
-            {
-              "bookmaker": "最小值",
-              "openHome": "6.00",
-              "openDraw": "3.70",
-              "openAway": "1.23",
-              "closeHome": "6.00",
-              "closeDraw": "3.90",
-              "closeAway": "1.23",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openHome": "10.00",
-              "openDraw": "4.70",
-              "openAway": "1.40",
-              "closeHome": "9.40",
-              "closeDraw": "4.80",
-              "closeAway": "1.38",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "openHome": "8.00",
-              "openDraw": "4.20",
-              "openAway": "1.37",
-              "closeHome": "7.25",
-              "closeDraw": "4.40",
-              "closeAway": "1.38",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openHome": "7.40",
-              "openDraw": "4.20",
-              "openAway": "1.23",
-              "closeHome": "7.60",
-              "closeDraw": "4.25",
-              "closeAway": "1.23",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openHome": "6.80",
-              "openDraw": "4.30",
-              "openAway": "1.35",
-              "closeHome": "7.40",
-              "closeDraw": "4.40",
-              "closeAway": "1.27",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openHome": "6.25",
-              "openDraw": "4.50",
-              "openAway": "1.40",
-              "closeHome": "7.50",
-              "closeDraw": "4.75",
-              "closeAway": "1.33",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openHome": "7.50",
-              "openDraw": "4.00",
-              "openAway": "1.36",
-              "closeHome": "7.00",
-              "closeDraw": "4.33",
-              "closeAway": "1.36",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openHome": "10.00",
-              "openDraw": "3.90",
-              "openAway": "1.36",
-              "closeHome": "8.50",
-              "closeDraw": "4.20",
-              "closeAway": "1.36",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openHome": "8.80",
-              "openDraw": "4.10",
-              "openAway": "1.35",
-              "closeHome": "7.10",
-              "closeDraw": "4.30",
-              "closeAway": "1.38",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openHome": "9.00",
-              "openDraw": "4.20",
-              "openAway": "1.33",
-              "closeHome": "8.50",
-              "closeDraw": "4.40",
-              "closeAway": "1.33",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openHome": "6.70",
-              "openDraw": "4.15",
-              "openAway": "1.37",
-              "closeHome": "8.10",
-              "closeDraw": "4.35",
-              "closeAway": "1.31",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openHome": "8.75",
-              "openDraw": "4.10",
-              "openAway": "1.37",
-              "closeHome": "8.25",
-              "closeDraw": "4.30",
-              "closeAway": "1.37",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openHome": "9.00",
-              "openDraw": "4.30",
-              "openAway": "1.39",
-              "closeHome": "9.40",
-              "closeDraw": "4.80",
-              "closeAway": "1.35",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openHome": "6.70",
-              "openDraw": "4.15",
-              "openAway": "1.37",
-              "closeHome": "8.10",
-              "closeDraw": "4.35",
-              "closeAway": "1.31",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openHome": "6.00",
-              "openDraw": "3.76",
-              "openAway": "1.35",
-              "closeHome": "7.80",
-              "closeDraw": "4.21",
-              "closeAway": "1.32",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openHome": "9.05",
-              "openDraw": "4.00",
-              "openAway": "1.36",
-              "closeHome": "9.40",
-              "closeDraw": "4.33",
-              "closeAway": "1.31",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openHome": "8.25",
-              "openDraw": "4.10",
-              "openAway": "1.36",
-              "closeHome": "8.25",
-              "closeDraw": "4.50",
-              "closeAway": "1.36",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openHome": "9.39",
-              "openDraw": "4.70",
-              "openAway": "1.36",
-              "closeHome": "9.20",
-              "closeDraw": "4.59",
-              "closeAway": "1.37",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openHome": "7.00",
-              "openDraw": "4.05",
-              "openAway": "1.34",
-              "closeHome": "8.25",
-              "closeDraw": "4.40",
-              "closeAway": "1.27",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openHome": "9.00",
-              "openDraw": "4.20",
-              "openAway": "1.38",
-              "closeHome": "8.00",
-              "closeDraw": "4.15",
-              "closeAway": "1.35",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "openHome": "7.50",
-              "openDraw": "4.00",
-              "openAway": "1.36",
-              "closeHome": "7.00",
-              "closeDraw": "4.33",
-              "closeAway": "1.36",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "openHome": "6.75",
-              "openDraw": "3.70",
-              "openAway": "1.31",
-              "closeHome": "6.00",
-              "closeDraw": "3.90",
-              "closeAway": "1.31",
-              "bookmakerDisplayName": "O**set"
-            }
-          ],
-          "asianHandicap": [
-            {
-              "bookmaker": "最小值",
-              "openLine": "受球半",
-              "openHome": "0.57",
-              "openAway": "0.60",
-              "closeLine": "受球半",
-              "closeHome": "0.57",
-              "closeAway": "0.71",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "受一球",
-              "openHome": "1.20",
-              "openAway": "1.25",
-              "closeLine": "受一/球半",
-              "closeHome": "1.03",
-              "closeAway": "1.25",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openLine": "受一/球半",
-              "openHome": "0.85",
-              "openAway": "0.85",
-              "closeLine": "受一/球半",
-              "closeHome": "0.87",
-              "closeAway": "0.83",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "受一/球半",
-              "openHome": "0.85",
-              "openAway": "0.85",
-              "closeLine": "受一/球半",
-              "closeHome": "0.99",
-              "closeAway": "0.71",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "受一/球半",
-              "openHome": "0.83",
-              "openAway": "0.98",
-              "closeLine": "受一/球半",
-              "closeHome": "0.85",
-              "closeAway": "0.95",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "受球半",
-              "openHome": "0.57",
-              "openAway": "1.25",
-              "closeLine": "受球半",
-              "closeHome": "0.57",
-              "closeAway": "1.25",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "受一/球半",
-              "openHome": "0.86",
-              "openAway": "0.91",
-              "closeLine": "受一/球半",
-              "closeHome": "0.95",
-              "closeAway": "0.85",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "受一/球半",
-              "openHome": "0.88",
-              "openAway": "0.91",
-              "closeLine": "受一/球半",
-              "closeHome": "0.91",
-              "closeAway": "0.88",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "受一/球半",
-              "openHome": "0.94",
-              "openAway": "0.82",
-              "closeLine": "受一/球半",
-              "closeHome": "0.94",
-              "closeAway": "0.86",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "受一球",
-              "openHome": "1.20",
-              "openAway": "0.60",
-              "closeLine": "受球半",
-              "closeHome": "0.65",
-              "closeAway": "1.10",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "受一/球半",
-              "openHome": "0.94",
-              "openAway": "0.82",
-              "closeLine": "受一/球半",
-              "closeHome": "0.94",
-              "closeAway": "0.86",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "受一/球半",
-              "openHome": "0.80",
-              "openAway": "0.96",
-              "closeLine": "受一/球半",
-              "closeHome": "0.98",
-              "closeAway": "0.86",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "受一/球半",
-              "openHome": "0.89",
-              "openAway": "0.93",
-              "closeLine": "受一/球半",
-              "closeHome": "1.03",
-              "closeAway": "0.79",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "受一/球半",
-              "openHome": "0.85",
-              "openAway": "0.84",
-              "closeLine": "受一/球半",
-              "closeHome": "0.94",
-              "closeAway": "0.81",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "受一/球半",
-              "openHome": "0.94",
-              "openAway": "0.90",
-              "closeLine": "受一/球半",
-              "closeHome": "0.93",
-              "closeAway": "0.92",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "受一球",
-              "openHome": "1.05",
-              "openAway": "0.74",
-              "closeLine": "受一/球半",
-              "closeHome": "0.90",
-              "closeAway": "0.86",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "受球半",
-              "openHome": "0.63",
-              "openAway": "1.14",
-              "closeLine": "受一/球半",
-              "closeHome": "0.79",
-              "closeAway": "0.83",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "bookmakerDisplayName": "O**set"
-            }
-          ],
-          "overUnder": [
-            {
-              "bookmaker": "最小值",
-              "openLine": "2/2.5",
-              "openOver": "0.82",
-              "openUnder": "0.65",
-              "closeLine": "2.5",
-              "closeOver": "0.84",
-              "closeUnder": "0.73",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "2.5",
-              "openOver": "1.10",
-              "openUnder": "0.91",
-              "closeLine": "2.5",
-              "closeOver": "1.01",
-              "closeUnder": "0.87",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openLine": "2.5",
-              "openOver": "0.88",
-              "openUnder": "0.74",
-              "closeLine": "2.5",
-              "closeOver": "0.89",
-              "closeUnder": "0.73",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "2.5",
-              "openOver": "0.85",
-              "openUnder": "0.85",
-              "closeLine": "2.5",
-              "closeOver": "0.84",
-              "closeUnder": "0.86",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "2.5",
-              "openOver": "0.95",
-              "openUnder": "0.85",
-              "closeLine": "2.5",
-              "closeOver": "0.98",
-              "closeUnder": "0.83",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "2.5",
-              "openOver": "1.10",
-              "openUnder": "0.67",
-              "closeLine": "2.5",
-              "closeOver": "0.95",
-              "closeUnder": "0.75",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openLine": "2.5",
-              "openOver": "1.00",
-              "openUnder": "0.73",
-              "closeLine": "2.5",
-              "closeOver": "0.95",
-              "closeUnder": "0.80",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "2/2.5",
-              "openOver": "0.86",
-              "openUnder": "0.91",
-              "closeLine": "2.5",
-              "closeOver": "0.97",
-              "closeUnder": "0.81",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "2/2.5",
-              "openOver": "0.89",
-              "openUnder": "0.90",
-              "closeLine": "2.5",
-              "closeOver": "0.97",
-              "closeUnder": "0.83",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "2.5",
-              "openOver": "0.92",
-              "openUnder": "0.84",
-              "closeLine": "2.5",
-              "closeOver": "1.01",
-              "closeUnder": "0.79",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "2.5",
-              "openOver": "1.10",
-              "openUnder": "0.65",
-              "closeLine": "2.5",
-              "closeOver": "0.95",
-              "closeUnder": "0.75",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openLine": "2/2.5",
-              "openOver": "0.90",
-              "openUnder": "0.91",
-              "closeLine": "2.5",
-              "closeOver": "1.01",
-              "closeUnder": "0.84",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "2.5",
-              "openOver": "0.92",
-              "openUnder": "0.84",
-              "closeLine": "2.5",
-              "closeOver": "1.01",
-              "closeUnder": "0.79",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "2.5",
-              "openOver": "0.91",
-              "openUnder": "0.85",
-              "closeLine": "2.5",
-              "closeOver": "1.00",
-              "closeUnder": "0.82",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "2/2.5",
-              "openOver": "0.90",
-              "openUnder": "0.90",
-              "closeLine": "2.5",
-              "closeOver": "0.93",
-              "closeUnder": "0.87",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "2/2.5",
-              "openOver": "0.82",
-              "openUnder": "0.87",
-              "closeLine": "2.5",
-              "closeOver": "0.93",
-              "closeUnder": "0.82",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "2.5",
-              "openOver": "0.93",
-              "openUnder": "0.91",
-              "closeLine": "2.5",
-              "closeOver": "0.99",
-              "closeUnder": "0.85",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "2.5",
-              "openOver": "0.93",
-              "openUnder": "0.77",
-              "closeLine": "2.5",
-              "closeOver": "0.86",
-              "closeUnder": "0.84",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "2/2.5",
-              "openOver": "0.83",
-              "openUnder": "0.87",
-              "closeLine": "2.5",
-              "closeOver": "0.90",
-              "closeUnder": "0.77",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "bookmakerDisplayName": "O**set"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "source": "tipsme",
-      "record_type": "match_odds",
-      "date": "2026-12-16",
-      "match_id": 117579,
-      "match_meta": {
-        "match_id": "117579",
-        "league": "葡萄牙杯",
-        "kickoff": "2026-12-16T14:00:00Z",
-        "home": "凡恩尼斯",
-        "away": "马弗拉",
-        "status": "scheduled",
-        "isHkjc": true,
-        "source": "Tipsme",
-        "source_match_id": 117579
-      },
-      "fetched_at_utc": "2026-12-16T13:16:36.502714+00:00",
-      "http_status": 200,
-      "quota_headers": {
-        "X-RateLimit-Limit": "30",
-        "X-RateLimit-Remaining": "27",
-        "X-RateLimit-Reset": "23",
-        "X-Quota-Limit": "30",
-        "X-Quota-Remaining": "22",
-        "X-Quota-Reset": "9802"
-      },
-      "raw": {
-        "data": {
-          "matchId": 117579,
-          "lastUpdatedUtc": "2026-12-16T21:12:23.336193Z",
-          "matchResult": [
-            {
-              "bookmaker": "最小值",
-              "openHome": "2.10",
-              "openDraw": "2.95",
-              "openAway": "2.05",
-              "closeHome": "3.47",
-              "closeDraw": "3.10",
-              "closeAway": "1.68",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openHome": "3.20",
-              "openDraw": "3.35",
-              "openAway": "3.10",
-              "closeHome": "4.23",
-              "closeDraw": "3.55",
-              "closeAway": "1.88",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "openHome": "2.20",
-              "openDraw": "3.10",
-              "openAway": "2.90",
-              "closeHome": "4.10",
-              "closeDraw": "3.40",
-              "closeAway": "1.75",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openHome": "2.35",
-              "openDraw": "3.11",
-              "openAway": "2.33",
-              "closeHome": "3.47",
-              "closeDraw": "3.15",
-              "closeAway": "1.75",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openHome": "2.56",
-              "openDraw": "3.35",
-              "openAway": "2.44",
-              "closeHome": "3.85",
-              "closeDraw": "3.30",
-              "closeAway": "1.79",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openHome": "2.20",
-              "openDraw": "3.20",
-              "openAway": "2.90",
-              "closeHome": "4.20",
-              "closeDraw": "3.40",
-              "closeAway": "1.73",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openHome": "2.20",
-              "openDraw": "3.10",
-              "openAway": "2.90",
-              "closeHome": "4.00",
-              "closeDraw": "3.40",
-              "closeAway": "1.75",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openHome": "2.15",
-              "openDraw": "3.00",
-              "openAway": "3.00",
-              "closeHome": "4.00",
-              "closeDraw": "3.10",
-              "closeAway": "1.75",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openHome": "2.60",
-              "openDraw": "3.20",
-              "openAway": "2.60",
-              "closeHome": "4.20",
-              "closeDraw": "3.40",
-              "closeAway": "1.77",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openHome": "2.15",
-              "openDraw": "3.30",
-              "openAway": "3.10",
-              "closeHome": "4.10",
-              "closeDraw": "3.40",
-              "closeAway": "1.80",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openHome": "2.54",
-              "openDraw": "3.30",
-              "openAway": "2.48",
-              "closeHome": "3.75",
-              "closeDraw": "3.50",
-              "closeAway": "1.82",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openHome": "2.30",
-              "openDraw": "3.35",
-              "openAway": "3.00",
-              "closeHome": "4.10",
-              "closeDraw": "3.55",
-              "closeAway": "1.80",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openHome": "2.29",
-              "openDraw": "3.35",
-              "openAway": "3.05",
-              "closeHome": "4.20",
-              "closeDraw": "3.30",
-              "closeAway": "1.81",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openHome": "2.54",
-              "openDraw": "3.30",
-              "openAway": "2.48",
-              "closeHome": "3.75",
-              "closeDraw": "3.50",
-              "closeAway": "1.82",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openHome": "2.56",
-              "openDraw": "3.01",
-              "openAway": "2.39",
-              "closeHome": "4.03",
-              "closeDraw": "3.27",
-              "closeAway": "1.76",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openHome": "2.36",
-              "openDraw": "3.10",
-              "openAway": "2.75",
-              "closeHome": "4.09",
-              "closeDraw": "3.37",
-              "closeAway": "1.80",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openHome": "2.25",
-              "openDraw": "3.35",
-              "openAway": "2.90",
-              "closeHome": "4.10",
-              "closeDraw": "3.45",
-              "closeAway": "1.84",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openHome": "2.82",
-              "openDraw": "3.09",
-              "openAway": "2.63",
-              "closeHome": "4.23",
-              "closeDraw": "3.47",
-              "closeAway": "1.88",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openHome": "3.20",
-              "openDraw": "3.00",
-              "openAway": "2.05",
-              "closeHome": "3.90",
-              "closeDraw": "3.10",
-              "closeAway": "1.81",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openHome": "2.26",
-              "openDraw": "3.25",
-              "openAway": "2.99",
-              "closeHome": "4.06",
-              "closeDraw": "3.45",
-              "closeAway": "1.87",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "openHome": "2.20",
-              "openDraw": "3.10",
-              "openAway": "2.90",
-              "closeHome": "4.00",
-              "closeDraw": "3.40",
-              "closeAway": "1.75",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "openHome": "2.10",
-              "openDraw": "2.95",
-              "openAway": "2.70",
-              "closeHome": "3.70",
-              "closeDraw": "3.10",
-              "closeAway": "1.68",
-              "bookmakerDisplayName": "O**set"
-            }
-          ],
-          "asianHandicap": [
-            {
-              "bookmaker": "最小值",
-              "openLine": "受平/半",
-              "openHome": "0.62",
-              "openAway": "0.60",
-              "closeLine": "受半/一",
-              "closeHome": "0.50",
-              "closeAway": "0.74",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "半球",
-              "openHome": "1.20",
-              "openAway": "1.25",
-              "closeLine": "受半球",
-              "closeHome": "1.07",
-              "closeAway": "1.45",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openLine": "平手",
-              "openHome": "0.86",
-              "openAway": "0.84",
-              "closeLine": "受半球",
-              "closeHome": "0.96",
-              "closeAway": "0.74",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "平手",
-              "openHome": "0.96",
-              "openAway": "0.86",
-              "closeLine": "受半球",
-              "closeHome": "1.03",
-              "closeAway": "0.79",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "平/半",
-              "openHome": "0.98",
-              "openAway": "0.83",
-              "closeLine": "受半球",
-              "closeHome": "1.03",
-              "closeAway": "0.78",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "半球",
-              "openHome": "1.20",
-              "openAway": "0.60",
-              "closeLine": "受半球",
-              "closeHome": "0.50",
-              "closeAway": "1.45",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "平手",
-              "openHome": "0.91",
-              "openAway": "0.86",
-              "closeLine": "受半球",
-              "closeHome": "1.02",
-              "closeAway": "0.78",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "平/半",
-              "openHome": "0.92",
-              "openAway": "0.89",
-              "closeLine": "受半球",
-              "closeHome": "1.01",
-              "closeAway": "0.81",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "平手",
-              "openHome": "0.96",
-              "openAway": "0.86",
-              "closeLine": "受半球",
-              "closeHome": "1.02",
-              "closeAway": "0.82",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "平手",
-              "openHome": "0.65",
-              "openAway": "1.10",
-              "closeLine": "受半球",
-              "closeHome": "0.95",
-              "closeAway": "0.75",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "平手",
-              "openHome": "0.96",
-              "openAway": "0.86",
-              "closeLine": "受半球",
-              "closeHome": "1.02",
-              "closeAway": "0.82",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "平手",
-              "openHome": "0.98",
-              "openAway": "0.84",
-              "closeLine": "受半球",
-              "closeHome": "1.07",
-              "closeAway": "0.77",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "平手",
-              "openHome": "0.77",
-              "openAway": "1.05",
-              "closeLine": "受半球",
-              "closeHome": "1.02",
-              "closeAway": "0.80",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "平手",
-              "openHome": "0.62",
-              "openAway": "1.19",
-              "closeLine": "受半球",
-              "closeHome": "0.98",
-              "closeAway": "0.77",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "平手",
-              "openHome": "1.00",
-              "openAway": "0.86",
-              "closeLine": "受半球",
-              "closeHome": "0.98",
-              "closeAway": "0.88",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "受平/半",
-              "openHome": "0.90",
-              "openAway": "0.86",
-              "closeLine": "受半/一",
-              "closeHome": "0.68",
-              "closeAway": "1.12",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "平手",
-              "openHome": "0.65",
-              "openAway": "1.25",
-              "closeLine": "受半/一",
-              "closeHome": "0.68",
-              "closeAway": "0.99",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "bookmakerDisplayName": "O**set"
-            }
-          ],
-          "overUnder": [
-            {
-              "bookmaker": "最小值",
-              "openLine": "2/2.5",
-              "openOver": "0.73",
-              "openUnder": "0.78",
-              "closeLine": "2/2.5",
-              "closeOver": "0.78",
-              "closeUnder": "0.75",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "2.5",
-              "openOver": "1.02",
-              "openUnder": "1.04",
-              "closeLine": "2.5",
-              "closeOver": "1.04",
-              "closeUnder": "1.04",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openLine": "2/2.5",
-              "openOver": "0.73",
-              "openUnder": "0.89",
-              "closeLine": "2.5",
-              "closeOver": "0.87",
-              "closeUnder": "0.75",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "2.5",
-              "openOver": "1.02",
-              "openUnder": "0.78",
-              "closeLine": "2.5",
-              "closeOver": "0.98",
-              "closeUnder": "0.82",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "2.5",
-              "openOver": "0.90",
-              "openUnder": "0.90",
-              "closeLine": "2.5",
-              "closeOver": "0.95",
-              "closeUnder": "0.85",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "2.5",
-              "openOver": "0.85",
-              "openUnder": "0.85",
-              "closeLine": "2.5",
-              "closeOver": "0.95",
-              "closeUnder": "0.75",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openLine": "2.5",
-              "openOver": "0.91",
-              "openUnder": "0.91",
-              "closeLine": "2.5",
-              "closeOver": "0.95",
-              "closeUnder": "0.80",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "2/2.5",
-              "openOver": "0.76",
-              "openUnder": "1.01",
-              "closeLine": "2.5",
-              "closeOver": "0.98",
-              "closeUnder": "0.80",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "2.5",
-              "openOver": "0.91",
-              "openUnder": "0.90",
-              "closeLine": "2.5",
-              "closeOver": "0.98",
-              "closeUnder": "0.84",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "2/2.5",
-              "openOver": "0.76",
-              "openUnder": "1.04",
-              "closeLine": "2.5",
-              "closeOver": "1.04",
-              "closeUnder": "0.78",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "2.5",
-              "openOver": "0.85",
-              "openUnder": "0.85",
-              "closeLine": "2.5",
-              "closeOver": "0.90",
-              "closeUnder": "0.80",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openLine": "2.5",
-              "openOver": "0.89",
-              "openUnder": "0.88",
-              "closeLine": "2.5",
-              "closeOver": "0.94",
-              "closeUnder": "0.84",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "2/2.5",
-              "openOver": "0.76",
-              "openUnder": "1.04",
-              "closeLine": "2.5",
-              "closeOver": "1.04",
-              "closeUnder": "0.78",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "2/2.5",
-              "openOver": "0.79",
-              "openUnder": "1.03",
-              "closeLine": "2/2.5",
-              "closeOver": "0.78",
-              "closeUnder": "1.04",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "2/2.5",
-              "openOver": "0.84",
-              "openUnder": "0.96",
-              "closeLine": "2.5",
-              "closeOver": "1.01",
-              "closeUnder": "0.79",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "2.5",
-              "openOver": "0.86",
-              "openUnder": "0.86",
-              "closeLine": "2.5",
-              "closeOver": "0.97",
-              "closeUnder": "0.78",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "2/2.5",
-              "openOver": "0.85",
-              "openUnder": "0.99",
-              "closeLine": "2.5",
-              "closeOver": "1.01",
-              "closeUnder": "0.83",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "2/2.5",
-              "openOver": "0.89",
-              "openUnder": "0.81",
-              "closeLine": "2.5",
-              "closeOver": "0.92",
-              "closeUnder": "0.78",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "2.5",
-              "openOver": "0.90",
-              "openUnder": "0.90",
-              "closeLine": "2.5",
-              "closeOver": "0.94",
-              "closeUnder": "0.80",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "bookmakerDisplayName": "O**set"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "source": "tipsme",
-      "record_type": "match_odds",
-      "date": "2026-12-16",
-      "match_id": 117580,
-      "match_meta": {
-        "match_id": "117580",
-        "league": "沙特职业联赛",
-        "kickoff": "2026-12-16T14:30:00Z",
-        "home": "哈萨征服",
-        "away": "阿尔科鲁德",
-        "status": "scheduled",
-        "isHkjc": true,
-        "source": "Tipsme",
-        "source_match_id": 117580
-      },
-      "fetched_at_utc": "2026-12-16T13:16:38.804818+00:00",
-      "http_status": 200,
-      "quota_headers": {
-        "X-RateLimit-Limit": "30",
-        "X-RateLimit-Remaining": "26",
-        "X-RateLimit-Reset": "21",
-        "X-Quota-Limit": "30",
-        "X-Quota-Remaining": "21",
-        "X-Quota-Reset": "9800"
-      },
-      "raw": {
-        "data": {
-          "matchId": 117580,
-          "lastUpdatedUtc": "2026-12-16T21:15:33.53497Z",
-          "matchResult": [
-            {
-              "bookmaker": "最小值",
-              "openHome": "2.50",
-              "openDraw": "3.30",
-              "openAway": "2.15",
-              "closeHome": "2.48",
-              "closeDraw": "3.15",
-              "closeAway": "2.15",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openHome": "2.75",
-              "openDraw": "3.85",
-              "openAway": "2.33",
-              "closeHome": "2.87",
-              "closeDraw": "3.68",
-              "closeAway": "2.40",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "openHome": "2.70",
-              "openDraw": "3.75",
-              "openAway": "2.25",
-              "closeHome": "2.80",
-              "closeDraw": "3.50",
-              "closeAway": "2.35",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openHome": "2.50",
-              "openDraw": "3.85",
-              "openAway": "2.15",
-              "closeHome": "2.48",
-              "closeDraw": "3.68",
-              "closeAway": "2.21",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openHome": "2.55",
-              "openDraw": "3.85",
-              "openAway": "2.23",
-              "closeHome": "2.65",
-              "closeDraw": "3.50",
-              "closeAway": "2.29",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openHome": "2.75",
-              "openDraw": "3.50",
-              "openAway": "2.25",
-              "closeHome": "2.70",
-              "closeDraw": "3.30",
-              "closeAway": "2.35",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openHome": "2.75",
-              "openDraw": "3.80",
-              "openAway": "2.30",
-              "closeHome": "2.80",
-              "closeDraw": "3.50",
-              "closeAway": "2.37",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openHome": "2.63",
-              "openDraw": "3.40",
-              "openAway": "2.20",
-              "closeHome": "2.63",
-              "closeDraw": "3.25",
-              "closeAway": "2.25",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openHome": "2.70",
-              "openDraw": "3.70",
-              "openAway": "2.30",
-              "closeHome": "2.70",
-              "closeDraw": "3.40",
-              "closeAway": "2.30",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openHome": "2.63",
-              "openDraw": "3.70",
-              "openAway": "2.25",
-              "closeHome": "2.70",
-              "closeDraw": "3.50",
-              "closeAway": "2.30",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openHome": "2.65",
-              "openDraw": "3.65",
-              "openAway": "2.33",
-              "closeHome": "2.84",
-              "closeDraw": "3.45",
-              "closeAway": "2.28",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openHome": "2.70",
-              "openDraw": "3.70",
-              "openAway": "2.30",
-              "closeHome": "2.80",
-              "closeDraw": "3.30",
-              "closeAway": "2.40",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openHome": "2.60",
-              "openDraw": "3.55",
-              "openAway": "2.21",
-              "closeHome": "2.75",
-              "closeDraw": "3.15",
-              "closeAway": "2.29",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openHome": "2.65",
-              "openDraw": "3.65",
-              "openAway": "2.33",
-              "closeHome": "2.84",
-              "closeDraw": "3.45",
-              "closeAway": "2.28",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openHome": "2.53",
-              "openDraw": "3.38",
-              "openAway": "2.21",
-              "closeHome": "2.86",
-              "closeDraw": "3.35",
-              "closeAway": "2.20",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openHome": "2.56",
-              "openDraw": "3.60",
-              "openAway": "2.23",
-              "closeHome": "2.73",
-              "closeDraw": "3.59",
-              "closeAway": "2.29",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openHome": "2.70",
-              "openDraw": "3.70",
-              "openAway": "2.25",
-              "closeHome": "2.80",
-              "closeDraw": "3.50",
-              "closeAway": "2.35",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openHome": "2.73",
-              "openDraw": "3.77",
-              "openAway": "2.26",
-              "closeHome": "2.85",
-              "closeDraw": "3.64",
-              "closeAway": "2.37",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openHome": "2.62",
-              "openDraw": "3.30",
-              "openAway": "2.23",
-              "closeHome": "2.80",
-              "closeDraw": "3.20",
-              "closeAway": "2.15",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openHome": "2.72",
-              "openDraw": "3.73",
-              "openAway": "2.31",
-              "closeHome": "2.72",
-              "closeDraw": "3.50",
-              "closeAway": "2.39",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "openHome": "2.75",
-              "openDraw": "3.80",
-              "openAway": "2.30",
-              "closeHome": "2.87",
-              "closeDraw": "3.50",
-              "closeAway": "2.37",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "openHome": "2.55",
-              "openDraw": "3.50",
-              "openAway": "2.15",
-              "closeHome": "2.55",
-              "closeDraw": "3.25",
-              "closeAway": "2.30",
-              "bookmakerDisplayName": "O**set"
-            }
-          ],
-          "asianHandicap": [
-            {
-              "bookmaker": "最小值",
-              "openLine": "受半球",
-              "openHome": "0.57",
-              "openAway": "0.70",
-              "closeLine": "受半球",
-              "closeHome": "0.53",
-              "closeAway": "0.67",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "平手",
-              "openHome": "1.05",
-              "openAway": "1.25",
-              "closeLine": "平手",
-              "closeHome": "1.05",
-              "closeAway": "1.30",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openLine": "平手",
-              "openHome": "1.03",
-              "openAway": "0.75",
-              "closeLine": "平手",
-              "closeHome": "1.03",
-              "closeAway": "0.75",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "受平/半",
-              "openHome": "0.79",
-              "openAway": "1.03",
-              "closeLine": "受平/半",
-              "closeHome": "0.83",
-              "closeAway": "1.05",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "受平/半",
-              "openHome": "0.78",
-              "openAway": "1.03",
-              "closeLine": "受平/半",
-              "closeHome": "0.78",
-              "closeAway": "1.03",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "受半球",
-              "openHome": "0.57",
-              "openAway": "1.25",
-              "closeLine": "受半球",
-              "closeHome": "0.53",
-              "closeAway": "1.30",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openLine": "受平/半",
-              "openHome": "0.73",
-              "openAway": "1.00",
-              "closeLine": "平手",
-              "closeHome": "0.95",
-              "closeAway": "0.67",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "受平/半",
-              "openHome": "0.74",
-              "openAway": "1.02",
-              "closeLine": "受平/半",
-              "closeHome": "0.80",
-              "closeAway": "1.01",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "受平/半",
-              "openHome": "0.78",
-              "openAway": "1.03",
-              "closeLine": "受平/半",
-              "closeHome": "0.77",
-              "closeAway": "1.04",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "平手",
-              "openHome": "1.05",
-              "openAway": "0.79",
-              "closeLine": "受平/半",
-              "closeHome": "0.85",
-              "closeAway": "1.05",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "平手",
-              "openHome": "1.05",
-              "openAway": "0.70",
-              "closeLine": "平手",
-              "closeHome": "1.05",
-              "closeAway": "0.70",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "平手",
-              "openHome": "1.04",
-              "openAway": "0.80",
-              "closeLine": "受平/半",
-              "closeHome": "0.85",
-              "closeAway": "1.05",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "平手",
-              "openHome": "1.04",
-              "openAway": "0.78",
-              "closeLine": "受平/半",
-              "closeHome": "0.85",
-              "closeAway": "1.05",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "受平/半",
-              "openHome": "0.81",
-              "openAway": "1.01",
-              "closeLine": "受平/半",
-              "closeHome": "0.83",
-              "closeAway": "1.05",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "受平/半",
-              "openHome": "0.77",
-              "openAway": "0.96",
-              "closeLine": "受平/半",
-              "closeHome": "0.78",
-              "closeAway": "1.00",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "受平/半",
-              "openHome": "0.79",
-              "openAway": "0.99",
-              "closeLine": "受平/半",
-              "closeHome": "0.80",
-              "closeAway": "1.07",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "平手",
-              "openHome": "1.05",
-              "openAway": "0.74",
-              "closeLine": "受平/半",
-              "closeHome": "0.81",
-              "closeAway": "0.96",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "平手",
-              "openHome": "1.03",
-              "openAway": "0.73",
-              "closeLine": "平手",
-              "closeHome": "0.99",
-              "closeAway": "0.76",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "bookmakerDisplayName": "O**set"
-            }
-          ],
-          "overUnder": [
-            {
-              "bookmaker": "最小值",
-              "openLine": "2.5",
-              "openOver": "0.48",
-              "openUnder": "0.57",
-              "closeLine": "2.5",
-              "closeOver": "0.62",
-              "closeUnder": "0.90",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "3.5",
-              "openOver": "1.30",
-              "openUnder": "1.50",
-              "closeLine": "2.5/3",
-              "closeOver": "0.94",
-              "closeUnder": "1.20",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "BWi*",
-              "bookmakerDisplayName": "BWi*",
-              "bookmakerId": 18
-            },
-            {
-              "bookmaker": "澳*",
-              "openLine": "3/3.5",
-              "openOver": "0.96",
-              "openUnder": "0.76",
-              "closeLine": "2.5/3",
-              "closeOver": "0.81",
-              "closeUnder": "0.91",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "3/3.5",
-              "openOver": "1.00",
-              "openUnder": "0.80",
-              "closeLine": "2.5/3",
-              "closeOver": "0.93",
-              "closeUnder": "0.93",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "3/3.5",
-              "openOver": "1.03",
-              "openUnder": "0.78",
-              "closeLine": "2.5/3",
-              "closeOver": "0.88",
-              "closeUnder": "0.93",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "2.5",
-              "openOver": "0.48",
-              "openUnder": "1.50",
-              "closeLine": "2.5",
-              "closeOver": "0.67",
-              "closeUnder": "1.10",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "威*",
-              "openLine": "3.5",
-              "openOver": "1.30",
-              "openUnder": "0.57",
-              "closeLine": "2.5",
-              "closeOver": "0.62",
-              "closeUnder": "1.20",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "3/3.5",
-              "openOver": "0.99",
-              "openUnder": "0.77",
-              "closeLine": "2.5/3",
-              "closeOver": "0.89",
-              "closeUnder": "0.92",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "3/3.5",
-              "openOver": "1.00",
-              "openUnder": "0.81",
-              "closeLine": "2.5/3",
-              "closeOver": "0.84",
-              "closeUnder": "0.95",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "3/3.5",
-              "openOver": "1.03",
-              "openUnder": "0.79",
-              "closeLine": "2.5/3",
-              "closeOver": "0.92",
-              "closeUnder": "0.96",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "2.5",
-              "openOver": "0.55",
-              "openUnder": "1.30",
-              "closeLine": "2.5",
-              "closeOver": "0.65",
-              "closeUnder": "1.10",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openLine": "3",
-              "openOver": "0.82",
-              "openUnder": "0.81",
-              "closeLine": "2.5/3",
-              "closeOver": "0.78",
-              "closeUnder": "0.90",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "3/3.5",
-              "openOver": "1.03",
-              "openUnder": "0.79",
-              "closeLine": "2.5/3",
-              "closeOver": "0.92",
-              "closeUnder": "0.96",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "3",
-              "openOver": "0.77",
-              "openUnder": "1.03",
-              "closeLine": "2.5/3",
-              "closeOver": "0.93",
-              "closeUnder": "0.95",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "3",
-              "openOver": "0.89",
-              "openUnder": "0.91",
-              "closeLine": "2.5/3",
-              "closeOver": "0.94",
-              "closeUnder": "0.92",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "3",
-              "openOver": "0.88",
-              "openUnder": "0.85",
-              "closeLine": "2.5/3",
-              "closeOver": "0.86",
-              "closeUnder": "0.90",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "3",
-              "openOver": "0.89",
-              "openUnder": "0.86",
-              "closeLine": "2.5/3",
-              "closeOver": "0.88",
-              "closeUnder": "0.95",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "2.5/3",
-              "openOver": "0.79",
-              "openUnder": "0.91",
-              "closeLine": "2.5/3",
-              "closeOver": "0.79",
-              "closeUnder": "0.91",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "2.5",
-              "openOver": "0.56",
-              "openUnder": "1.34",
-              "closeLine": "2.5/3",
-              "closeOver": "0.77",
-              "closeUnder": "0.95",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            },
-            {
-              "bookmaker": "O**set",
-              "bookmakerDisplayName": "O**set"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "source": "tipsme",
-      "record_type": "match_odds",
-      "date": "2026-12-16",
-      "match_id": 117581,
-      "match_meta": {
-        "match_id": "117581",
-        "league": "沙特职业联赛",
-        "kickoff": "2026-12-16T14:45:00Z",
-        "home": "利雅得青年人",
-        "away": "尼奥姆",
-        "status": "scheduled",
-        "isHkjc": true,
-        "source": "Tipsme",
-        "source_match_id": 117581
-      },
-      "fetched_at_utc": "2026-12-16T13:16:41.131317+00:00",
-      "http_status": 200,
-      "quota_headers": {
-        "X-RateLimit-Limit": "30",
-        "X-RateLimit-Remaining": "25",
-        "X-RateLimit-Reset": "18",
-        "X-Quota-Limit": "30",
-        "X-Quota-Remaining": "20",
-        "X-Quota-Reset": "9797"
-      },
-      "raw": {
-        "data": {
-          "matchId": 117581,
-          "lastUpdatedUtc": "2026-12-16T21:15:27.513643Z",
-          "matchResult": [
-            {
-              "bookmaker": "澳*",
-              "openHome": "1.95",
-              "openDraw": "3.53",
-              "openAway": "3.03",
-              "closeHome": "2.20",
-              "closeDraw": "3.62",
-              "closeAway": "2.52",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openHome": "2.09",
-              "openDraw": "3.60",
-              "openAway": "2.91",
-              "closeHome": "2.36",
-              "closeDraw": "3.40",
-              "closeAway": "2.61",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "立*",
-              "openHome": "2.00",
-              "openDraw": "3.70",
-              "openAway": "3.40",
-              "closeHome": "2.37",
-              "closeDraw": "3.60",
-              "closeAway": "2.75",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "36*",
-              "openHome": "2.10",
-              "openDraw": "3.50",
-              "openAway": "3.00",
-              "closeHome": "2.30",
-              "closeDraw": "3.60",
-              "closeAway": "2.70",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "威*",
-              "openHome": "2.00",
-              "openDraw": "3.30",
-              "openAway": "3.00",
-              "closeHome": "2.20",
-              "closeDraw": "3.40",
-              "closeAway": "2.60",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openHome": "1.95",
-              "openDraw": "3.70",
-              "openAway": "3.50",
-              "closeHome": "2.30",
-              "closeDraw": "3.50",
-              "closeAway": "2.70",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openHome": "1.92",
-              "openDraw": "3.60",
-              "openAway": "3.40",
-              "closeHome": "2.25",
-              "closeDraw": "3.50",
-              "closeAway": "2.75",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openHome": "1.92",
-              "openDraw": "3.65",
-              "openAway": "3.35",
-              "closeHome": "2.36",
-              "closeDraw": "3.60",
-              "closeAway": "2.65",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openHome": "2.15",
-              "openDraw": "3.55",
-              "openAway": "3.00",
-              "closeHome": "2.40",
-              "closeDraw": "3.40",
-              "closeAway": "2.75",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openHome": "2.08",
-              "openDraw": "3.40",
-              "openAway": "2.90",
-              "closeHome": "2.27",
-              "closeDraw": "3.30",
-              "closeAway": "2.65",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openHome": "1.92",
-              "openDraw": "3.65",
-              "openAway": "3.35",
-              "closeHome": "2.36",
-              "closeDraw": "3.60",
-              "closeAway": "2.65",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openHome": "1.97",
-              "openDraw": "3.21",
-              "openAway": "3.11",
-              "closeHome": "2.25",
-              "closeDraw": "3.35",
-              "closeAway": "2.78",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openHome": "2.09",
-              "openDraw": "3.55",
-              "openAway": "2.97",
-              "closeHome": "2.33",
-              "closeDraw": "3.66",
-              "closeAway": "2.66",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openHome": "2.10",
-              "openDraw": "3.40",
-              "openAway": "3.15",
-              "closeHome": "2.35",
-              "closeDraw": "3.60",
-              "closeAway": "2.75",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openHome": "2.13",
-              "openDraw": "3.59",
-              "openAway": "3.07",
-              "closeHome": "2.34",
-              "closeDraw": "3.84",
-              "closeAway": "2.78",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openHome": "1.99",
-              "openDraw": "3.40",
-              "openAway": "2.98",
-              "closeHome": "2.13",
-              "closeDraw": "3.45",
-              "closeAway": "2.68",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openHome": "2.17",
-              "openDraw": "3.59",
-              "openAway": "3.04",
-              "closeHome": "2.31",
-              "closeDraw": "3.64",
-              "closeAway": "2.76",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "最大值",
-              "openHome": "2.17",
-              "openDraw": "3.70",
-              "openAway": "3.50",
-              "closeHome": "2.40",
-              "closeDraw": "3.84",
-              "closeAway": "2.80",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "最小值",
-              "openHome": "1.92",
-              "openDraw": "3.21",
-              "openAway": "2.90",
-              "closeHome": "2.13",
-              "closeDraw": "3.30",
-              "closeAway": "2.52",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "Coral",
-              "openHome": "2.05",
-              "openDraw": "3.70",
-              "openAway": "3.40",
-              "closeHome": "2.37",
-              "closeDraw": "3.60",
-              "closeAway": "2.80",
-              "bookmakerDisplayName": "Coral"
-            }
-          ],
-          "asianHandicap": [
-            {
-              "bookmaker": "澳*",
-              "openLine": "半球",
-              "openHome": "0.95",
-              "openAway": "0.83",
-              "closeLine": "平/半",
-              "closeHome": "1.00",
-              "closeAway": "0.78",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "平/半",
-              "openHome": "0.87",
-              "openAway": "0.95",
-              "closeLine": "平手",
-              "closeHome": "0.80",
-              "closeAway": "1.08",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "半球",
-              "openHome": "0.95",
-              "openAway": "0.75",
-              "closeLine": "半球",
-              "closeHome": "1.20",
-              "closeAway": "0.60",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "平/半",
-              "openHome": "0.85",
-              "openAway": "0.95",
-              "closeLine": "平/半",
-              "closeHome": "1.03",
-              "closeAway": "0.78",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "威*",
-              "openLine": "平/半",
-              "openHome": "0.80",
-              "openAway": "0.91",
-              "closeLine": "平/半",
-              "closeHome": "1.00",
-              "closeAway": "0.73",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "半球",
-              "openHome": "0.94",
-              "openAway": "0.82",
-              "closeLine": "平/半",
-              "closeHome": "1.06",
-              "closeAway": "0.77",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "半球",
-              "openHome": "0.97",
-              "openAway": "0.83",
-              "closeLine": "平/半",
-              "closeHome": "1.03",
-              "closeAway": "0.78",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "平/半",
-              "openHome": "0.73",
-              "openAway": "1.12",
-              "closeLine": "平/半",
-              "closeHome": "1.08",
-              "closeAway": "0.82",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "半球",
-              "openHome": "1.05",
-              "openAway": "0.70",
-              "closeLine": "平手",
-              "closeHome": "0.70",
-              "closeAway": "1.05",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "平/半",
-              "openHome": "0.73",
-              "openAway": "1.12",
-              "closeLine": "平/半",
-              "closeHome": "1.08",
-              "closeAway": "0.82",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "半球",
-              "openHome": "0.97",
-              "openAway": "0.85",
-              "closeLine": "平/半",
-              "closeHome": "1.11",
-              "closeAway": "0.80",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "平/半",
-              "openHome": "0.86",
-              "openAway": "0.98",
-              "closeLine": "平/半",
-              "closeHome": "1.07",
-              "closeAway": "0.81",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "平/半",
-              "openHome": "0.83",
-              "openAway": "0.89",
-              "closeLine": "平/半",
-              "closeHome": "1.03",
-              "closeAway": "0.75",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "平/半",
-              "openHome": "0.86",
-              "openAway": "0.91",
-              "closeLine": "平/半",
-              "closeHome": "1.06",
-              "closeAway": "0.81",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "平/半",
-              "openHome": "0.85",
-              "openAway": "0.91",
-              "closeLine": "平/半",
-              "closeHome": "0.97",
-              "closeAway": "0.80",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "平手",
-              "openHome": "0.60",
-              "openAway": "1.24",
-              "closeLine": "平/半",
-              "closeHome": "0.96",
-              "closeAway": "0.74",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "半球",
-              "openHome": "1.05",
-              "openAway": "1.24",
-              "closeLine": "半球",
-              "closeHome": "1.20",
-              "closeAway": "1.08",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "最小值",
-              "openLine": "平手",
-              "openHome": "0.60",
-              "openAway": "0.70",
-              "closeLine": "平手",
-              "closeHome": "0.70",
-              "closeAway": "0.60",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            }
-          ],
-          "overUnder": [
-            {
-              "bookmaker": "澳*",
-              "openLine": "2.5/3",
-              "openOver": "0.82",
-              "openUnder": "0.90",
-              "closeLine": "2.5/3",
-              "closeOver": "0.82",
-              "closeUnder": "0.90",
-              "bookmakerDisplayName": "澳*",
-              "bookmakerId": 2
-            },
-            {
-              "bookmaker": "Crow*",
-              "openLine": "2.5/3",
-              "openOver": "0.89",
-              "openUnder": "0.91",
-              "closeLine": "2.5/3",
-              "closeOver": "0.84",
-              "closeUnder": "1.02",
-              "bookmakerDisplayName": "Crow*",
-              "bookmakerId": 3
-            },
-            {
-              "bookmaker": "立*",
-              "openLine": "2.5",
-              "openOver": "0.65",
-              "openUnder": "1.10",
-              "closeLine": "2.5",
-              "closeOver": "0.61",
-              "closeUnder": "1.15",
-              "bookmakerDisplayName": "立*",
-              "bookmakerId": 5
-            },
-            {
-              "bookmaker": "36*",
-              "openLine": "2.5/3",
-              "openOver": "0.90",
-              "openUnder": "0.90",
-              "closeLine": "2.5/3",
-              "closeOver": "0.85",
-              "closeUnder": "0.95",
-              "bookmakerDisplayName": "36*",
-              "bookmakerId": 4
-            },
-            {
-              "bookmaker": "威*",
-              "openLine": "2.5",
-              "openOver": "0.62",
-              "openUnder": "1.20",
-              "closeLine": "2.5",
-              "closeOver": "0.60",
-              "closeUnder": "1.25",
-              "bookmakerDisplayName": "威*",
-              "bookmakerId": 6
-            },
-            {
-              "bookmaker": "易*",
-              "openLine": "2.5/3",
-              "openOver": "0.85",
-              "openUnder": "0.91",
-              "closeLine": "2.5/3",
-              "closeOver": "0.82",
-              "closeUnder": "0.98",
-              "bookmakerDisplayName": "易*",
-              "bookmakerId": 7
-            },
-            {
-              "bookmaker": "偉*",
-              "openLine": "2.5/3",
-              "openOver": "0.87",
-              "openUnder": "0.93",
-              "closeLine": "2.5/3",
-              "closeOver": "0.85",
-              "closeUnder": "0.94",
-              "bookmakerDisplayName": "伟*",
-              "bookmakerId": 8
-            },
-            {
-              "bookmaker": "明*",
-              "openLine": "2.5/3",
-              "openOver": "0.88",
-              "openUnder": "0.94",
-              "closeLine": "2.5/3",
-              "closeOver": "0.84",
-              "closeUnder": "1.04",
-              "bookmakerDisplayName": "明*",
-              "bookmakerId": 9
-            },
-            {
-              "bookmaker": "Interwet*",
-              "openLine": "2.5",
-              "openOver": "0.65",
-              "openUnder": "1.10",
-              "closeLine": "2.5",
-              "closeOver": "0.65",
-              "closeUnder": "1.10",
-              "bookmakerDisplayName": "Interwet*",
-              "bookmakerId": 10
-            },
-            {
-              "bookmaker": "10*",
-              "openLine": "2.5/3",
-              "openOver": "0.75",
-              "openUnder": "0.89",
-              "closeLine": "2.5/3",
-              "closeOver": "0.77",
-              "closeUnder": "0.90",
-              "bookmakerDisplayName": "10*",
-              "bookmakerId": 11
-            },
-            {
-              "bookmaker": "12*",
-              "openLine": "2.5/3",
-              "openOver": "0.88",
-              "openUnder": "0.94",
-              "closeLine": "2.5/3",
-              "closeOver": "0.85",
-              "closeUnder": "1.03",
-              "bookmakerDisplayName": "12*",
-              "bookmakerId": 13
-            },
-            {
-              "bookmaker": "利*",
-              "openLine": "2.5/3",
-              "openOver": "0.86",
-              "openUnder": "0.94",
-              "closeLine": "2.5/3",
-              "closeOver": "0.86",
-              "closeUnder": "1.02",
-              "bookmakerDisplayName": "利*",
-              "bookmakerId": 14
-            },
-            {
-              "bookmaker": "盈*",
-              "openLine": "2.5/3",
-              "openOver": "0.88",
-              "openUnder": "0.94",
-              "closeLine": "2.5/3",
-              "closeOver": "0.85",
-              "closeUnder": "1.01",
-              "bookmakerDisplayName": "盈*",
-              "bookmakerId": 15
-            },
-            {
-              "bookmaker": "18*",
-              "openLine": "2.5/3",
-              "openOver": "0.81",
-              "openUnder": "0.92",
-              "closeLine": "2.5/3",
-              "closeOver": "0.81",
-              "closeUnder": "0.96",
-              "bookmakerDisplayName": "18*",
-              "bookmakerId": 16
-            },
-            {
-              "bookmaker": "平*",
-              "openLine": "2.5/3",
-              "openOver": "0.85",
-              "openUnder": "0.90",
-              "closeLine": "2.5/3",
-              "closeOver": "0.86",
-              "closeUnder": "0.97",
-              "bookmakerDisplayName": "平*",
-              "bookmakerId": 17
-            },
-            {
-              "bookmaker": "香港馬*",
-              "openLine": "2.5/3",
-              "openOver": "0.89",
-              "openUnder": "0.81",
-              "closeLine": "2.5/3",
-              "closeOver": "0.75",
-              "closeUnder": "0.95",
-              "bookmakerDisplayName": "香港马*",
-              "bookmakerId": 1
-            },
-            {
-              "bookmaker": "1x*",
-              "openLine": "2.5",
-              "openOver": "0.64",
-              "openUnder": "1.17",
-              "closeLine": "2.5/3",
-              "closeOver": "0.81",
-              "closeUnder": "0.89",
-              "bookmakerDisplayName": "1x*"
-            },
-            {
-              "bookmaker": "最大值",
-              "openLine": "2.5/3",
-              "openOver": "0.90",
-              "openUnder": "1.20",
-              "closeLine": "2.5/3",
-              "closeOver": "0.86",
-              "closeUnder": "1.25",
-              "bookmakerDisplayName": "最大值",
-              "bookmakerId": 99
-            },
-            {
-              "bookmaker": "最小值",
-              "openLine": "2.5",
-              "openOver": "0.62",
-              "openUnder": "0.81",
-              "closeLine": "2.5",
-              "closeOver": "0.60",
-              "closeUnder": "0.89",
-              "bookmakerDisplayName": "最小值",
-              "bookmakerId": 98
-            },
-            {
-              "bookmaker": "Coral",
-              "bookmakerDisplayName": "Coral"
-            }
-          ]
-        }
-      }
-    }
-  ]
+  "records": []
 }
