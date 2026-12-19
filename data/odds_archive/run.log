@@ -12,8 +12,8 @@ rows 7176
   亚盘收盘         7166/7176   99.9%
   大小球初盘        7116/7176   99.2%
   大小球收盘        7116/7176   99.2%
-  胜平负结果        7126/7176   99.3%
-  让球结果         7126/7176   99.3%
+  胜平负结果        7132/7176   99.4%
+  让球结果         7132/7176   99.4%
   已收盘 17/7176
 rows 7176
   竞彩初盘           17/7176    0.2%
@@ -26,10 +26,10 @@ rows 7176
   亚盘收盘         7166/7176   99.9%
   大小球初盘        7116/7176   99.2%
   大小球收盘        7116/7176   99.2%
-  胜平负结果        7126/7176   99.3%
-  让球结果         7126/7176   99.3%
+  胜平负结果        7132/7176   99.4%
+  让球结果         7132/7176   99.4%
   已收盘 17/7176
---- sgodds markets 2026-12-19T00:29Z
+--- sgodds markets 2026-12-19T02:43Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 20 场在窗口内（累计 288 场）
   spanish-league: 20 场在窗口内（累计 288 场）
@@ -43,12 +43,12 @@ rows 7176
   a-league: 13 场在窗口内（累计 288 场）
   swedish-league: 0 场在窗口内（累计 288 场）
   us-soccer-league: 3 场在窗口内（累计 288 场）
-完成：新增 0，更新 178，共 288 场，盘口变动 34 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
-sgodds_markets: 288 场  亚盘 282  1X2 288  盘口变动 34
---- titan movement 2026-12-19T00:30Z
-2026-12-19: 新增 1951，更新 0，CSV 共 10715 行，盘口变动 4161 行 → data/odds_archive/titan_movement.csv
+完成：新增 0，更新 178，共 288 场，盘口变动 41 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+sgodds_markets: 288 场  亚盘 282  1X2 288  盘口变动 41
+--- titan movement 2026-12-19T02:44Z
+2026-12-19: 新增 69，更新 1949，CSV 共 10784 行，盘口变动 4186 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-19T00:30Z
+--- asian movement 2026-12-19T02:44Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
@@ -59,7 +59,7 @@ asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 意甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 德乙 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 法国杯 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 澳超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 澳超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
 written docs/odds/matches.json  8 场  欧指 0 家数据齐全 亚指 8 场  10 KB
 written docs/odds/index.html (16 KB)
 written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (69 KB, 284 rows, last 20 days)
