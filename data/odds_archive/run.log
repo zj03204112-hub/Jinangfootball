@@ -29,26 +29,26 @@ rows 7210
   胜平负结果        7155/7210   99.2%
   让球结果         7155/7210   99.2%
   已收盘 17/7210
---- sgodds markets 2026-12-20T22:53Z
+--- sgodds markets 2026-12-20T23:34Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 20 场在窗口内（累计 288 场）
   spanish-league: 20 场在窗口内（累计 288 场）
   italian-league: 20 场在窗口内（累计 288 场）
   german-league: 18 场在窗口内（累计 288 场）
   french-league: 9 场在窗口内（累计 288 场）
-  dutch-league: 下载失败
+  dutch-league: 17 场在窗口内（累计 288 场）
   english-league-champ: 28 场在窗口内（累计 288 场）
   j-league: 22 场在窗口内（累计 288 场）
   k-league: 0 场在窗口内（累计 288 场）
   a-league: 13 场在窗口内（累计 288 场）
   swedish-league: 0 场在窗口内（累计 288 场）
   us-soccer-league: 3 场在窗口内（累计 288 场）
-完成：新增 0，更新 153，共 288 场，盘口变动 62 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+完成：新增 0，更新 170，共 288 场，盘口变动 62 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 288 场  亚盘 283  1X2 288  盘口变动 62
---- titan movement 2026-12-20T22:54Z
-2026-12-20: 新增 26，更新 2111，CSV 共 13414 行，盘口变动 5523 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2026-12-20T23:34Z
+2026-12-20: 新增 2，更新 2137，CSV 共 13416 行，盘口变动 5524 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-20T22:54Z
+--- asian movement 2026-12-20T23:34Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
@@ -59,11 +59,11 @@ asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 西甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 德甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 意甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 意甲 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
-  honghuo: 英超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
-  honghuo: 英超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
-  honghuo: 法国杯 失败（honghuo sports/basetournav failed: <urlopen error timed out>），用缓存
-  honghuo: 西甲 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 意甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 法国杯 失败（honghuo sports/basetournav failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 西甲 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 意甲 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
   honghuo: 荷甲 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
   honghuo: 澳超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
