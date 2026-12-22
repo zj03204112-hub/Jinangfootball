@@ -1,5 +1,5 @@
 live: 0 场在售已更新
-500: 47 场已合并（回看 4 天）
+500: 39 场已合并（回看 4 天）
 written data/odds_archive/odds_open_close.csv
 rows 7215
   竞彩初盘           17/7215    0.2%
@@ -12,8 +12,8 @@ rows 7215
   亚盘收盘         7205/7215   99.9%
   大小球初盘        7155/7215   99.2%
   大小球收盘        7155/7215   99.2%
-  胜平负结果        7168/7215   99.3%
-  让球结果         7168/7215   99.3%
+  胜平负结果        7172/7215   99.4%
+  让球结果         7172/7215   99.4%
   已收盘 17/7215
 rows 7215
   竞彩初盘           17/7215    0.2%
@@ -26,10 +26,10 @@ rows 7215
   亚盘收盘         7205/7215   99.9%
   大小球初盘        7155/7215   99.2%
   大小球收盘        7155/7215   99.2%
-  胜平负结果        7168/7215   99.3%
-  让球结果         7168/7215   99.3%
+  胜平负结果        7172/7215   99.4%
+  让球结果         7172/7215   99.4%
   已收盘 17/7215
---- sgodds markets 2026-12-21T23:01Z
+--- sgodds markets 2026-12-22T01:54Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 20 场在窗口内（累计 288 场）
   spanish-league: 20 场在窗口内（累计 288 场）
@@ -40,15 +40,15 @@ rows 7215
   english-league-champ: 24 场在窗口内（累计 288 场）
   j-league: 22 场在窗口内（累计 288 场）
   k-league: 0 场在窗口内（累计 288 场）
-  a-league: 13 场在窗口内（累计 288 场）
+  a-league: 11 场在窗口内（累计 288 场）
   swedish-league: 0 场在窗口内（累计 288 场）
   us-soccer-league: 3 场在窗口内（累计 288 场）
-完成：新增 0，更新 166，共 288 场，盘口变动 65 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
-sgodds_markets: 288 场  亚盘 285  1X2 288  盘口变动 65
---- titan movement 2026-12-21T23:01Z
-2026-12-21: 新增 12，更新 544，CSV 共 13968 行，盘口变动 5798 行 → data/odds_archive/titan_movement.csv
+完成：新增 0，更新 164，共 288 场，盘口变动 64 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+sgodds_markets: 288 场  亚盘 285  1X2 288  盘口变动 64
+--- titan movement 2026-12-22T01:54Z
+2026-12-22: 新增 342，更新 0，CSV 共 14310 行，盘口变动 5878 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-21T23:01Z
+--- asian movement 2026-12-22T01:55Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
