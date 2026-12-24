@@ -29,7 +29,7 @@ rows 7218
   胜平负结果        7175/7218   99.4%
   让球结果         7175/7218   99.4%
   已收盘 17/7218
---- sgodds markets 2026-12-24T10:58Z
+--- sgodds markets 2026-12-24T16:29Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 23 场在窗口内（累计 314 场）
   spanish-league: 13 场在窗口内（累计 314 场）
@@ -45,13 +45,13 @@ rows 7218
   us-soccer-league: 1 场在窗口内（累计 314 场）
 完成：新增 0，更新 121，共 314 场，盘口变动 65 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 314 场  亚盘 311  1X2 314  盘口变动 65
---- titan movement 2026-12-24T10:59Z
-2026-12-24: 新增 19，更新 257，CSV 共 15406 行，盘口变动 6402 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2026-12-24T16:30Z
+2026-12-24: 新增 74，更新 276，CSV 共 15480 行，盘口变动 6440 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-24T10:59Z
+--- asian movement 2026-12-24T16:30Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
 written docs/odds/matches.json  0 场  欧指 0 家数据齐全 亚指 0 场  0 KB
 written docs/odds/index.html (16 KB)
-written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (65 KB, 265 rows, last 20 days)
+written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (60 KB, 243 rows, last 20 days)
