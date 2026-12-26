@@ -1,35 +1,35 @@
 live: 0 场在售已更新
-500: 0 场已合并（回看 4 天）
+500: 17 场已合并（回看 4 天）
 written data/odds_archive/odds_open_close.csv
-rows 7218
-  竞彩初盘           17/7218    0.2%
-  竞彩收盘           17/7218    0.2%
-  让球初盘           17/7218    0.2%
-  让球收盘           17/7218    0.2%
-  欧赔初盘         7159/7218   99.2%
-  欧赔收盘         7159/7218   99.2%
-  亚盘初盘         7208/7218   99.9%
-  亚盘收盘         7208/7218   99.9%
-  大小球初盘        7158/7218   99.2%
-  大小球收盘        7158/7218   99.2%
-  胜平负结果        7175/7218   99.4%
-  让球结果         7175/7218   99.4%
-  已收盘 17/7218
-rows 7218
-  竞彩初盘           17/7218    0.2%
-  竞彩收盘           17/7218    0.2%
-  让球初盘           17/7218    0.2%
-  让球收盘           17/7218    0.2%
-  欧赔初盘         7159/7218   99.2%
-  欧赔收盘         7159/7218   99.2%
-  亚盘初盘         7208/7218   99.9%
-  亚盘收盘         7208/7218   99.9%
-  大小球初盘        7158/7218   99.2%
-  大小球收盘        7158/7218   99.2%
-  胜平负结果        7175/7218   99.4%
-  让球结果         7175/7218   99.4%
-  已收盘 17/7218
---- sgodds markets 2026-12-26T10:39Z
+rows 7235
+  竞彩初盘           17/7235    0.2%
+  竞彩收盘           17/7235    0.2%
+  让球初盘           17/7235    0.2%
+  让球收盘           17/7235    0.2%
+  欧赔初盘         7176/7235   99.2%
+  欧赔收盘         7176/7235   99.2%
+  亚盘初盘         7225/7235   99.9%
+  亚盘收盘         7225/7235   99.9%
+  大小球初盘        7175/7235   99.2%
+  大小球收盘        7175/7235   99.2%
+  胜平负结果        7176/7235   99.2%
+  让球结果         7176/7235   99.2%
+  已收盘 17/7235
+rows 7235
+  竞彩初盘           17/7235    0.2%
+  竞彩收盘           17/7235    0.2%
+  让球初盘           17/7235    0.2%
+  让球收盘           17/7235    0.2%
+  欧赔初盘         7176/7235   99.2%
+  欧赔收盘         7176/7235   99.2%
+  亚盘初盘         7225/7235   99.9%
+  亚盘收盘         7225/7235   99.9%
+  大小球初盘        7175/7235   99.2%
+  大小球收盘        7175/7235   99.2%
+  胜平负结果        7176/7235   99.2%
+  让球结果         7176/7235   99.2%
+  已收盘 17/7235
+--- sgodds markets 2026-12-26T16:24Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 20 场在窗口内（累计 315 场）
   spanish-league: 10 场在窗口内（累计 315 场）
@@ -45,13 +45,30 @@ rows 7218
   us-soccer-league: 1 场在窗口内（累计 315 场）
 完成：新增 0，更新 106，共 315 场，盘口变动 69 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 315 场  亚盘 312  1X2 315  盘口变动 69
---- titan movement 2026-12-26T10:40Z
-2026-12-26: 新增 10，更新 1187，CSV 共 17135 行，盘口变动 6949 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2026-12-26T16:24Z
+2026-12-26: 新增 99，更新 1197，CSV 共 17234 行，盘口变动 7055 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-26T10:40Z
+--- asian movement 2026-12-26T16:24Z
 待采集 0 场，预算 600 秒
-完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
+完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 1s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
-written docs/odds/matches.json  0 场  欧指 0 家数据齐全 亚指 0 场  0 KB
+  honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
+  honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+  honghuo: 澳超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
+written docs/odds/matches.json  17 场  欧指 0 家数据齐全 亚指 17 场  22 KB
 written docs/odds/index.html (16 KB)
-written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (49 KB, 200 rows, last 20 days)
+written docs/odds/table.html (16 KB shell) + docs/odds/odds_open_close.csv (44 KB, 179 rows, last 20 days)
