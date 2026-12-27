@@ -12,8 +12,8 @@ rows 7235
   亚盘收盘         7225/7235   99.9%
   大小球初盘        7175/7235   99.2%
   大小球收盘        7175/7235   99.2%
-  胜平负结果        7176/7235   99.2%
-  让球结果         7176/7235   99.2%
+  胜平负结果        7192/7235   99.4%
+  让球结果         7192/7235   99.4%
   已收盘 17/7235
 rows 7235
   竞彩初盘           17/7235    0.2%
@@ -26,10 +26,10 @@ rows 7235
   亚盘收盘         7225/7235   99.9%
   大小球初盘        7175/7235   99.2%
   大小球收盘        7175/7235   99.2%
-  胜平负结果        7176/7235   99.2%
-  让球结果         7176/7235   99.2%
+  胜平负结果        7192/7235   99.4%
+  让球结果         7192/7235   99.4%
   已收盘 17/7235
---- sgodds markets 2026-12-27T00:46Z
+--- sgodds markets 2026-12-27T06:39Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
   english-premier: 20 场在窗口内（累计 315 场）
   spanish-league: 10 场在窗口内（累计 315 场）
@@ -45,12 +45,12 @@ rows 7235
   us-soccer-league: 1 场在窗口内（累计 315 场）
 完成：新增 0，更新 104，共 315 场，盘口变动 72 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 315 场  亚盘 312  1X2 315  盘口变动 72
---- titan movement 2026-12-27T00:47Z
-2026-12-27: 新增 4，更新 440，CSV 共 17702 行，盘口变动 7156 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2026-12-27T06:40Z
+2026-12-27: 新增 40，更新 444，CSV 共 17742 行，盘口变动 7187 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2026-12-27T00:47Z
+--- asian movement 2026-12-27T06:40Z
 待采集 0 场，预算 600 秒
-完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 1s → data/odds_archive/asian_movement.csv
+完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 英超 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
@@ -58,7 +58,7 @@ asan_movement: 58 行 / 10 场 / 盘口变动 19 行
   honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
   honghuo: 英冠 失败（honghuo sports/baseseason failed: HTTP Error 403: Forbidden），用缓存
-  honghuo: 英冠 失败（honghuo sports/baseseason failed: The read operation timed o），用缓存
+  honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error _ssl.c:994:），用缓存
   honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
   honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
   honghuo: 英冠 失败（honghuo sports/baseseason failed: <urlopen error timed out>），用缓存
