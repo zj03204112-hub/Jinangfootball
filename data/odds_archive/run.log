@@ -29,26 +29,26 @@ rows 7271
   胜平负结果        7228/7271   99.4%
   让球结果         7228/7271   99.4%
   已收盘 17/7271
---- sgodds markets 2027-01-01T03:18Z
+--- sgodds markets 2027-01-01T08:17Z
 联赛 12 个：english-premier、spanish-league、italian-league、german-league、french-league、dutch-league、english-league-champ、j-league、k-league、a-league、swedish-league、us-soccer-league
-  english-premier: 31 场在窗口内（累计 391 场）
-  spanish-league: 10 场在窗口内（累计 391 场）
-  italian-league: 10 场在窗口内（累计 391 场）
-  german-league: 0 场在窗口内（累计 391 场）
-  french-league: 9 场在窗口内（累计 391 场）
-  dutch-league: 0 场在窗口内（累计 391 场）
-  english-league-champ: 36 场在窗口内（累计 391 场）
-  j-league: 0 场在窗口内（累计 391 场）
-  k-league: 0 场在窗口内（累计 391 场）
+  english-premier: 31 场在窗口内（累计 394 场）
+  spanish-league: 10 场在窗口内（累计 394 场）
+  italian-league: 10 场在窗口内（累计 394 场）
+  german-league: 0 场在窗口内（累计 394 场）
+  french-league: 9 场在窗口内（累计 394 场）
+  dutch-league: 0 场在窗口内（累计 394 场）
+  english-league-champ: 36 场在窗口内（累计 394 场）
+  j-league: 0 场在窗口内（累计 394 场）
+  k-league: 0 场在窗口内（累计 394 场）
   a-league: 12 场在窗口内（累计 394 场）
   swedish-league: 0 场在窗口内（累计 394 场）
   us-soccer-league: 0 场在窗口内（累计 394 场）
-完成：新增 12，更新 96，共 394 场，盘口变动 87 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
+完成：新增 0，更新 108，共 394 场，盘口变动 87 → /home/runner/work/Jinangfootball/Jinangfootball/data/odds_archive/sgodds_markets.csv
 sgodds_markets: 394 场  亚盘 390  1X2 394  盘口变动 87
---- titan movement 2027-01-01T03:19Z
-2027-01-01: 新增 10，更新 379，CSV 共 20276 行，盘口变动 8232 行 → data/odds_archive/titan_movement.csv
+--- titan movement 2027-01-01T08:18Z
+2027-01-01: 新增 17，更新 389，CSV 共 20293 行，盘口变动 8263 行 → data/odds_archive/titan_movement.csv
 titan_movement: 0 行 / 0 场 / 0 家公司 / 盘口变动 0 行
---- asian movement 2027-01-01T03:19Z
+--- asian movement 2027-01-01T08:18Z
 待采集 0 场，预算 600 秒
 完成：访问 0 场，写入 0 行，CSV 共 58 行，其中盘口变动 19 行，用时 0s → data/odds_archive/asian_movement.csv
 asan_movement: 58 行 / 10 场 / 盘口变动 19 行
